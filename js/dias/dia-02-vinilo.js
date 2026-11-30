@@ -1,6 +1,7 @@
 /* =====================================================================
    DÍA 2 · Canción en vinilo
-   Disco que gira con la música. Se puede arrastrar (girar) para
+   Disco que gira con la música. No suena hasta tocar play o el disco.
+   Se puede arrastrar (girar) para
    adelantar o retroceder, usar la barra o los botones de ±10 s.
    Letra sincronizada debajo (toca una línea para saltar ahí).
    Canción, letra y mensaje se editan en js/regalos.js (día 2).
@@ -104,6 +105,7 @@
     let anguloExtra = 0;
     let lineaActual = -1;
     let sonabaAntes = false;
+    let giroTotal = 0;
 
     const duracion = () => (isFinite(audio.duration) ? audio.duration : 0);
     const irA = (t) => {
@@ -165,6 +167,7 @@
 
     disco.addEventListener('pointerdown', (e) => {
       girando = true;
+      giroTotal = 0;
       sonabaAntes = !audio.paused;
       audio.pause();
       anguloPrevio = anguloPuntero(e);
@@ -178,6 +181,7 @@
       if (delta > 180) delta -= 360;
       if (delta < -180) delta += 360;
       anguloPrevio = a;
+      giroTotal += Math.abs(delta);
       if (duracion()) irA(audio.currentTime + delta / GRADOS_POR_SEGUNDO);
       else { anguloExtra += delta; pintar(); } // sin canción cargada, al menos gira
     });
@@ -185,7 +189,10 @@
       if (!girando) return;
       girando = false;
       raiz.classList.remove('is-scratching');
-      if (sonabaAntes) audio.play().catch(() => {});
+      // Toque sin girar = play/pausa; si se giró, sigue como estaba
+      const fueToque = giroTotal < 4;
+      const debeSonar = fueToque ? !sonabaAntes : sonabaAntes;
+      if (debeSonar) audio.play().catch(() => {});
     };
     disco.addEventListener('pointerup', soltar);
     disco.addEventListener('pointercancel', soltar);
@@ -240,7 +247,6 @@
     }
 
     raf = requestAnimationFrame(bucle);
-    // Intenta empezar sola (el toque en la casilla cuenta como permiso del navegador)
-    audio.play().catch(() => {});
+    // No empieza sola: suena al tocar el botón de play o el disco
   };
 })();
