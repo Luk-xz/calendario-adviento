@@ -184,7 +184,7 @@ window.REGALOS = {
     ],
     gano: {
       titulo: "¡¡SÍ ME CONOCES!!",
-      mensaje: "<p>✏️ Mensaje de felicitaciones por ganar el quiz.</p>",
+      mensaje: "<p>FELICIDADES PASTRULA</p>",
       cupon: {
         titulo: "ganaste un abrazote mio",
         detalle: "Canjeable cuando quieras · No caduca · Incluye compañía 💗"
