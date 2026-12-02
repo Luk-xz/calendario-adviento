@@ -48,31 +48,42 @@ window.REGALOS = {
     tipo: "vinilo",
     titulo: "Día 2 · Una canción para ti 🎶",
     cancion: {
-      titulo: "YEBBA'S HEARTBREAK",
-      artista: "YEBBA",
-      audio: "assets/regalos/dia-02/heartbreak.aac", // archivo de la canción
-      portada: ""                                   // ✏️ opcional: imagen redonda del centro del disco
+      titulo: "Last Night on Earth",
+      artista: "Green Day",
+      audio: "assets/regalos/dia-02/last-night-on-earth.mp3", // archivo de la canción
+      portada: ""                                             // ✏️ opcional: imagen redonda del centro del disco
     },
     // ✏️ Letra sincronizada: [segundo en el que aparece la línea, "texto de la línea"]
     letra: [
-      [0, "How much better can I show my love for you"],
-      [6.1, "Than say \"I do, I do, I do\"?"],
-      [16.8, "I do, I do, I do"],
-      [24.9, "You may not know right where you're going, but"],
-      [29.4, "I do, I do, I do"],
-      [33.1, "And all the times you wasn't chosen, well, I'll make it up to you"],
-      [41, "All of the feelings you're not showing"],
-      [45.5, "When your river's overflowing, mmm"],
-      [51.5, "It's the truth, swear to you"],
-      [54.7, "I do, I do, I do, I do, I do"],
-      [58.1, "And all that you are, I do"],
-      [71.3, "My single line of stars in noon"],
-      [78.6, "Reflection of the very moon, I do"],
-      [86.2, "I do, I do, I do"],
-      [96.7, "Show my love for you"],
-      [103.6, "Can I show my love for you?"]
+      [17.4, "I text a postcard sent to you"],
+      [21.8, "Did it go through?"],
+      [25.5, "Sendin' all my love to you"],
+      [33.4, "You are the moonlight of my life"],
+      [38.1, "Every night"],
+      [42, "Givin' all my love to you"],
+      [49.3, "My beatin' heart belongs to you"],
+      [57.2, "I walked for miles 'til I found you"],
+      [65.4, "I'm here to honour you"],
+      [69.3, "If I lose everything in the fire"],
+      [74.4, "I'm sendin' all my love to you"],
+      [93.5, "With every breath that I am worth"],
+      [97.9, "Here on Earth"],
+      [101.6, "I'm sendin' all my love to you"],
+      [109.1, "So if you dare to second-guess"],
+      [113.8, "You can rest"],
+      [117.6, "Assured that all my love's for you"],
+      [125.4, "My beatin' heart belongs to you"],
+      [133.2, "I walked for miles 'til I found you"],
+      [141.4, "I'm here to honour you"],
+      [145.5, "If I lose everything in the fire"],
+      [150.5, "I'm sendin' all my love to you"],
+      [185.7, "My beatin' heart belongs to you"],
+      [193.3, "I walked for miles 'til I found you"],
+      [201.4, "I'm here to honour you"],
+      [205, "If I lose everything in the fire"],
+      [210.8, "Did I ever make it through?"]
     ],
-    mensaje: "<p>Me gustó esta canción, me acuerdo que la pusiste en tus historias hace algunas semanas, pero me hizo recordar tanto a ti que no me la saqué de la cabeza ok, de verdad solo quiero construir algo contigo, quiero que lo sepas, con estos presentes que te estoy dando y los que siguen, de verdad que te volviste alguien importante para mi vida y necesitaba expresartelo de alguna manera amor JDAKSJ, pastrulaaaa.</p>"
+    mensaje: "<p>Te quise dedicar esta canción porque siento que describe exactamente lo que tu significas para mi, Rosa. Siento que la canción esta como para dirigirlo al amor de tu vida, y como creo que tu te estas convirtiendo en ello para mi, me di el gusto de mostrarte como me siento contigo a mi lado, cada frase me hace pensar en ti la verdad, siento que la letra queda perfecta como para darte esto de regalo en este dia.. bueno.. Es mi forma de decirte que mi corazón te pertenece y esta dispuesto a amarte con locura y que, pase lo que pase siempre estaré allí para ti, pastrula.</p>"
   },
   /* Día 3 · Quiz "¿Cuánto me conoces?" (js/dias/dia-03-quiz.js)
      10 preguntas, un intento por pregunta. Marca con  correcta: true  la buena.
