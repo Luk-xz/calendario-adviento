@@ -402,12 +402,12 @@
           const otro = exclusivos.indexOf(id) !== -1 && [...sel].find((x) => x !== id && exclusivos.indexOf(x) !== -1);
           if (otro) {
             inp.checked = false;
-            avisar(`Solo puedes uno: ${porId(otro).nombre} o ${p.nombre} 😤`);
+            avisar(`Solo puedes uno: ${porId(otro).nombre} o ${p.nombre}, no seas golosa!!`);
             return;
           }
           if (gastado() + p.precio > saldo) {
             inp.checked = false;
-            avisar(`No te alcanzaaa 😭 Te quedan ${saldo - gastado()} ${moneda}`);
+            avisar(`No te alcanzaaa :'v Te quedan ${saldo - gastado()} ${moneda}`);
             return;
           }
           sel.add(id);
@@ -427,7 +427,7 @@
           variante: 'reward',
           html: `
             ${ticketHTML(elegidos)}
-            <p class="ticket__nota">Después de confirmar ya no se puede cambiar 👀</p>
+            <p class="ticket__nota">Ojo!! después de confirmar ya no se puede cambiar</p>
             <div class="modal__actions">
               <button type="button" class="btn btn--ghost" data-close-sub>Cambiar algo</button>
               <button type="button" class="btn btn--primary" data-accion="pedir">¡Sí, pedir! 🛎️</button>
@@ -588,7 +588,7 @@
                   <span class="plato-mesa__nam" aria-hidden="true">¡Ñam!</span>
                 </span>
                 <span class="plato-mesa__nombre">${esc(p.nombre)}</span>
-                <span class="plato-mesa__estado">${estado.comidos[p.id] ? 'Ver otra vez 👀' : 'Sin probar'}</span>
+                <span class="plato-mesa__estado">${estado.comidos[p.id] ? 'Ver otra vez' : 'Sin probar'}</span>
               </button>`).join('')}
           </div>
           <p class="mesa__hint">👆 Haz click para comer</p>
@@ -613,7 +613,7 @@
           luego(() => {
             b.classList.remove('is-mordiendo');
             b.classList.add('is-comido');
-            b.querySelector('.plato-mesa__estado').textContent = 'Ver otra vez 👀';
+            b.querySelector('.plato-mesa__estado').textContent = 'Ver otra vez';
           }, 650);
           luego(() => {
             comiendo = false;
@@ -643,7 +643,7 @@
       box.innerHTML = `
         <p class="mesa__final-tit">${esc(f.titulo || '¡Gracias por venir!')}</p>
         <div class="mesa__final-msg">${api.formatearMensaje(f.mensaje)}</div>
-        ${vuelto > 0 ? `<p class="mesa__vuelto">Te sobraron ${vuelto} ${esc(moneda)}… ¿propina para el chef? 👀</p>` : ''}`;
+        ${vuelto > 0 ? `<p class="mesa__vuelto">Te sobraron ${vuelto} ${esc(moneda)}… ¿propina para el chef? 7w7</p>` : ''}`;
       box.hidden = false;
       escena.querySelector('.mesa__hint').textContent = '🍽️ Ya comiste todo, puedes volver a ver cada plato';
       if (recien) luego(() => api.lanzarConfeti(70), 400);

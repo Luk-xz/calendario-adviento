@@ -320,7 +320,6 @@ window.REGALOS = {
       "hoy doki va a ir a tu casa a morderte los tobillos, el kbron ya sabe donde vives ok",
       "hoy te va a tocar un match de roblox horrible y te lo vas a tener que poner igual JAJAJAJ",
       "la galleta dice que hoy ganas en todo… menos contra mi, ahi pierdes como siempre osiosi",
-      "hoy se te va a caer el pan como a mi en primaria :,v cuida tu desayuno babosha",
       "hoy vas a decir «ya voy» y no vas a ir, viste viste viste, la galleta te conoce",
       "fortuna del dia: te vas a bañar. bueno… capaz, nose, la galleta tampoco esta segura",
       "hoy vas a abrir la refri 5 veces buscando algo que no existe, y vas a volver a la cama",
