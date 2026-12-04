@@ -401,12 +401,36 @@ window.REGALOS = {
     ],
     nota: "Mándame captura de tu resultado!! 📸"
   },
+  /* Día 7 · Carta especial + paquete de ánimos para los exámenes (js/dias/dia-07-animos.js)
+     Arriba la carta (✏️ la escribes tú). Abajo un sobre por cada día de
+     exámenes (sin sábados ni domingos): cada sobre se abre ese día a las
+     7:00 a.m., así que tiene que volver a esta casilla cada mañana. */
   7: {
-    titulo: "Día 7",
-    mensaje: "<p>✏️ Escribe aquí el regalo del día 7.</p>",
-    imagen: "",
-    enlace: "",
-    textoEnlace: ""
+    tipo: "animos",
+    titulo: "Día 7 · Ánimos para tus exámenes",
+    carta: {
+      para: "Para la pastrula más chambeadora,",
+      // ✏️ ESCRIBE AQUÍ TU CARTA (puedes poner varios <p>…</p>)
+      mensaje: "<p>✏️ Escribe aquí tu carta especial de ánimos para sus exámenes.</p>",
+      firma: "— Luk 💗"
+    },
+    paquete: {
+      titulo: "Paquete de ánimos",
+      texto: "Te dejé un sobre para cada día de exámenes. Cada uno se abre su día a las 7:00 a.m., así que vuelve aquí cada mañana antes de tu examen!!"
+    },
+    // ✏️ Un mensaje por día de examen (dia = día de diciembre)
+    sobres: [
+      { dia: 7, mensaje: "<p>primer día de exámenes pastrula!! tú tranquila ok, respira, lee bien cada pregunta y no te pongas nerviosa, que tú sabes más de lo que crees. y si te da sueño en pleno examen aguanta JAJAJAJ, después duermes todo lo que quieras.</p><p>yo se que tu puedes, mi chiquilla!!</p>" },
+      { dia: 8, mensaje: "<p>segundo día y sigues viva, eso ya es un logro JAJAJ. hoy toca darlo todo otra vez, nada de quedarte en la cama «5 minutitos más» eh, levántate, toma tu desayuno y a romperla.</p><p>confío en ti más que en mí mismo osiosi</p>" },
+      { dia: 9, mensaje: "<p>mitad de semana babosha!! si ayer no salió como querías no importa, hoy es otro día y otro examen. tú eres más fuerte que cualquier pregunta tramposa del profe.</p><p>hasta Doki te manda suerte (bueno, mordidas, pero es su forma de decir suerte) JAJAJAJ</p>" },
+      { dia: 10, mensaje: "<p>oye meona, ya casi terminas la semana!! sé que debes estar cansada y con ganas de tirarte a dormir, pero aguanta un poquito más que lo estás haciendo increíble.</p><p>después me cuentas cómo te fue ok, si te salió bien lo celebramos y si no, igual te escucho todo lo que quieras.</p>" },
+      { dia: 11, mensaje: "<p>ÚLTIMO DÍA DE LA SEMANA!! dale con todo pastrula, que después de hoy te ganaste tu descanso del finde, tu cama ya te está esperando JAJAJAJ.</p><p>estoy muy orgulloso de ti por toda esta semana, de verdad.</p>" },
+      { dia: 14, mensaje: "<p>nueva semana, misma pastrula imparable. ya sobreviviste a una semana entera de exámenes, así que esta también la vas a pasar.</p><p>levántate con todo hoy, nada de flojera, que yo sé que tú puedes con esto y con más!!</p>" },
+      { dia: 15, mensaje: "<p>recuerda comer bien antes de tu examen ok, nada de ir con la panza vacía que después no te concentras, y toma agüita.</p><p>tú estudiaste, tú sabes, solo confía en ti. te mando toda la suerte del mundo (y un poquito más).</p>" },
+      { dia: 16, mensaje: "<p>ya pasaste la mitad de la segunda semana!! si estás estresada respira hondo, cierra los ojos un ratito y piensa que ya casi es navidad.</p><p>ningún examen va a apagar tu brillo, me escuchaste? ninguno.</p>" },
+      { dia: 17, mensaje: "<p>penúltimo día!! ya casi casi, la meta está ahí nomás. sé que estás cansada, pero mira todo lo que ya lograste.</p><p>hoy la rompes como siempre y mañana terminamos esto juntos (bueno tú, yo solo te echo porras desde aquí JAJAJAJ)</p>" },
+      { dia: 18, mensaje: "<p>ÚLTIMO DÍA DE EXÁMENES AMOR!!! hoy terminas todo y después eres libre: libre para dormir, jugar, salir y fastidiarme todo lo que quieras.</p><p>pase lo que pase con las notas, yo estoy demasiado orgulloso de ti. dale con todo una última vez, te amo mucho!!</p>" }
+    ]
   },
   8: {
     titulo: "Día 8",

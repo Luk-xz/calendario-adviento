@@ -561,6 +561,12 @@
     aleatorio,
     formatearMensaje,
     lanzarConfeti,
+    // Fechas (mismas reglas que las casillas: 7:00 a.m. hora Perú; en modo prueba todo abierto)
+    estaDesbloqueado,
+    horaDesbloqueo,
+    ahora,
+    formatearFecha,
+    textoRestante,
     leer(clave, porDefecto = null) {
       try {
         const v = localStorage.getItem(`adviento-${C.anio}-${clave}`);
@@ -760,7 +766,8 @@
     'js/dias/dia-03-quiz.js',
     'js/dias/dia-04-perro.js',
     'js/dias/dia-05-menu.js',
-    'js/dias/dia-06-prefieres.js'
+    'js/dias/dia-06-prefieres.js',
+    'js/dias/dia-07-animos.js'
   ];
 
   function cargarExperiencias() {
