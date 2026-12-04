@@ -758,7 +758,8 @@
     'js/dias/dia-01-matchs.js',
     'js/dias/dia-02-vinilo.js',
     'js/dias/dia-03-quiz.js',
-    'js/dias/dia-04-perro.js'
+    'js/dias/dia-04-perro.js',
+    'js/dias/dia-05-menu.js'
   ];
 
   function cargarExperiencias() {

@@ -224,12 +224,142 @@ window.REGALOS = {
       { titulo: "Anécdota 3", texto: "<p>Para ser pequeño tiene una barba bien maciza :v, aunque no se si se note pero se ve un poco, parece viejito cuando en verdad seguro que tiene como 5 meses o algo asi, pero se ve demasiado viejo para su tamaño JDAKDJSJ, ademas de que le ladra a todo mundo, no se fia de nadie este kbron</p>" }
     ]
   },
+  /* Día 5 · Menú del día en el restaurante "Los Pastrulos" (js/dias/dia-05-menu.js)
+     Fachada → carta (atrás negra con la advertencia, adelante el menú) →
+     pedido → timbre → 1 minuto de espera → comida en la mesa → clic para comer.
+     Cada plato:
+       comida    → dibujo chibi (cafe, galleta, papas, macaron, torta,
+                   hamburguesa, jugo, frappe, alitas, cloche)
+       contenido → qué sale al comerlo:
+                   { tipo: "texto", mensaje }       texto fijo (HTML sencillo)
+                   { tipo: "fortuna" }              frase al azar de  fortunas
+                   { tipo: "cumplido" }             frase al azar de  cumplidos
+                   { tipo: "animo", antes, despues } con ~50 líneas vacías en medio
+                   { tipo: "diploma", ... }         diploma de mención honorífica */
   5: {
-    titulo: "Día 5",
-    mensaje: "<p>✏️ Escribe aquí el regalo del día 5.</p>",
-    imagen: "",
-    enlace: "",
-    textoEnlace: ""
+    tipo: "menu",
+    titulo: "Día 5 · Menú del día",
+    restaurante: "Los Pastrulos",
+    moneda: "lynpesos",
+    saldo: 67,
+    esperaSegundos: 60,   // lo que tarda en llegar el pedido
+    exclusivos: [9, 10],  // de estos solo se puede pedir uno
+    advertencia: "Tienes <b>67 lynpesos</b> para gastar. Puedes pedir todo lo que quieras mientras te alcance, pero de las <b>Alitas de adelanto futuro (9)</b> y el <b>Plato fuerte secreto (10)</b> solo puedes escoger <b>UNO</b>: no se pueden pedir los dos a la vez. Y ojo: una vez confirmado el pedido ya no se puede cambiar.",
+    platos: [
+      {
+        id: 1, nombre: "Café de los buenos días", precio: 10, comida: "cafe",
+        desc: "Un cafecito calientito para empezar bien el día.",
+        contenido: { tipo: "texto", mensaje: "<p>BUENOS DIAS a lo mas pastrula de las pastrulas, a la más más más fastidiosha de todas, este cafecito solo te desea los buenos días a ti y que espera que te vaya bien todo hoy en clases y así, viste viste viste, y si no tienes clases ps te jodes, nose JAJAJAJ, en fin, solo quiero desearte los buenos dias mi chiquilla yyy que la pases muy bien hoy, ya veremos si podremos jugar hoy (espero que si) solo recuerda comer bien, bañate, y no seas tan floja, levantate temprano de tu cama, si?, te amo mucho</p>" }
+      },
+      {
+        id: 2, nombre: "Galleta de la fortuna", precio: 10, comida: "galleta",
+        desc: "Un mini horóscopo inventado: lo que te toca hoy.",
+        contenido: { tipo: "fortuna" }
+      },
+      {
+        id: 3, nombre: "Aperitivo de dato curioso", precio: 10, comida: "papas",
+        desc: "Una historia corta contada a mi estilo.",
+        contenido: { tipo: "texto", mensaje: "<p><b>Este dato curioso es unico omg, por que pagas por algo así?</b></p><p>Bueno, te cuento que una vez cuando estaba en primaria, en receso mi mamá me había mandado como el desayuno, me fui ahi con mi pan todo feliz a verle a mi hermana que iba en 6to creo yy de la nada pasa un chico de ese año también corriendo y yo andaba caminando con mi pan en mi mano por que quería comer con mi hermana, y este me tumba el pan :,v y ni me pide perdón el puto ese, creo que me puse a llorar de la nada y se lo dije a mi hermana y me compró otro pan, yo feliz feliz y me quede ahí en el receso con mi hermana, yey</p><p>estaba en 2ndo ok yy en ese tiempo si me llevaba con mi hermana obvio JAJAJAJ.</p>" }
+      },
+      {
+        id: 4, nombre: "Bocadito de cumplido directo", precio: 10, comida: "macaron",
+        desc: "Un cumplido directo, sin filtro.",
+        contenido: { tipo: "cumplido" }
+      },
+      {
+        id: 5, nombre: "Torta de tres palabras", precio: 15, comida: "torta",
+        desc: "Te respondo lo que me cuentes con solo 3 palabras.",
+        contenido: { tipo: "texto", mensaje: "<p><b>te respondo algo que me cuentes hoy usando solo 3 palabras!!</b></p><p>(mandame captura de que te salió esto sino no cuenta)</p>" }
+      },
+      {
+        id: 6, nombre: "Hamburguesa de ánimo", precio: 15, comida: "hamburguesa",
+        desc: "Para cuando el día viene pesado.",
+        contenido: {
+          tipo: "animo",
+          antes: "<p>OYE OYE OYE pediste esta hamburguesa de animo.</p><p><b>ANIMOOOOS, muchas gracias</b></p>",
+          lineasVacias: 50,
+          despues: "<p><b>MENTIRAAA</b>, amor suerte en todo, yo se que lo lograrás, deja de ser tan flojita y levantate de la cama oye te vas a pudrir allí creo yo JAJAJAJA, sal cuando puedas, se feliz, haz lo que te gusta y que nadie apague tu brillo, ningun examen ni nadie ok!!, yo se que tu puedes, solo que te falta algo de voluntad, pero igual tu eres una MEONA y vas a poder con todo!!!</p>"
+        }
+      },
+      {
+        id: 7, nombre: "Jugo especial de mención honorífica", precio: 20, comida: "jugo",
+        desc: "Un reconocimiento oficial, solo para ti.",
+        contenido: {
+          tipo: "diploma",
+          encabezado: "Restaurante Los Pastrulos",
+          titulo: "Diploma de Mención Honorífica",
+          otorgadoA: "La más pastrula de todas",
+          texto: "Por su destacada trayectoria en el noble arte de ser fastidiosha, por robarse el corazón de este servidor sin pedir permiso y por hacer que cada día sea más bonito solo con existir, se le confiere con todos los honores el título de",
+          distincion: "Pastrula Honoris Causa",
+          dedicatoria: "Con amor, admiración y un poquito de miedo a tus mordidas.",
+          firma: "Luk",
+          cargo: "Fundador, chef y novio oficial",
+          fecha: "5 de diciembre de 2026"
+        }
+      },
+      {
+        id: 8, nombre: "Frappe de capricho virtual", precio: 20, comida: "frappe",
+        desc: "Hoy te sigo la corriente en lo que quieras.",
+        contenido: { tipo: "texto", mensaje: "<p>Dime un capricho que hayas querido cumplir obvio yo te lo cumplo osiosi</p>" }
+      },
+      {
+        id: 9, nombre: "Alitas de adelanto futuro", precio: 30, comida: "alitas",
+        desc: "Una pista de un regalo que se viene más adelante.",
+        contenido: { tipo: "texto", mensaje: "<p>capaz en un regalo de estos se viene tu apodo, nose JAJAJAJ, imaginateeee</p>" }
+      },
+      {
+        id: 10, nombre: "Plato fuerte secreto", precio: 35, comida: "cloche",
+        desc: "Un secreto mío que no le he contado a cualquiera.",
+        contenido: { tipo: "texto", mensaje: "<p>Un secreto mio y que me da verguenza contar es que yo antes tenía un problema para comer, te digo hace como 3 o 4 años, tipo intentaba comer y me daba asco todo o comia muy poco y luego me daba asco, recuerdo cuando me paso por primera vez, fue bien raro y después creo que tardé como más de un año en recuperarme de eso, por que cuando me recuperé fui de apocos, luego no me gustaba comer fuera o que otras personas me vieran, me seguía dando asco, pero poco a poco se me fue pasando el miedo la verdad, nunca supe lo que me paso, por que fue de la nada.. aunque lo mismo me pasaba cuando simplemente iba a clases, como que me daba asco de la nada estar ahí en un lugar que no fuera mi casa, no se porque siempre me puse así, pero felizmente ya se me pasó.</p><p>se que puede ser un secreto no tan bueno que digamos pero si me da verguenza contar y creo que solo te lo he contado a ti (si es que vez esto obvio)</p>" }
+      }
+    ],
+    // ✏️ Galleta de la fortuna: sale una al azar (buenas y malas)
+    fortunas: [
+      "la galleta dice que hoy vas a estar mas fastidiosha que nunca… o sea normal, nada nuevo JAJAJAJ",
+      "hoy te vas a levantar temprano. MENTIRA, ni la galleta se lo cree JAJAJAJ",
+      "hoy doki va a ir a tu casa a morderte los tobillos, el kbron ya sabe donde vives ok",
+      "hoy te va a tocar un match de roblox horrible y te lo vas a tener que poner igual JAJAJAJ",
+      "la galleta dice que hoy ganas en todo… menos contra mi, ahi pierdes como siempre osiosi",
+      "hoy se te va a caer el pan como a mi en primaria :,v cuida tu desayuno babosha",
+      "hoy vas a decir «ya voy» y no vas a ir, viste viste viste, la galleta te conoce",
+      "fortuna del dia: te vas a bañar. bueno… capaz, nose, la galleta tampoco esta segura",
+      "hoy vas a abrir la refri 5 veces buscando algo que no existe, y vas a volver a la cama",
+      "nivel de meona hoy: legendario 🏆 ni la galleta puede contigo",
+      "hoy alguien te va a extrañar demasiado… se llama Luk y es medio tonto, cuidalo",
+      "la galleta dice que hoy eres la mas linda de todas. la galleta esta comprada pero igual es verdad",
+      "hoy vas a tener suerte en todo amor, la galleta te quiere (pero yo mas, no le hagas caso)",
+      "hoy te toca abrazo obligatorio, si no lo cobras la galleta se pone a llorar",
+      "cuidado: hoy hay 99% de probabilidad de chismear. el otro 1% es para dormir",
+      "hoy vas a reprobar… no mentira JAJAJAJ, vas a aprobar todo pastrula, pero estudia ok",
+      "la galleta se rompio mal y solo dice: «deja de ser tan flojita». sorry, yo no fui",
+      "fortuna: hoy vas a pensar en mi como 300 veces. si son menos te jodes, la galleta no miente",
+      "hoy vas a querer jugar conmigo y yo voy a decir que si. eso no es fortuna, es spoiler",
+      "la galleta dice que hoy tu cama te va a extrañar… ah no, si nunca te levantas JAJAJAJ"
+    ],
+    // ✏️ Bocadito de cumplido: sale uno al azar
+    cumplidos: [
+      "Oye, ¿eres panadera? Porque tu papá es un bombón 7w7",
+      "Quisiera ser kk de paloma para caerte en la cabeza y que digas: «ay, qué suerte» 🍀",
+      "¿Te dolió cuando te caíste del cielo? Porque yo me caí de la cama cuando te vi.",
+      "¿Eres Google? Porque tienes todo lo que busco.",
+      "Quisiera ser piojo para perderme en tu cabello.",
+      "Ojalá fueras puré de papa, para comerte todos los días (es mi comida favorita, tómalo como cumplido).",
+      "Si fueras un zancudo, te dejaría picarme todas las noches.",
+      "¿Tienes un mapa? Porque me perdí en tus ojos.",
+      "Eres como un error 404: no encuentro a nadie como tú.",
+      "Si ser bonita fuera delito, tendrías cadena perpetua (y yo sería tu cómplice).",
+      "Me gustas más de lo que a ti te gusta tu cama. Y eso ya es decir demasiado.",
+      "Eres la skin legendaria que nunca me salió en ningún juego.",
+      "Quisiera ser tu wifi para que siempre te conectes a mí.",
+      "Mi mamá me dijo que no hablara con extraños, pero tú eres demasiado bonita para ser real, así que no cuentas.",
+      "Eres tan linda que hasta Doki dejaría de morderme solo para mirarte.",
+      "Eres como Re:Zero: si me muero, vuelvo solo para volver a encontrarte.",
+      "Hollow Knight es mi juego favorito, pero tú eres mi persona favorita. Ni se compara."
+    ],
+    final: {
+      titulo: "¡Gracias por comer en Los Pastrulos! 💗",
+      mensaje: "<p>Vuelve pronto, la casa siempre te guarda tu mesa.</p>"
+    }
   },
   6: {
     titulo: "Día 6",
