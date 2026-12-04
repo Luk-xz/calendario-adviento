@@ -3326,6 +3326,94 @@ section[id] { scroll-margin-top: calc(var(--header-h) + var(--safe-top) + 8px); 
 .sudo__estado { min-height: 1.4em; margin: 0; font-size: .9rem; font-weight: 600; color: var(--c10-deep); }
 .sudo__final { margin-top: 1rem; animation: aparecer .5s var(--ease) both; }
 
+/* ---------- Día 11 · Raspa y gana ---------- */
+.raspa__tarjeta {
+  position: relative;
+  padding: 1rem 1rem 1.1rem;
+  border: 3px solid var(--ink);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255, 255, 255, .5) 0 8px, transparent 9px),
+    radial-gradient(circle at 88% 80%, rgba(255, 255, 255, .4) 0 10px, transparent 11px),
+    linear-gradient(135deg, #F9D3DC, #D9CCF2);
+  box-shadow: 0 8px 0 -2px rgba(74, 58, 92, .2), var(--shadow);
+}
+.raspa__cab { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.raspa__marca { font-family: var(--font-script); font-size: 1.35rem; font-weight: 700; color: var(--c10-deep); }
+.raspa__num {
+  padding: .1rem .6rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .75);
+  font-size: .72rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.raspa__intro { margin: .4rem 0 .9rem; font-size: .9rem; }
+.raspa__monedas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(.5rem, 3vw, 1.2rem);
+  justify-items: center;
+}
+.moneda-r {
+  position: relative;
+  width: min(100%, 120px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 5px 0 rgba(74, 58, 92, .2);
+}
+.moneda-r__premio {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: .1rem;
+}
+.moneda-r__emoji { font-size: clamp(2rem, 9vw, 2.8rem); line-height: 1; }
+.moneda-r__nombre { font-size: .72rem; font-weight: 700; color: var(--ink-soft); }
+.moneda-r__capa {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+  transition: opacity .4s;
+}
+.moneda-r.is-raspada .moneda-r__capa { opacity: 0; pointer-events: none; }
+.moneda-r.is-raspada .moneda-r__emoji { animation: rebote .5s var(--ease); }
+.moneda-r.is-ganadora { border-color: var(--gold-3); box-shadow: 0 0 0 4px var(--gold-2), 0 5px 0 rgba(74, 58, 92, .2); animation: saltar .6s var(--ease) 2; }
+.raspa__floja {
+  margin-top: .9rem;
+  padding: .2rem .4rem;
+  border: 0;
+  background: none;
+  color: var(--c30-ink);
+  font: inherit;
+  font-size: .8rem;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.raspa__floja[hidden] { display: none; }
+.raspa__resultado { margin-top: 1rem; }
+.raspa__resultado:empty { display: none; }
+.raspa__msg {
+  margin: 0;
+  padding: .9rem 1rem;
+  border-radius: 16px;
+  background: var(--c30-soft);
+  font-weight: 600;
+  animation: aparecer .4s var(--ease) both;
+}
+.raspa__msg--consuelo { background: var(--gold-1); color: var(--gold-ink); }
+.raspa__msg--casi { background: var(--c10-soft); color: var(--c10-darker); }
+.raspa__vale { margin: .8rem auto 0; }
+
 /* =====================================================================
    EFECTOS: nieve, pétalos y confeti
    ===================================================================== */

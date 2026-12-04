@@ -769,7 +769,8 @@
     'js/dias/dia-06-prefieres.js',
     'js/dias/dia-07-animos.js',
     'js/dias/dia-09-crucigrama.js',
-    'js/dias/dia-10-sudoku.js'
+    'js/dias/dia-10-sudoku.js',
+    'js/dias/dia-11-raspa.js'
   ];
 
   function cargarExperiencias() {

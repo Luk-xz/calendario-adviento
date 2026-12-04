@@ -485,12 +485,43 @@ window.REGALOS = {
       mensaje: "<p>✏️ Escribe aquí el mensaje bonito que sale al terminar el sudoku.</p>"
     }
   },
+  /* Día 11 · Raspa y gana (js/dias/dia-11-raspa.js)
+     3 monedas para raspar. Con 3 Lyns (hamsters) gana el vale.
+     La probabilidad de ganar sube con cada tarjeta, así que siempre termina ganando. */
   11: {
-    titulo: "Día 11",
-    mensaje: "<p>✏️ Escribe aquí el regalo del día 11.</p>",
-    imagen: "",
-    enlace: "",
-    textoEnlace: ""
+    tipo: "raspa",
+    titulo: "Día 11 · Raspa y gana",
+    intro: "Raspa las 3 monedas con el dedo (o el mouse). Si te salen <b>3 Lyns seguidos</b> te ganas el premio mayor!!",
+    ganador: "lyn",
+    // Probabilidad de que salgan los 3 Lyns en la tarjeta 1, 2, 3… (la última se repite)
+    probabilidades: [0.15, 0.3, 0.5, 0.75, 1],
+    simbolos: {
+      lyn: { emoji: "🐹", nombre: "Lyn" },
+      doki: { emoji: "🐶", nombre: "Doki" },
+      pure: { emoji: "🥔", nombre: "Puré" },
+      control: { emoji: "🎮", nombre: "Control" },
+      zzz: { emoji: "💤", nombre: "Zzz" }
+    },
+    // Si salen 3 iguales que NO son Lyns: premio de consuelo
+    consuelo: {
+      doki: "¡¡3 Dokis!! te ganaste… 3 mordidas de Doki. ¿felicidades? JAJAJAJ",
+      pure: "¡¡3 purés!! te ganaste un puré imaginario, ñam ñam. no se come pero cuenta",
+      control: "¡¡3 controles!! te ganaste una partida conmigo, esa sí es real ok, cóbrala",
+      zzz: "¡¡3 Zzz!! te ganaste 5 minutitos más en la cama. de nada floja"
+    },
+    casi: "¡¡2 Lyns!! uyyy casi casi, el tercero se escapó a su rueda. otra vez!!",
+    nada: [
+      "nada… sigue raspando pastrula",
+      "nop, esta tarjeta estaba vacía. la siguiente seguro que sí (no te prometo nada JAJAJ)",
+      "ni un Lyn a la vista. los hamsters están durmiendo, despiértalos con otra tarjeta",
+      "esta no fue, pero la suerte de meona no falla. otra!!",
+      "cero premios, cero Lyns, cero todo. intenta de nuevo osiosi"
+    ],
+    vale: {
+      titulo: "1 día de hacer lo que tú quieras",
+      detalle: "Canjeable un día a elección · Yo obedezco sin reclamar · No caduca",
+      mensaje: "<p>¡¡GANASTE!! salieron los 3 Lyns, así que ese día mandas tú: lo que quieras hacer, jugar, ver o comer, yo te sigo. mándame captura de este vale para cobrarlo!!</p>"
+    }
   },
   12: {
     titulo: "Día 12 · ¡Regalo especial! ✨",
