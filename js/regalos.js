@@ -432,12 +432,22 @@ window.REGALOS = {
       { dia: 18, mensaje: "<p>ÚLTIMO DÍA DE EXÁMENES AMOR!!! hoy terminas todo y después eres libre: libre para dormir, jugar, salir y fastidiarme todo lo que quieras.</p><p>pase lo que pase con las notas, yo estoy demasiado orgulloso de ti. dale con todo una última vez, te amo mucho!!</p>" }
     ]
   },
+  /* Día 8 · Fotos de bebé + anécdotas (mismo formato que el día 4, js/dias/dia-04-perro.js)
+     Guarda las fotos en assets/regalos/dia-08/ con estos nombres. */
   8: {
-    titulo: "Día 8",
-    mensaje: "<p>✏️ Escribe aquí el regalo del día 8.</p>",
-    imagen: "",
-    enlace: "",
-    textoEnlace: ""
+    tipo: "fotos",
+    titulo: "Día 8 · Mini Luk!!",
+    fotos: [
+      { imagen: "assets/regalos/dia-08/bebe-1.jpg", pie: "cuando me dicen que hay examen sorpresa" },
+      { imagen: "assets/regalos/dia-08/bebe-2.jpg", pie: "cuando me dices que sí a jugar" }
+    ],
+    mensaje: "<p>✏️ Escribe aquí un mensajito para acompañar las fotos.</p>",
+    // ✏️ Escribe tus anécdotas chistosas de cuando eras niño (agrega o quita libremente)
+    anecdotas: [
+      { titulo: "Anécdota 1", texto: "<p>✏️ Escribe aquí tu primera anécdota de niño.</p>" },
+      { titulo: "Anécdota 2", texto: "<p>✏️ Escribe aquí tu segunda anécdota de niño.</p>" },
+      { titulo: "Anécdota 3", texto: "<p>✏️ Escribe aquí tu tercera anécdota de niño.</p>" }
+    ]
   },
   9: {
     titulo: "Día 9",
