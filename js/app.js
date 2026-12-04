@@ -767,7 +767,8 @@
     'js/dias/dia-04-perro.js',
     'js/dias/dia-05-menu.js',
     'js/dias/dia-06-prefieres.js',
-    'js/dias/dia-07-animos.js'
+    'js/dias/dia-07-animos.js',
+    'js/dias/dia-09-crucigrama.js'
   ];
 
   function cargarExperiencias() {

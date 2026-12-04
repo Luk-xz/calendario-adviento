@@ -449,12 +449,27 @@ window.REGALOS = {
       { titulo: "Anécdota 3", texto: "<p>✏️ Escribe aquí tu tercera anécdota de niño.</p>" }
     ]
   },
+  /* Día 9 · Crucigrama personalizado (js/dias/dia-09-crucigrama.js)
+     Solo pon las palabras y sus pistas: el crucigrama se arma SOLO
+     (busca dónde cruzar las palabras). Las tildes no importan.
+     ✏️ Las palabras de abajo son de EJEMPLO, cámbialas por las tuyas. */
   9: {
-    titulo: "Día 9",
-    mensaje: "<p>✏️ Escribe aquí el regalo del día 9.</p>",
-    imagen: "",
-    enlace: "",
-    textoEnlace: ""
+    tipo: "crucigrama",
+    titulo: "Día 9 · Crucigrama de nosotros",
+    intro: "<p>✏️ Escribe aquí la intro del crucigrama.</p>",
+    palabras: [
+      { respuesta: "PASTRULA", pista: "✏️ Pista de ejemplo 1" },
+      { respuesta: "ROBLOX", pista: "✏️ Pista de ejemplo 2" },
+      { respuesta: "DOKI", pista: "✏️ Pista de ejemplo 3" },
+      { respuesta: "PURE", pista: "✏️ Pista de ejemplo 4" },
+      { respuesta: "DISCORD", pista: "✏️ Pista de ejemplo 5" },
+      { respuesta: "BRASIL", pista: "✏️ Pista de ejemplo 6" },
+      { respuesta: "LYNPESOS", pista: "✏️ Pista de ejemplo 7" }
+    ],
+    final: {
+      titulo: "¡¡Crucigrama completo!!",
+      mensaje: "<p>✏️ Escribe aquí el mensaje que sale al terminar.</p>"
+    }
   },
   10: {
     titulo: "Día 10",
