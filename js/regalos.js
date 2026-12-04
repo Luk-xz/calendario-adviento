@@ -9,6 +9,19 @@
      enlace      → (opcional) link a una canción, video, cupón, etc.
      textoEnlace → (opcional) texto del botón del enlace
    Los días 12 y 24 son los especiales (dorados).
+   ---------------------------------------------------------------------
+   REGLAS DEL PROYECTO (para futuros chats · detalle en el archivo de reglas local)
+   · Responder en español. Commits Conventional Commits en español, uno
+     por día, SOLO a nombre de Luk-xz: nunca coautores ni otro
+     contribuidor en commits, PRs ni archivos. No hacer push sin que lo pida.
+   · Cada cambio se copia a la carpeta -Prueba (sincronizar-prueba.bat);
+     lo único distinto entre las dos es modoPrueba en js/config.js.
+   · Sin emojis de caras, ojos ni personas: usar !!, JAJAJ, :v, :'v, 7w7.
+   · Tono de broma y cariñoso; los textos personales los escribe Luk.
+   · Este archivo lo edita Luk: respetar sus textos tal cual (solo
+     corregir typos obvios). ✏️ = texto de ejemplo; buscar
+     "FALTA COMPLETAR" para ver lo pendiente.
+   · Lo privado del día 5 (secreto y anécdota) no se reutiliza en otros días.
    ===================================================================== */
 window.REGALOS = {
   /* Día 1 · Matchs (js/dias/dia-01-matchs.js)
@@ -392,6 +405,7 @@ window.REGALOS = {
       { opciones: [["🧸", "Un abrazo"], ["😘", "Un beso"]], yo: 1 },
       { opciones: [["🛏️", "Quedarte en tu cama todo el día"], ["💗", "Pasar el día conmigo"]], yo: 2 }
     ],
+    // ⚠️ FALTA COMPLETAR: confirmar que TODAS las respuestas "yo" sean las tuyas (ya cambiaste la 3, 4, 5 y 10).
     // Según cuántas coincidan (de mayor a menor)
     resultados: [
       { desde: 17, titulo: "¡¡Almas gemelas!! 💞", mensaje: "<p>Ya está, confirmado: estamos hechos el uno para el otro. Ni la galleta de la fortuna lo vio venir JAJAJAJ</p>" },
@@ -412,6 +426,7 @@ window.REGALOS = {
       para: "Para la pastrula más chambeadora,",
       // ✏️ ESCRIBE AQUÍ TU CARTA (puedes poner varios <p>…</p>)
       mensaje: "<p>✏️ Escribe aquí tu carta especial de ánimos para sus exámenes.</p>",
+      // ⚠️ FALTA COMPLETAR: escribir la carta especial de ánimos para sus exámenes.
       firma: "— Luk 💗"
     },
     paquete: {
@@ -441,13 +456,16 @@ window.REGALOS = {
       { imagen: "assets/regalos/dia-08/bebe-1.jpg", pie: "cuando me dicen que hay examen sorpresa" },
       { imagen: "assets/regalos/dia-08/bebe-2.jpg", pie: "cuando me dices que sí a jugar" }
     ],
+    // ⚠️ OPCIONAL: los pies de foto son de ejemplo, cámbialos si quieres.
     mensaje: "<p>✏️ Escribe aquí un mensajito para acompañar las fotos.</p>",
+    // ⚠️ FALTA COMPLETAR: el mensajito que va debajo de las fotos.
     // ✏️ Escribe tus anécdotas chistosas de cuando eras niño (agrega o quita libremente)
     anecdotas: [
       { titulo: "Anécdota 1", texto: "<p>✏️ Escribe aquí tu primera anécdota de niño.</p>" },
       { titulo: "Anécdota 2", texto: "<p>✏️ Escribe aquí tu segunda anécdota de niño.</p>" },
       { titulo: "Anécdota 3", texto: "<p>✏️ Escribe aquí tu tercera anécdota de niño.</p>" }
     ]
+    // ⚠️ FALTA COMPLETAR: escribir las 3 anécdotas chistosas de niño (y sus títulos si quieres).
   },
   /* Día 9 · Crucigrama personalizado (js/dias/dia-09-crucigrama.js)
      Solo pon las palabras y sus pistas: el crucigrama se arma SOLO
@@ -457,6 +475,7 @@ window.REGALOS = {
     tipo: "crucigrama",
     titulo: "Día 9 · Crucigrama de nosotros",
     intro: "<p>✏️ Escribe aquí la intro del crucigrama.</p>",
+    // ⚠️ FALTA COMPLETAR: la intro del crucigrama.
     palabras: [
       { respuesta: "PASTRULA", pista: "✏️ Pista de ejemplo 1" },
       { respuesta: "ROBLOX", pista: "✏️ Pista de ejemplo 2" },
@@ -466,9 +485,11 @@ window.REGALOS = {
       { respuesta: "BRASIL", pista: "✏️ Pista de ejemplo 6" },
       { respuesta: "LYNPESOS", pista: "✏️ Pista de ejemplo 7" }
     ],
+    // ⚠️ FALTA COMPLETAR: cambiar estas palabras de ejemplo por las reales, cada una con su pista.
     final: {
       titulo: "¡¡Crucigrama completo!!",
       mensaje: "<p>✏️ Escribe aquí el mensaje que sale al terminar.</p>"
+      // ⚠️ FALTA COMPLETAR: el mensaje que sale al terminar el crucigrama.
     }
   },
   /* Día 10 · Sudoku de dificultad media (js/dias/dia-10-sudoku.js)
@@ -483,6 +504,7 @@ window.REGALOS = {
     final: {
       titulo: "¡¡Lo resolviste!!",
       mensaje: "<p>✏️ Escribe aquí el mensaje bonito que sale al terminar el sudoku.</p>"
+      // ⚠️ FALTA COMPLETAR: el mensaje bonito que sale al terminar el sudoku.
     }
   },
   /* Día 11 · Raspa y gana (js/dias/dia-11-raspa.js)
@@ -526,6 +548,7 @@ window.REGALOS = {
   12: {
     titulo: "Día 12 · ¡Regalo especial! ✨",
     mensaje: "<p>✏️ Escribe aquí el regalo ESPECIAL del día 12.</p>",
+    // ⚠️ FALTA COMPLETAR: regalo ESPECIAL (casilla dorada) del día 12, todavía sin diseñar.
     imagen: "",
     enlace: "",
     textoEnlace: ""
@@ -533,6 +556,7 @@ window.REGALOS = {
   13: {
     titulo: "Día 13",
     mensaje: "<p>✏️ Escribe aquí el regalo del día 13.</p>",
+    // ⚠️ FALTA COMPLETAR: regalo del día 13, todavía sin diseñar.
     imagen: "",
     enlace: "",
     textoEnlace: ""
@@ -540,6 +564,7 @@ window.REGALOS = {
   14: {
     titulo: "Día 14",
     mensaje: "<p>✏️ Escribe aquí el regalo del día 14.</p>",
+    // ⚠️ FALTA COMPLETAR: regalo del día 14, todavía sin diseñar.
     imagen: "",
     enlace: "",
     textoEnlace: ""
@@ -547,6 +572,7 @@ window.REGALOS = {
   15: {
     titulo: "Día 15",
     mensaje: "<p>✏️ Escribe aquí el regalo del día 15.</p>",
+    // ⚠️ FALTA COMPLETAR: regalo del día 15, todavía sin diseñar.
     imagen: "",
     enlace: "",
     textoEnlace: ""
@@ -554,6 +580,7 @@ window.REGALOS = {
   16: {
     titulo: "Día 16",
     mensaje: "<p>✏️ Escribe aquí el regalo del día 16.</p>",
+    // ⚠️ FALTA COMPLETAR: regalo del día 16, todavía sin diseñar.
     imagen: "",
     enlace: "",
     textoEnlace: ""
@@ -561,6 +588,7 @@ window.REGALOS = {
   17: {
     titulo: "Día 17",
     mensaje: "<p>✏️ Escribe aquí el regalo del día 17.</p>",
+    // ⚠️ FALTA COMPLETAR: regalo del día 17, todavía sin diseñar.
     imagen: "",
     enlace: "",
     textoEnlace: ""
@@ -568,6 +596,7 @@ window.REGALOS = {
   18: {
     titulo: "Día 18",
     mensaje: "<p>✏️ Escribe aquí el regalo del día 18.</p>",
+    // ⚠️ FALTA COMPLETAR: regalo del día 18, todavía sin diseñar.
     imagen: "",
     enlace: "",
     textoEnlace: ""
@@ -575,6 +604,7 @@ window.REGALOS = {
   19: {
     titulo: "Día 19",
     mensaje: "<p>✏️ Escribe aquí el regalo del día 19.</p>",
+    // ⚠️ FALTA COMPLETAR: regalo del día 19, todavía sin diseñar.
     imagen: "",
     enlace: "",
     textoEnlace: ""
@@ -582,6 +612,7 @@ window.REGALOS = {
   20: {
     titulo: "Día 20",
     mensaje: "<p>✏️ Escribe aquí el regalo del día 20.</p>",
+    // ⚠️ FALTA COMPLETAR: regalo del día 20, todavía sin diseñar.
     imagen: "",
     enlace: "",
     textoEnlace: ""
@@ -589,6 +620,7 @@ window.REGALOS = {
   21: {
     titulo: "Día 21",
     mensaje: "<p>✏️ Escribe aquí el regalo del día 21.</p>",
+    // ⚠️ FALTA COMPLETAR: regalo del día 21, todavía sin diseñar.
     imagen: "",
     enlace: "",
     textoEnlace: ""
@@ -596,6 +628,7 @@ window.REGALOS = {
   22: {
     titulo: "Día 22",
     mensaje: "<p>✏️ Escribe aquí el regalo del día 22.</p>",
+    // ⚠️ FALTA COMPLETAR: regalo del día 22, todavía sin diseñar.
     imagen: "",
     enlace: "",
     textoEnlace: ""
@@ -603,6 +636,7 @@ window.REGALOS = {
   23: {
     titulo: "Día 23",
     mensaje: "<p>✏️ Escribe aquí el regalo del día 23.</p>",
+    // ⚠️ FALTA COMPLETAR: regalo del día 23, todavía sin diseñar.
     imagen: "",
     enlace: "",
     textoEnlace: ""
@@ -610,6 +644,7 @@ window.REGALOS = {
   24: {
     titulo: "Día 24 · ¡Feliz Nochebuena! 🌟",
     mensaje: "<p>✏️ Escribe aquí el regalo ESPECIAL del día 24.</p>",
+    // ⚠️ FALTA COMPLETAR: regalo ESPECIAL (casilla dorada) del día 24, todavía sin diseñar.
     imagen: "",
     enlace: "",
     textoEnlace: ""

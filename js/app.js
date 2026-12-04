@@ -1,5 +1,18 @@
 /* =====================================================================
    CALENDARIO DE ADVIENTO — Lógica principal
+   ---------------------------------------------------------------------
+   REGLAS DEL PROYECTO (para futuros chats · detalle en el archivo de reglas local)
+   · Responder en español. Commits Conventional Commits en español, uno
+     por día, SOLO a nombre de Luk-xz: nunca coautores ni otro
+     contribuidor en commits, PRs ni archivos. No hacer push sin que lo pida.
+   · Cada cambio se copia a la carpeta -Prueba (sincronizar-prueba.bat);
+     lo único distinto entre las dos es modoPrueba en js/config.js.
+   · Sin emojis de caras, ojos ni personas: usar !!, JAJAJ, :v, :'v, 7w7.
+   · Tono de broma y cariñoso; los textos personales los escribe Luk.
+   · 12 y 24 son especiales (doradas), la 24 va al centro; cada casilla
+     abre a las 7:00 a.m. hora Perú.
+   · Un regalo interactivo nuevo = archivo en js/dias/ + tipo en
+     regalos.js + ruta en SCRIPTS_DIAS + bloque CSS "Día X".
    ===================================================================== */
 (function () {
   'use strict';

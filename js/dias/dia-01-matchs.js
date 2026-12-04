@@ -3,6 +3,17 @@
    Paso 1: matchs de Roblox  →  Paso 2: matchs de perfil  →  Final
    En cada paso puede elegir el que más le guste o "seguir buscando".
    Los textos e imágenes se editan en js/regalos.js (día 1).
+   ---------------------------------------------------------------------
+   REGLAS DEL PROYECTO (para futuros chats · detalle en el archivo de reglas local)
+   · Responder en español. Commits Conventional Commits en español, uno
+     por día, SOLO a nombre de Luk-xz: nunca coautores ni otro
+     contribuidor en commits, PRs ni archivos. No hacer push sin que lo pida.
+   · Cada cambio se copia a la carpeta -Prueba (sincronizar-prueba.bat);
+     lo único distinto entre las dos es modoPrueba en js/config.js.
+   · Sin emojis de caras, ojos ni personas: usar !!, JAJAJ, :v, :'v, 7w7.
+   · Tono de broma y cariñoso; los textos personales los escribe Luk.
+   · El contenido (textos, fotos, precios…) se edita en js/regalos.js,
+     no aquí. Animaciones caricaturescas y que funcione en celular.
    ===================================================================== */
 (function () {
   'use strict';

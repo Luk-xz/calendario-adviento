@@ -1,6 +1,19 @@
 /* =====================================================================
    CONFIGURACIÓN DEL CALENDARIO
    Todo lo que quieras personalizar (textos, fecha, hora) está aquí.
+   ---------------------------------------------------------------------
+   REGLAS DEL PROYECTO (para futuros chats · detalle en el archivo de reglas local)
+   · Responder en español. Commits Conventional Commits en español, uno
+     por día, SOLO a nombre de Luk-xz: nunca coautores ni otro
+     contribuidor en commits, PRs ni archivos. No hacer push sin que lo pida.
+   · Cada cambio se copia a la carpeta -Prueba (sincronizar-prueba.bat);
+     lo único distinto entre las dos es modoPrueba en js/config.js.
+   · Sin emojis de caras, ojos ni personas: usar !!, JAJAJ, :v, :'v, 7w7.
+   · Tono de broma y cariñoso; los textos personales los escribe Luk.
+   · modoPrueba va en false en esta carpeta y en true SOLO en -Prueba.
+   · Desbloqueo a las 7:00 a.m. hora Perú. Los mensajes de bloqueo son
+     chistosos y distintos; apodos: Rosa, Meli, Pastrula, Chiquilla,
+     Melilyn, Babosha.
    ===================================================================== */
 window.CONFIG = {
   /* ---------- Modo prueba ----------
