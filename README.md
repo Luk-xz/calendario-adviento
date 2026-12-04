@@ -1,50 +1,93 @@
 # 🎄 Calendario de Adviento
 
-Página web tipo calendario de adviento (1 al 24 de diciembre). Cada casilla se desbloquea
-**a las 7:00 a.m. hora Perú** de su día. Si se intenta abrir antes, aparece un mensaje emergente
-chistoso con la cuenta regresiva en vivo. Las casillas **12 y 24** son especiales (doradas).
+> Un calendario de adviento web, diseñado y desarrollado como regalo personal para una persona especial durante diciembre de 2026.
 
-Hecha solo con **HTML, CSS y JavaScript** (sin dependencias). Funciona en PC, tablet y celular
-(Android e iOS).
+## Descripción
 
-## Estructura
+**Calendario de Adviento** es una página web interactiva que reinterpreta la tradición de contar
+los días hasta Navidad. Del **1 al 24 de diciembre**, cada mañana se habilita una nueva casilla
+con una sorpresa distinta, pensada y preparada a mano para quien la recibe.
+
+El proyecto busca que la experiencia se sienta cercana y divertida: cada casilla se desbloquea
+a su hora exacta, los intentos de adelantarse tienen su propia respuesta, y algunas casillas
+especiales guardan los momentos más importantes del mes.
+
+> Para no arruinar la sorpresa, este documento describe **cómo funciona** el proyecto, pero
+> no **qué contiene** cada día.
+
+## Características
+
+- **Desbloqueo por fecha y hora**: cada casilla se abre a las **7:00 a.m. hora de Perú (UTC-5)**
+  de su día, sin importar la zona horaria del dispositivo.
+- **Cuenta regresiva en vivo** para la próxima sorpresa y mensajes emergentes distintos cuando
+  se intenta abrir una casilla antes de tiempo.
+- **Casillas especiales** (12 y 24) destacadas en dorado, con el 24 al centro del tablero.
+- **Sorpresas interactivas modulares**: cada día puede tener su propia experiencia, cargada desde
+  un módulo independiente.
+- **Progreso guardado en el navegador**: las casillas abiertas y el avance de cada sorpresa se
+  conservan entre visitas.
+- **Diseño adaptable** para computadora, tablet y celular (Android e iOS).
+- **Accesibilidad**: navegación con teclado, foco controlado en las ventanas emergentes y
+  respeto por la preferencia de "reducir movimiento".
+- **Modo de prueba** para revisar todas las casillas durante el desarrollo sin esperar a su fecha.
+
+## Tecnologías
+
+- **HTML5**, **CSS3** y **JavaScript** (ES6+), sin frameworks ni dependencias externas.
+- Tipografías de Google Fonts (Quicksand y Dancing Script).
+- Gráficos en **SVG** y animaciones con CSS.
+- `localStorage` para guardar el progreso.
+- Publicación como sitio estático.
+
+## Diseño visual
+
+La interfaz sigue la regla de color **60 · 30 · 10**, inspirada en flores de camelia y lavanda:
+
+| Proporción | Color                    | Hex       | Uso                               |
+| ---------- | ------------------------ | --------- | --------------------------------- |
+| 60 %       | Pétalo de camelia blanca | `#FFF7F5` | Fondos generales                  |
+| 30 %       | Lavanda pastel           | `#D9CCF2` | Encabezado, secciones y pie       |
+| 10 %       | Camelia rosa             | `#DE5B7B` | Botones, logo y acentos           |
+
+Las casillas alternan **rojos y verdes pastel**, y las especiales usan **dorado** (`#F2C94C`).
+Cada casilla tiene un tamaño distinto para que el tablero se sienta más vivo. Las animaciones
+tienen un estilo caricaturesco y ligero.
+
+## Estructura del proyecto
 
 ```
-├── index.html             # Estructura: header, hero, cómo funciona, nota, calendario, footer
-├── manifest.webmanifest   # Ícono al "agregar a inicio" en Android
+├── index.html             # Página: encabezado, presentación, nota, calendario y pie
+├── manifest.webmanifest   # Ícono para "agregar a la pantalla de inicio"
 ├── css/
-│   └── styles.css         # Paleta 60-30-10, diseño responsivo y animaciones
+│   └── styles.css         # Estilos, paleta, diseño adaptable y animaciones
 ├── js/
-│   ├── config.js          # Fecha, hora, frases del header y mensajes chistosos
+│   ├── config.js          # Fechas, hora de desbloqueo, textos del encabezado y avisos
 │   ├── regalos.js         # Contenido de cada casilla (1 al 24)
-│   └── app.js             # Lógica: desbloqueo, modal, cuenta regresiva, efectos
+│   ├── app.js             # Lógica principal: desbloqueo, ventanas, cuentas regresivas
+│   └── dias/              # Un módulo por cada sorpresa interactiva
 └── assets/
-    ├── logo.svg           # Logo: calendario con corazón camelia (pestaña del navegador)
-    └── icons/             # Versiones PNG del logo (iPhone, Android, favicon)
+    ├── logo.svg           # Logo: calendario con corazón color camelia
+    ├── icons/             # Íconos para navegador, iPhone y Android
+    └── regalos/           # Imágenes y audios de cada día
 ```
 
-```
+## Cómo verlo en local
 
-##  Paleta 60 · 30 · 10
+No necesita instalación ni servidor: basta con abrir `index.html` en el navegador.
 
-| %    | Color                       | Hex       | Uso                                  |
-| ---- | --------------------------- | --------- | ------------------------------------ |
-| 60 % | Pétalo de camelia blanca    | `#FFF7F5` | Fondos generales                     |
-| 30 % | Lavanda pastel              | `#D9CCF2` | Header, banda de la nota, footer     |
-| 10 % | Camelia rosa                | `#DE5B7B` | Botones, logo, detalles y acentos    |
+Mientras se desarrolla, en la computadora se puede simular una fecha agregando al final de la
+dirección `?simular=2026-12-12T07:00`, o reiniciar el progreso guardado con `?reiniciar`.
 
-Casillas: rojos pastel (`#F2A0AB`, `#E78494`, `#F8C3C0`), verdes pastel (`#A6D8B9`, `#86C59E`,
-`#C6E8CF`) y dorado (`#F2C94C`) para los días especiales.
+## Publicación
 
-## Publicarla
+Al ser un sitio estático, se puede publicar en cualquier hosting de este tipo (por ejemplo
+Netlify, GitHub Pages o Vercel) sin configuración adicional.
 
-Al ser una página estática, se puede subir gratis a **GitHub Pages**, **Netlify** o **Vercel**
-sin configuración extra.
+## Convenciones
 
-> Nota: como todo vive en el navegador, alguien que sepa abrir el código fuente podría leer
-> `regalos.js` antes de tiempo. Para un regalo está perfecto; solo tenlo en cuenta.
+El historial de cambios sigue [Conventional Commits](https://www.conventionalcommits.org/es/)
+(`feat`, `fix`, `style`, `docs`, `chore`, `refactor`…), con un commit por cada día del calendario.
 
-## Commits
+## Autor
 
-El historial usa [Conventional Commits](https://www.conventionalcommits.org/es/):
-`feat`, `fix`, `style`, `docs`, `chore`, `refactor`…
+Proyecto diseñado y desarrollado por **[Luk-xz](https://github.com/Luk-xz)**.
