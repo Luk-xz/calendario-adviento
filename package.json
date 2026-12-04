@@ -1,0 +1,9 @@
+{
+  "name": "calendario-adviento",
+  "private": true,
+  "type": "module",
+  "description": "Calendario de adviento web. Solo usa dependencias para la función de Netlify que guarda el progreso.",
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}

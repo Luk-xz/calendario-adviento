@@ -1,0 +1,4 @@
+# Configuración de Netlify: página estática + función que guarda el progreso
+[build]
+  publish = "."
+  functions = "netlify/functions"

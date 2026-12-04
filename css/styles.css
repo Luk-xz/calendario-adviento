@@ -1052,6 +1052,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + var(--safe-top) + 8px); 
 
 .day.is-shaking { animation: sacudir .5s ease-in-out; }
 .day.is-popping { animation: saltar .55s var(--ease); }
+.day.is-cargando { cursor: progress; filter: brightness(.93); }
 
 /* =====================================================================
    FOOTER

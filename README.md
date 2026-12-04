@@ -24,8 +24,9 @@ especiales guardan los momentos más importantes del mes.
 - **Casillas especiales** (12 y 24) destacadas en dorado, con el 24 al centro del tablero.
 - **Sorpresas interactivas modulares**: cada día puede tener su propia experiencia, cargada desde
   un módulo independiente.
-- **Progreso guardado en el navegador**: las casillas abiertas y el avance de cada sorpresa se
-  conservan entre visitas.
+- **Progreso compartido**: las casillas abiertas y el avance de cada sorpresa se guardan en el
+  servidor (Netlify Functions + Netlify Blobs), así que valen para cualquier dispositivo; lo que
+  ya se completó no se puede repetir. Sin conexión, la página sigue funcionando con una copia local.
 - **Diseño adaptable** para computadora, tablet y celular (Android e iOS).
 - **Accesibilidad**: navegación con teclado, foco controlado en las ventanas emergentes y
   respeto por la preferencia de "reducir movimiento".
@@ -36,8 +37,8 @@ especiales guardan los momentos más importantes del mes.
 - **HTML5**, **CSS3** y **JavaScript** (ES6+), sin frameworks ni dependencias externas.
 - Tipografías de Google Fonts (Quicksand y Dancing Script).
 - Gráficos en **SVG** y animaciones con CSS.
-- `localStorage` para guardar el progreso.
-- Publicación como sitio estático.
+- **Netlify Functions** y **Netlify Blobs** para el progreso compartido, con `localStorage` como copia local.
+- Publicación en Netlify.
 
 ## Diseño visual
 
@@ -58,6 +59,10 @@ tienen un estilo caricaturesco y ligero.
 ```
 ├── index.html             # Página: encabezado, presentación, nota, calendario y pie
 ├── manifest.webmanifest   # Ícono para "agregar a la pantalla de inicio"
+├── netlify.toml           # Configuración de publicación en Netlify
+├── package.json           # Dependencia de la función de Netlify
+├── netlify/functions/
+│   └── estado.mjs         # Función que guarda y devuelve el progreso compartido
 ├── css/
 │   └── styles.css         # Estilos, paleta, diseño adaptable y animaciones
 ├── js/
@@ -80,8 +85,9 @@ dirección `?simular=2026-12-12T07:00`, o reiniciar el progreso guardado con `?r
 
 ## Publicación
 
-Al ser un sitio estático, se puede publicar en cualquier hosting de este tipo (por ejemplo
-Netlify, GitHub Pages o Vercel) sin configuración adicional.
+El sitio se publica en **Netlify** conectado al repositorio: cada cambio en `main` se publica
+solo, incluida la función del progreso compartido. Abierto en local, todo funciona igual, pero
+el progreso queda solo en ese navegador.
 
 ## Convenciones
 

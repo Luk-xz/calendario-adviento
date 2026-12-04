@@ -13,6 +13,9 @@
      abre a las 7:00 a.m. hora Perú.
    · Un regalo interactivo nuevo = archivo en js/dias/ + tipo en
      regalos.js + ruta en SCRIPTS_DIAS + bloque CSS "Día X".
+   · El progreso es COMPARTIDO para todos (servidor de Netlify): los
+     regalos guardan solo con api.guardar/api.leer. No jugar en la página
+     publicada para probar: se bloquea para ella. Probar en -Prueba.
    ===================================================================== */
 (function () {
   'use strict';
@@ -108,7 +111,95 @@
       .replace(/\s*([ap])\.\s*m\./g, ' $1. m.');
 
   /* ===================================================================
-     CASILLAS ABIERTAS (se recuerdan en el navegador)
+     PROGRESO COMPARTIDO
+     Todo lo que se hace en la página (casillas abiertas, respuestas,
+     juegos…) se guarda en el servidor (netlify/functions/estado.mjs),
+     así vale para todos los dispositivos: si un juego ya se terminó,
+     nadie más puede volver a intentarlo.
+     - Se copia en localStorage para que la página funcione al instante.
+     - Al cargar y antes de abrir cada casilla se trae lo del servidor
+       (lo del servidor manda).
+     - En la compu (file:// o localhost, ej. la carpeta -Prueba) no hay
+       servidor: todo queda solo en ese navegador, como antes.
+     =================================================================== */
+  const PREFIJO = `adviento-${C.anio}-`;
+  const URL_ESTADO = esEntornoLocal ? null : '/api/estado';
+  const CLAVE_PENDIENTES = `${PREFIJO}_pendientes`; // cambios que aún no se pudieron subir (no se sincroniza)
+  const pendientes = new Map();
+
+  const leerLocal = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const escribirLocal = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* modo privado */ } };
+
+  try {
+    Object.entries(JSON.parse(leerLocal(CLAVE_PENDIENTES) || '{}')).forEach(([k, v]) => pendientes.set(k, v));
+  } catch (e) { /* nada pendiente */ }
+
+  let timerSubida = null;
+  function guardarCompartido(clave, texto) {
+    escribirLocal(clave, texto);
+    if (!URL_ESTADO) return;
+    pendientes.set(clave, texto);
+    escribirLocal(CLAVE_PENDIENTES, JSON.stringify(Object.fromEntries(pendientes)));
+    clearTimeout(timerSubida);
+    timerSubida = setTimeout(subirPendientes, 400);
+  }
+
+  async function subirPendientes() {
+    if (!URL_ESTADO || !pendientes.size) return;
+    clearTimeout(timerSubida);
+    const lote = Object.fromEntries(pendientes);
+    try {
+      const r = await fetch(URL_ESTADO, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ cambios: lote }),
+        keepalive: true
+      });
+      if (!r.ok) return;
+      Object.entries(lote).forEach(([k, v]) => { if (pendientes.get(k) === v) pendientes.delete(k); });
+      escribirLocal(CLAVE_PENDIENTES, JSON.stringify(Object.fromEntries(pendientes)));
+    } catch (e) { /* sin internet: se reintenta en la próxima sincronización */ }
+  }
+
+  // Trae el progreso del servidor; devuelve true si lo logró
+  async function traerCompartido(esperaMax = 4000) {
+    if (!URL_ESTADO) return false;
+    await subirPendientes();
+    const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    const t = setTimeout(() => { if (ctrl) ctrl.abort(); }, esperaMax);
+    try {
+      const r = await fetch(URL_ESTADO, { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined });
+      if (!r.ok) return false;
+      const datos = await r.json();
+      const remoto = datos || {};
+      Object.entries(remoto).forEach(([k, v]) => {
+        if (k.indexOf(PREFIJO) === 0 && typeof v === 'string' && !pendientes.has(k)) escribirLocal(k, v);
+      });
+      // Lo que este navegador tenía guardado de antes y el servidor todavía no, se sube
+      let faltan = false;
+      try {
+        Object.keys(localStorage).forEach((k) => {
+          if (k.indexOf(PREFIJO) === 0 && k !== CLAVE_PENDIENTES && !(k in remoto) && !pendientes.has(k)) {
+            pendientes.set(k, localStorage.getItem(k));
+            faltan = true;
+          }
+        });
+      } catch (e) { /* sin almacenamiento */ }
+      if (faltan) subirPendientes();
+      // Casillas abiertas: se juntan las de este navegador con las del servidor
+      const delServidor = leerAbiertos();
+      delServidor.forEach((d) => abiertos.add(d));
+      if (abiertos.size > delServidor.size) guardarAbiertos();
+      return true;
+    } catch (e) {
+      return false;
+    } finally {
+      clearTimeout(t);
+    }
+  }
+
+  /* ===================================================================
+     CASILLAS ABIERTAS
      =================================================================== */
   const CLAVE = `adviento-${C.anio}-abiertos`;
 
@@ -131,7 +222,7 @@
   }
 
   function guardarAbiertos() {
-    try { localStorage.setItem(CLAVE, JSON.stringify(Array.from(abiertos))); } catch (e) { /* modo privado */ }
+    guardarCompartido(CLAVE, JSON.stringify(Array.from(abiertos)));
   }
 
   const abiertos = leerAbiertos();
@@ -316,9 +407,24 @@
     $('#progressBar').setAttribute('aria-valuenow', String(n));
   }
 
-  function alTocarDia(dia) {
-    if (estaDesbloqueado(dia)) abrirRegalo(dia);
-    else mostrarBloqueo(dia);
+  // Antes de abrir trae lo último del servidor, por si se jugó en otro dispositivo
+  let abriendo = false;
+  async function alTocarDia(dia) {
+    if (!estaDesbloqueado(dia)) {
+      mostrarBloqueo(dia);
+      return;
+    }
+    if (abriendo) return;
+    abriendo = true;
+    const b = botones[dia - 1];
+    if (URL_ESTADO) b.classList.add('is-cargando');
+    try {
+      await traerCompartido(2500);
+    } finally {
+      b.classList.remove('is-cargando');
+      abriendo = false;
+    }
+    abrirRegalo(dia);
   }
 
   /* ---------- Casilla bloqueada: mensaje chistoso + cuenta regresiva ---------- */
@@ -589,7 +695,7 @@
       }
     },
     guardar(clave, valor) {
-      try { localStorage.setItem(`adviento-${C.anio}-${clave}`, JSON.stringify(valor)); } catch (e) { /* modo privado */ }
+      guardarCompartido(`adviento-${C.anio}-${clave}`, JSON.stringify(valor));
     }
   };
 
@@ -626,7 +732,7 @@
     modal.addEventListener('click', (e) => {
       const abrir = e.target.closest('[data-open-day]');
       if (abrir) {
-        abrirRegalo(Number(abrir.dataset.openDay));
+        alTocarDia(Number(abrir.dataset.openDay));
         return;
       }
       if (e.target.closest('[data-close]')) cerrarModal();
@@ -795,6 +901,14 @@
     });
   }
 
+  // Trae el progreso del servidor y actualiza el tablero
+  async function sincronizar() {
+    if (await traerCompartido()) {
+      actualizarCalendario();
+      actualizarHero();
+    }
+  }
+
   function iniciar() {
     cargarExperiencias();
     const year = $('#year');
@@ -810,7 +924,11 @@
 
     tick();
     setInterval(tick, 1000);
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) { tick(); sincronizar(); }
+      else subirPendientes();
+    });
+    sincronizar();
   }
 
   iniciar();
