@@ -2782,6 +2782,183 @@ section[id] { scroll-margin-top: calc(var(--header-h) + var(--safe-top) + 8px); 
 @keyframes pulsoTexto { 50% { transform: scale(1.05); } }
 @keyframes papelSale { from { opacity: 0; transform: translateY(-16px) scaleY(.4) rotate(-1.5deg); } }
 
+/* ---------- Día 6 · ¿Qué prefieres? ---------- */
+.wyr { min-height: 280px; }
+
+.wyr__vs {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .6rem;
+  margin-bottom: .4rem;
+}
+.wyr__vs span {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--c10);
+  transform: rotate(-6deg);
+  animation: flotar 2.4s ease-in-out infinite;
+}
+.wyr__vs span:last-child { background: var(--c30-ink); transform: rotate(6deg); animation-delay: -1.2s; }
+.wyr__vs b { font-family: var(--font-script); font-size: 1.8rem; color: var(--ink-soft); }
+
+.wyr__juego { animation: matchEntra .3s var(--ease); }
+.wyr__top { display: grid; justify-items: center; gap: .1rem; }
+.wyr__timer {
+  width: min(320px, 100%);
+  height: 12px;
+  overflow: hidden;
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--c30-soft);
+}
+.wyr__timer span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #E86A7E, var(--c10), #F2C94C);
+  transform-origin: left center;
+  animation: wyrTiempo 6s linear forwards;
+}
+.wyr__timer.is-parado span { animation-play-state: paused; }
+
+.wyr__q { margin: 1rem 0 .8rem; font-size: 1.35rem; font-weight: 700; }
+
+.wyr__opciones {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: stretch;
+  gap: .5rem;
+}
+.wyr__op {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: .5rem;
+  min-height: 170px;
+  padding: 1rem .6rem;
+  border: 3px solid var(--ink);
+  border-radius: 22px;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  box-shadow: 0 6px 0 rgba(74, 58, 92, .2);
+  transition: transform .2s var(--ease), opacity .25s, box-shadow .2s;
+  touch-action: manipulation;
+}
+.wyr__op--1 { background: #FDE6EC; }
+.wyr__op--2 { background: var(--c30-soft); }
+.wyr__op--3 { background: var(--green-3); }
+.wyr__op--4 { background: var(--gold-1); }
+.wyr__opciones--grid { grid-template-columns: 1fr 1fr; gap: .7rem; }
+.wyr__opciones--grid .wyr__op { min-height: 128px; padding: .8rem .5rem; }
+.wyr__opciones--grid .wyr__emoji { font-size: clamp(2rem, 8vw, 2.6rem); }
+.wyr__emoji { font-size: clamp(2.4rem, 10vw, 3.2rem); line-height: 1; }
+.wyr__texto { font-size: clamp(.92rem, 3.6vw, 1.05rem); font-weight: 700; line-height: 1.3; }
+.wyr__o {
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+  font-family: var(--font-script);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+@media (hover: hover) {
+  .wyr__op:not(:disabled):hover { transform: translateY(-4px) rotate(-1deg); box-shadow: 0 10px 0 rgba(74, 58, 92, .2); }
+}
+.wyr__op:not(:disabled):active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(74, 58, 92, .2); }
+.wyr__op.is-elegida { transform: scale(1.06) rotate(-2deg); border-color: var(--c10-deep); box-shadow: 0 0 0 4px var(--c10-soft), 0 6px 0 rgba(74, 58, 92, .2); }
+.wyr__op.is-descartada { opacity: .35; transform: scale(.94); }
+.wyr__op:disabled { cursor: default; }
+
+.wyr__aviso {
+  min-height: 1.6em;
+  margin: .8rem 0 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--c10-deep);
+  opacity: 0;
+}
+.wyr__aviso.is-visible { opacity: 1; animation: rebote .5s var(--ease); }
+
+.wyr__resultado { animation: matchEntra .4s var(--ease); }
+.wyr__score { margin: 0; font-size: 1.3rem; font-weight: 700; color: var(--ink-soft); }
+.wyr__score b { font-size: 3rem; color: var(--c10-deep); }
+.wyr__sub { margin: -.2rem 0 .8rem; font-size: .85rem; color: var(--ink-soft); }
+.wyr__medidor {
+  position: relative;
+  width: min(360px, 100%);
+  height: 30px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  background: var(--c30-soft);
+}
+.wyr__medidor span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--pct);
+  background: linear-gradient(90deg, #F2A0AB, var(--c10));
+  animation: wyrLlenar 1.2s var(--ease) both;
+}
+.wyr__medidor b {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-size: .85rem;
+  color: var(--ink);
+  text-shadow: 0 0 4px #fff, 0 0 4px #fff;
+}
+.wyr__lentas { margin: .8rem 0 0; font-size: .85rem; color: var(--ink-soft); }
+
+.wyr__detalle {
+  margin-top: 1rem;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  text-align: left;
+}
+.wyr__detalle summary {
+  padding: .75rem 1rem;
+  font-weight: 700;
+  color: var(--c30-ink);
+  cursor: pointer;
+}
+.wyr__lista { display: grid; gap: .4rem; margin: 0; padding: 0 .8rem .9rem; list-style: none; font-size: .82rem; }
+.wyr__lista li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .1rem .6rem;
+  padding: .45rem 2rem .45rem .6rem;
+  border-radius: 10px;
+  background: var(--c60-2);
+}
+.wyr__lista li.is-igual { background: var(--green-3); }
+.wyr__lista-q { grid-column: 1 / -1; font-weight: 700; }
+.wyr__lista-q i { font-weight: 400; color: var(--ink-soft); }
+.wyr__lista-r small { display: block; font-size: .65rem; font-weight: 700; text-transform: uppercase; color: var(--ink-soft); }
+.wyr__lista-m { position: absolute; top: 50%; right: .6rem; translate: 0 -50%; font-size: 1.1rem; }
+.is-igual .wyr__lista-m { color: var(--green-ink); }
+.is-distinto .wyr__lista-m { color: var(--c10-deep); }
+.wyr__nota { margin: 1rem 0 0; font-weight: 700; color: var(--c10-deep); }
+
+@keyframes wyrTiempo { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@keyframes wyrLlenar { from { width: 0; } }
+
 /* =====================================================================
    EFECTOS: nieve, pétalos y confeti
    ===================================================================== */

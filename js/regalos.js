@@ -360,12 +360,46 @@ window.REGALOS = {
       mensaje: "<p>Vuelve pronto, la casa siempre te guarda tu mesa.</p>"
     }
   },
+  /* Día 6 · ¿Qué prefieres? 20 preguntas rápidas (js/dias/dia-06-prefieres.js)
+     Cada pregunta tiene pocos segundos; si no responde, cuenta como "muy lenta".
+     Al final se compara con TUS respuestas y sale el % de compatibilidad.
+     ✏️ Cada pregunta tiene 2 o 4 opciones: ["emoji", "texto"].
+        En  yo  pon el NÚMERO de tu respuesta (1 = la primera, 2 = la segunda…). */
   6: {
-    titulo: "Día 6",
-    mensaje: "<p>✏️ Escribe aquí el regalo del día 6.</p>",
-    imagen: "",
-    enlace: "",
-    textoEnlace: ""
+    tipo: "prefieres",
+    titulo: "Día 6 · ¿Qué prefieres?",
+    segundos: 6, // tiempo por pregunta
+    intro: "<p>Son <b>20 preguntas rápidas</b> de «¿qué prefieres?». Tienes <b>6 segundos</b> por cada una, así que no lo pienses mucho, responde lo primero que se te venga a la cabeza!!</p><p>Al final vemos en cuántas coincidimos!!</p>",
+    preguntas: [
+      { opciones: [["💤", "Dormir 12 horas"], ["🛏️", "Dormir todo el día"]], yo: 1 },
+      { opciones: [["🍗", "Pollo a la brasa"], ["🥔", "Puré de papa"], ["🍣", "Makis"], ["🍚", "Arroz con atún y papas"]], yo: 2 },
+      { opciones: [["🪑", "Llamada sentada"], ["🛏️", "Llamada acostada"]], yo: 1 },
+      { opciones: [["🐶", "Perros"], ["🐱", "Gatos"], ["🐹", "Hamsters"], ["🐺", "Nahuales"]], yo: 2 },
+      { opciones: [["🏖️", "Playa"], ["🏔️", "Montaña"]], yo: 2 },
+      { opciones: [["☀️", "Verano"], ["❄️", "Invierno"], ["🍂", "Otoño"], ["🌸", "Primavera"]], yo: 2 },
+      { opciones: [["🕷️", "Película de terror"], ["💕", "Película romántica"]], yo: 1 },
+      { opciones: [["🍫", "Dulce"], ["🍟", "Salado"]], yo: 2 },
+      { opciones: [["🐾", "Que Doki te muerda"], ["⏰", "Que te despierten a las 5 a.m."]], yo: 1 },
+      { opciones: [["📞", "Llamada"], ["💬", "Mensajes"]], yo: 2 },
+      { opciones: [["🍥", "Anime"], ["📺", "Series"]], yo: 1 },
+      { opciones: [["☕", "Café"], ["🥤", "Frappe"], ["🧃", "Jugo"], ["💧", "Agua"]], yo: 1 },
+      { opciones: [["🌫️", "Ser invisible"], ["🕊️", "Poder volar"]], yo: 2 },
+      { opciones: [["🌅", "La mañana"], ["🌙", "La noche"]], yo: 2 },
+      { opciones: [["🌴", "Viajar a Brasil"], ["🗾", "Viajar a Japón"], ["🧀", "Viajar a Suiza"], ["🥘", "Viajar a España"]], yo: 1 },
+      { opciones: [["🍕", "Pizza"], ["🍔", "McPollo"], ["🍗", "Popeyes"], ["🥨", "Churros"]], yo: 1 },
+      { opciones: [["🏆", "Ganarme siempre en los juegos"], ["🤝", "Jugar siempre en mi equipo"]], yo: 2 },
+      { opciones: [["🍳", "Cocinar tú"], ["🍲", "Que cocine yo"]], yo: 2 },
+      { opciones: [["🧸", "Un abrazo"], ["😘", "Un beso"]], yo: 1 },
+      { opciones: [["🛏️", "Quedarte en tu cama todo el día"], ["💗", "Pasar el día conmigo"]], yo: 2 }
+    ],
+    // Según cuántas coincidan (de mayor a menor)
+    resultados: [
+      { desde: 17, titulo: "¡¡Almas gemelas!! 💞", mensaje: "<p>Ya está, confirmado: estamos hechos el uno para el otro. Ni la galleta de la fortuna lo vio venir JAJAJAJ</p>" },
+      { desde: 12, titulo: "Súper compatibles 💗", mensaje: "<p>Coincidimos en casi todo, y en lo que no… pues te convenzo después osiosi</p>" },
+      { desde: 7, titulo: "Polos opuestos que se atraen 🧲", mensaje: "<p>No coincidimos tanto pero igual te quiero, pastrula. Así es más divertido.</p>" },
+      { desde: 0, titulo: "¿¿Segura que me conoces?? :'v", mensaje: "<p>Casi no coincidimos en nada JAJAJAJ, igual te amo, pero vamos a tener que hablar seriamente.</p>" }
+    ],
+    nota: "Mándame captura de tu resultado!! 📸"
   },
   7: {
     titulo: "Día 7",
