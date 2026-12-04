@@ -471,12 +471,19 @@ window.REGALOS = {
       mensaje: "<p>✏️ Escribe aquí el mensaje que sale al terminar.</p>"
     }
   },
+  /* Día 10 · Sudoku de dificultad media (js/dias/dia-10-sudoku.js)
+     El sudoku se genera solo a partir de la "semilla" (siempre sale el mismo).
+     Si quieres otro sudoku distinto, cambia la semilla por cualquier número. */
   10: {
-    titulo: "Día 10",
-    mensaje: "<p>✏️ Escribe aquí el regalo del día 10.</p>",
-    imagen: "",
-    enlace: "",
-    textoEnlace: ""
+    tipo: "sudoku",
+    titulo: "Día 10 · Sudoku",
+    semilla: 1210,
+    pistas: 32, // números que ya vienen puestos (menos = más difícil; 32 ≈ medio)
+    intro: "<p>Completa el sudoku: cada fila, columna y cuadrito de 3×3 tiene que tener los números del 1 al 9 sin repetirse. Si al terminar está todo bien, te sale un mensaje!!</p>",
+    final: {
+      titulo: "¡¡Lo resolviste!!",
+      mensaje: "<p>✏️ Escribe aquí el mensaje bonito que sale al terminar el sudoku.</p>"
+    }
   },
   11: {
     titulo: "Día 11",

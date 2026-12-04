@@ -3265,6 +3265,67 @@ section[id] { scroll-margin-top: calc(var(--header-h) + var(--safe-top) + 8px); 
 .cruci__estado { min-height: 1.4em; margin: .8rem 0 0; font-weight: 600; color: var(--c10-deep); }
 .cruci__final { margin-top: 1rem; animation: aparecer .5s var(--ease) both; }
 
+/* ---------- Día 10 · Sudoku ---------- */
+.sudo__intro { margin-top: 0; margin-bottom: 1rem; }
+.sudo { display: grid; justify-items: center; gap: .8rem; }
+.sudo__tablero {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  width: min(100%, 432px);
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background: #fff;
+}
+.sudo__celda {
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-right: 1px solid #D9D2E6;
+  border-bottom: 1px solid #D9D2E6;
+  background: #fff;
+  color: var(--c30-ink);
+  font: 600 clamp(1rem, 4.6vw, 1.35rem) / 1 var(--font-body);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.sudo__celda:nth-child(9n) { border-right: 0; }
+.sudo__celda:nth-child(n + 73) { border-bottom: 0; }
+.sudo__celda.b-der { border-right: 2.5px solid var(--ink); }
+.sudo__celda.b-abajo { border-bottom: 2.5px solid var(--ink); }
+.sudo__celda.is-fija { color: var(--ink); font-weight: 700; background: #FBF8FF; }
+.sudo__celda.is-zona { background: var(--c30-soft); }
+.sudo__celda.is-igual { background: #E7DDFA; }
+.sudo__celda.is-sel { background: var(--c10-soft); box-shadow: inset 0 0 0 2px var(--c10); }
+.sudo__celda.is-error { color: #D23B55; background: #FDE3E7; }
+.sudo__celda.is-resuelto { background: var(--green-3); color: var(--green-ink); cursor: default; }
+.sudo__celda:focus-visible { outline: none; box-shadow: inset 0 0 0 3px var(--c10); }
+
+.sudo__teclado {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: .4rem;
+  width: min(100%, 432px);
+}
+.sudo__teclado[hidden] { display: none; }
+.sudo__tecla {
+  min-height: 46px;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font: 700 1.2rem/1 var(--font-body);
+  box-shadow: 0 3px 0 rgba(74, 58, 92, .2);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform .1s, opacity .2s;
+}
+.sudo__tecla:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(74, 58, 92, .2); }
+.sudo__tecla--borrar { background: var(--c10-soft); }
+.sudo__tecla.is-completo { opacity: .35; }
+.sudo__estado { min-height: 1.4em; margin: 0; font-size: .9rem; font-weight: 600; color: var(--c10-deep); }
+.sudo__final { margin-top: 1rem; animation: aparecer .5s var(--ease) both; }
+
 /* =====================================================================
    EFECTOS: nieve, pétalos y confeti
    ===================================================================== */
