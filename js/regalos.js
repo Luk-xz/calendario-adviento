@@ -431,16 +431,15 @@ window.REGALOS = {
      Guarda las fotos en assets/regalos/dia-08/ con estos nombres. */
   8: {
     // 💌 Frase de ánimo para su examen de hoy (sale debajo del regalo)
-    animo: "<p>segundo día y sigues viva, eso ya es un logro JAJAJ. hoy toca darlo todo otra vez, nada de quedarte en la cama «5 minutitos más» eh, levántate, toma tu desayuno y a romperla.</p><p>confío en ti más que en mí mismo osiosi</p>",
+    animo: "<p>segundo día y como lo dije ayer aca tienes otro mnensahito motivacional. hoy te toca darlo todo esforzarte otra vesh amor, nada de quedarte en la cama 5 min mas o hacer tus exámenes acostada eh, levántate, toma tu desayuno y a romperle la cara al profesor JADKADJS.</p><p>confío en ti más que en mí mismo osiosi</p>",
     tipo: "fotos",
-    titulo: "Día 8 · Mini Luk!!",
+    titulo: "Día 8 · Mini Luk Lukote!!",
     fotos: [
       { imagen: "assets/regalos/dia-08/bebe-1.jpg", pie: "cuando me dicen que hay examen sorpresa" },
       { imagen: "assets/regalos/dia-08/bebe-2.jpg", pie: "cuando me dices que sí a jugar" }
     ],
     // ⚠️ OPCIONAL: los pies de foto son de ejemplo, cámbialos si quieres.
-    mensaje: "<p>✏️ Escribe aquí un mensajito para acompañar las fotos.</p>",
-    // ⚠️ FALTA COMPLETAR: el mensajito que va debajo de las fotos.
+    mensaje: "<p> Este soy yo de pequeño, tengo mas fotos pero estas son las mejores según yo.</p>",
     // ✏️ Escribe tus anécdotas chistosas de cuando eras niño (agrega o quita libremente)
     anecdotas: [
       { titulo: "Anécdota 1", texto: "Me contaron una vez que de bebé cuando ni siquiera tenia consciencia mi papá me tiro de la cama bien feo con una madera :,v yyy yo lloré asi bien macizo oye, de verdad, seguro por eso estoy como estoy, asi bien tonto de verdad, pero creo que por poco me matan, asi me dijeron pq si tenia ahi como unos 4 o 5 meses de nacido.. joder si hubiera estado consciente le hubiera dicho ya ahi mil y un cosas pero no me podia defender :d" },
@@ -455,7 +454,7 @@ window.REGALOS = {
      de  mensajeSecreto  (se marca con un corazón en el tablero). */
   9: {
     // 💌 Frase de ánimo para su examen de hoy (sale debajo del regalo)
-    animo: "<p>mitad de semana babosha!! si ayer no salió como querías no importa, hoy es otro día y otro examen. tú eres más fuerte que cualquier pregunta tramposa del profe.</p><p>hasta Doki te manda suerte (bueno, mordidas, pero es su forma de decir suerte) JAJAJAJ</p>",
+    animo: "<p>OMG sigues resistiendo babosha!! espero que ayer te haya ido excelente tonta, hoy es otro día y otro examen. recuerda que tú eres la mas meona de la clase y vas poder obviamente amor JADKDJSJK, yo estaré aquí para ti si es que me necesitas, que te vaya de maravila!.</p>",
     tipo: "crucigrama",
     titulo: "Día 9 · Crucigrama de nosotros",
     intro: "<p>Un crucigrama de cosas nuestras!! Toca una casilla y escribe; si la vuelves a tocar cambias entre horizontal y vertical.</p><p>Ojo con las casillas con corazón: esconden un mensaje secreto ♥</p>",
@@ -481,16 +480,15 @@ window.REGALOS = {
      Si quieres otro sudoku distinto, cambia la semilla por cualquier número. */
   10: {
     // 💌 Frase de ánimo para su examen de hoy (sale debajo del regalo)
-    animo: "<p>oye meona, ya casi terminas la semana!! sé que debes estar cansada y con ganas de tirarte a dormir, pero aguanta un poquito más que lo estás haciendo increíble.</p><p>después me cuentas cómo te fue ok, si te salió bien lo celebramos y si no, igual te escucho todo lo que quieras.</p>",
+    animo: "<p>oye meona, ya casi terminas tus examenes de la semana wuju!! sé que debes estar cansada y con ganas de ahí dormir todo el día de seguro, pero aguanta un poquito más que lo estás haciendo bien, la nena la nena puede con sus examenes!!.</p><p>después me cuentas cómo te fue ok, si te salió bien lo celebramos y si no, igual te escucho todo lo que quieras.</p>",
     tipo: "sudoku",
     titulo: "Día 10 · Sudoku",
     semilla: 1210,
     pistas: 32, // números que ya vienen puestos (menos = más difícil; 32 ≈ medio)
     intro: "<p>Completa el sudoku: cada fila, columna y cuadrito de 3×3 tiene que tener los números del 1 al 9 sin repetirse. Si al terminar está todo bien, te sale un mensaje!!</p>",
     final: {
-      titulo: "¡¡Lo resolviste!!",
-      mensaje: "<p>✏️ Escribe aquí el mensaje bonito que sale al terminar el sudoku.</p>"
-      // ⚠️ FALTA COMPLETAR: el mensaje bonito que sale al terminar el sudoku.
+      titulo: "¡¡Lo Completaste!!",
+      mensaje: "<p>Mandame una captura de pantalla de que te salio este mensaje por que puesh, te tengo una recompensa amor mio.</p>"
     }
   },
   /* Día 11 · Raspa y gana (js/dias/dia-11-raspa.js)
@@ -498,7 +496,7 @@ window.REGALOS = {
      Los 3 Lyns tienen solo 1% de probabilidad en cada tarjeta (pedido por Luk). */
   11: {
     // 💌 Frase de ánimo para su examen de hoy (sale debajo del regalo)
-    animo: "<p>ÚLTIMO DÍA DE LA SEMANA!! dale con todo pastrula, que después de hoy te ganaste tu descanso del finde, tu cama ya te está esperando JAJAJAJ.</p><p>estoy muy orgulloso de ti por toda esta semana, de verdad.</p>",
+    animo: "<p>ÚLTIMO DÍA DE LA SEMANA!! dale con todo pastrula, que después de hoy te ganaste tu descanso (estar conmigo obvio JADKADJ), pronto verás lo que te espera mañana, que será muy especial a mi parecer.</p><p>estoy muy orgulloso de ti por toda esta semana, de verdad.</p>",
     tipo: "raspa",
     titulo: "Día 11 · Raspa y gana",
     intro: "Raspa las 3 monedas con el dedo (o el mouse). Si te salen <b>3 Lyns seguidos</b> te ganas el premio mayor!!",
