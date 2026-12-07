@@ -285,9 +285,17 @@
       const caja = cuerpo.querySelector('[data-mensaje]');
       if (caja) caja.classList.add('is-revelado');
       const box = cuerpo.querySelector('[data-final]');
+      const cupon = f.cupon || null;
       box.innerHTML = `
         <h4 class="quiz__result-title">${esc(f.titulo || '¡Completo!')}</h4>
-        <div class="gift-msg">${api.formatearMensaje(f.mensaje)}</div>`;
+        <div class="gift-msg">${api.formatearMensaje(f.mensaje)}</div>
+        ${cupon ? `
+          <div class="coupon">
+            <p class="coupon__kicker">🎟️ Vale por</p>
+            <p class="coupon__title">${esc(cupon.titulo || '')}</p>
+            <p class="coupon__fine">${esc(cupon.detalle || '')}</p>
+          </div>
+          <p class="cruci__captura">Mándame captura de este vale para cobrarlo!!</p>` : ''}`;
       box.hidden = false;
       cuerpo.querySelector('[data-accion="comprobar"]').hidden = true;
       estadoEl.textContent = '';

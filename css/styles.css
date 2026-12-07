@@ -172,6 +172,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + var(--safe-top) + 8px); 
   transition: transform .2s var(--ease), box-shadow .2s, background-color .2s, border-color .2s;
 }
 .btn:active { transform: scale(.97); }
+.btn[hidden] { display: none; }
 
 .btn--primary {
   background: var(--c10-deep);
@@ -3126,6 +3127,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + var(--safe-top) + 8px); 
 @media (hover: hover) { .cruci__pista:hover { background: var(--c30-soft); } }
 .cruci__estado { min-height: 1.4em; margin: .8rem 0 0; font-weight: 600; color: var(--c10-deep); }
 .cruci__final { margin-top: 1rem; animation: aparecer .5s var(--ease) both; }
+.cruci__captura { margin: .7rem 0 0; font-size: .85rem; font-weight: 600; color: var(--c10-deep); }
 
 /* Mensaje secreto del crucigrama */
 .cruci__celda.is-secreta { border-color: var(--c10-deep); background: #FFF0F4; }

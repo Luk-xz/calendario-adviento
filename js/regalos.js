@@ -472,7 +472,12 @@ window.REGALOS = {
     ],
     final: {
       titulo: "¡¡Crucigrama completo!!",
-      mensaje: "" // ✏️ (opcional) mensaje extra que sale al terminar, debajo del mensaje secreto
+      mensaje: "", // ✏️ (opcional) mensaje extra que sale al terminar, debajo del mensaje secreto
+      // Premio: cupón que sale al completar el crucigrama
+      cupon: {
+        titulo: "Una pregunta comodín",
+        detalle: "Me puedes preguntar lo que quieras, cualquier cosa · Yo no me puedo escapar · Canjeable cuando quieras"
+      }
     }
   },
   /* Día 10 · Sudoku de dificultad media (js/dias/dia-10-sudoku.js)
