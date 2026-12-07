@@ -2,8 +2,8 @@
    DÍA 11 · Raspa y gana
    - Cada tarjeta tiene 3 monedas para raspar (con el dedo o el mouse).
    - 3 Lyns (hamsters) = premio mayor: vale por 1 día de hacer lo que
-     ella quiera. La probabilidad sube con cada tarjeta (la última es 100%),
-     así que siempre termina ganando.
+     ella quiera. La probabilidad de cada tarjeta se configura en
+     regalos.js (probabilidades); si la lista sube hasta 1, siempre gana.
    - 3 iguales de otro símbolo = premio de consuelo; 2 Lyns = "casi";
      lo demás = nada. En todos esos casos puede pedir otra tarjeta.
    - El resultado de cada tarjeta se decide al crearla y se guarda, así

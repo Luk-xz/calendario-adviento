@@ -495,7 +495,7 @@ window.REGALOS = {
   },
   /* Día 11 · Raspa y gana (js/dias/dia-11-raspa.js)
      3 monedas para raspar. Con 3 Lyns (hamsters) gana el vale.
-     La probabilidad de ganar sube con cada tarjeta, así que siempre termina ganando. */
+     Los 3 Lyns tienen solo 1% de probabilidad en cada tarjeta (pedido por Luk). */
   11: {
     // 💌 Frase de ánimo para su examen de hoy (sale debajo del regalo)
     animo: "<p>ÚLTIMO DÍA DE LA SEMANA!! dale con todo pastrula, que después de hoy te ganaste tu descanso del finde, tu cama ya te está esperando JAJAJAJ.</p><p>estoy muy orgulloso de ti por toda esta semana, de verdad.</p>",
@@ -503,8 +503,9 @@ window.REGALOS = {
     titulo: "Día 11 · Raspa y gana",
     intro: "Raspa las 3 monedas con el dedo (o el mouse). Si te salen <b>3 Lyns seguidos</b> te ganas el premio mayor!!",
     ganador: "lyn",
-    // Probabilidad de que salgan los 3 Lyns en la tarjeta 1, 2, 3… (la última se repite)
-    probabilidades: [0.15, 0.3, 0.5, 0.75, 1],
+    // Probabilidad de que salgan los 3 Lyns en la tarjeta 1, 2, 3… (la última se repite).
+    // Ahora: 1% en todas las tarjetas.
+    probabilidades: [0.01],
     simbolos: {
       lyn: { emoji: "🐹", nombre: "Lyn" },
       doki: { emoji: "🐶", nombre: "Doki" },
