@@ -420,7 +420,7 @@ window.REGALOS = {
      debajo una frase de ánimo para su examen: es el campo  animo  de cada día. */
   7: {
     tipo: "animos",
-    titulo: "Día 7 · Ánimos para tus exámenes",
+    titulo: "Día 7 · Ánimos para tus exámenes juash juash",
     carta: {
       para: "Para la pastrula más chambeadora,",
       mensaje: "<p>Hola rosa, quería solo desearte exitos en tus examenes aunque sean virtuales JADKADJSDJ, por que aunque puedan ser algo pesaditos, estaré para ti apoyandote en todo, ya que se que te esfuerzas mucho en que todo salga bien y confío en que lo lograrás, se que este mensaje no pueda ser el mas alentador, pero lo intento ok, y aunque no lo veas tan necesario para mí si lo es y quiero dejarte en claro que estoy a tu lado en cualquier cosa, me importas mucho y obvio que te apoyaré y te daré animos para que te vaya bien en cualquier cosa, ya sea esto o otras cosas similares, solo quiero que tengas en cuenta ello.</p><p>Te quiero mucho y yo se que esa cabecita floja tiene algo de que esforzarse esta vez JJAJAJ, bueno solo eso, ya sabes que despúes vamos a comersh alguito rico ahi bien pro JKDAJS te esperaré con ansias para si comer esta vez casi juntos ok.</p><p>Te quiero mucho rosa, y a partir de ahora habrá un pequeño mensajito acerca de tus examenes en cada regalito, por que quiero ok JAJAJ.</p>",
@@ -443,11 +443,10 @@ window.REGALOS = {
     // ⚠️ FALTA COMPLETAR: el mensajito que va debajo de las fotos.
     // ✏️ Escribe tus anécdotas chistosas de cuando eras niño (agrega o quita libremente)
     anecdotas: [
-      { titulo: "Anécdota 1", texto: "<p>✏️ Escribe aquí tu primera anécdota de niño.</p>" },
-      { titulo: "Anécdota 2", texto: "<p>✏️ Escribe aquí tu segunda anécdota de niño.</p>" },
-      { titulo: "Anécdota 3", texto: "<p>✏️ Escribe aquí tu tercera anécdota de niño.</p>" }
+      { titulo: "Anécdota 1", texto: "Me contaron una vez que de bebé cuando ni siquiera tenia consciencia mi papá me tiro de la cama bien feo con una madera :,v yyy yo lloré asi bien macizo oye, de verdad, seguro por eso estoy como estoy, asi bien tonto de verdad, pero creo que por poco me matan, asi me dijeron pq si tenia ahi como unos 4 o 5 meses de nacido.. joder si hubiera estado consciente le hubiera dicho ya ahi mil y un cosas pero no me podia defender :d" },
+      { titulo: "Anécdota 2", texto: "Un día en año nuevo creo o en navidad no me acuerdo bien estaba jugando con mis primos asi como a encender chispitas, que con como un cerrillo que lo prendes por arriba y se va como que gastando, pero este botaba chispas y era mas grande, la cosa es que como era bien tonto a los 5 años se me ocurrió la grandiosa idea obvio de agarrar la parte de la chispa con mi mano y pues me queme, de eso si me acuerdo pq soy consciente de que estuve como llorando casi toda la noche por ese dolor, es que si fue bien feito, hasta me dejo un cicatriz o dos en la mano JADKJDS" },
+      { titulo: "Anécdota 3", texto: "Por ultimo, no se si esto sea anecdota o no, pero siempre hacia berrinches como para no ir a la iglesia la verdad, nunca me gusto ir y de pequeño obvio que me obligaban a ir a mi, no se que hacía, lloraba y todo por que de verdad me aburría, pero cuando iba si trataba de hacer lo que hacen todos en una iglesia obvio, es que no se si sabes pero soy de otra religión a la católica y pues en la iglesia a la que iba era como algo pequeñita y casi todos se conocian entre si, la cosa es que no es que me la quedaba asi de molesto ahi tampoco, yo si trataba de hacer todo ya ahí orar y acoplarme, solo lo unico malo fue que nunca me gusto como que me obligaran a ir a un lugar que yo no quería ir, y ahora que tengo la oportunidad no voy igual por que de verdad no lo veo necesario.. nose.." }
     ]
-    // ⚠️ FALTA COMPLETAR: escribir las 3 anécdotas chistosas de niño (y sus títulos si quieres).
   },
   /* Día 9 · Crucigrama personalizado (js/dias/dia-09-crucigrama.js)
      Solo pon las palabras y sus pistas: el crucigrama se arma SOLO
