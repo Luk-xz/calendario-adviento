@@ -452,28 +452,29 @@ window.REGALOS = {
   /* Día 9 · Crucigrama personalizado (js/dias/dia-09-crucigrama.js)
      Solo pon las palabras y sus pistas: el crucigrama se arma SOLO
      (busca dónde cruzar las palabras). Las tildes no importan.
-     ✏️ Las palabras de abajo son de EJEMPLO, cámbialas por las tuyas. */
+     Mensaje secreto: cada palabra con  secreta: n  aporta la letra n.º n
+     de  mensajeSecreto  (se marca con un corazón en el tablero). */
   9: {
     // 💌 Frase de ánimo para su examen de hoy (sale debajo del regalo)
     animo: "<p>mitad de semana babosha!! si ayer no salió como querías no importa, hoy es otro día y otro examen. tú eres más fuerte que cualquier pregunta tramposa del profe.</p><p>hasta Doki te manda suerte (bueno, mordidas, pero es su forma de decir suerte) JAJAJAJ</p>",
     tipo: "crucigrama",
     titulo: "Día 9 · Crucigrama de nosotros",
-    intro: "<p>✏️ Escribe aquí la intro del crucigrama.</p>",
-    // ⚠️ FALTA COMPLETAR: la intro del crucigrama.
+    intro: "<p>Un crucigrama de cosas nuestras!! Toca una casilla y escribe; si la vuelves a tocar cambias entre horizontal y vertical.</p><p>Ojo con las casillas con corazón: esconden un mensaje secreto ♥</p>",
+    mensajeSecreto: "TE AMO ROSA",
     palabras: [
-      { respuesta: "PASTRULA", pista: "✏️ Pista de ejemplo 1" },
-      { respuesta: "ROBLOX", pista: "✏️ Pista de ejemplo 2" },
-      { respuesta: "DOKI", pista: "✏️ Pista de ejemplo 3" },
-      { respuesta: "PURE", pista: "✏️ Pista de ejemplo 4" },
-      { respuesta: "DISCORD", pista: "✏️ Pista de ejemplo 5" },
-      { respuesta: "BRASIL", pista: "✏️ Pista de ejemplo 6" },
-      { respuesta: "LYNPESOS", pista: "✏️ Pista de ejemplo 7" }
+      { respuesta: "CAMELIA", pista: "Apodo que tengo hecho por ti", secreta: 4 },        // M
+      { respuesta: "JUNIO", pista: "Mes donde nos conocimos", secreta: 5 },               // O
+      { respuesta: "PASTRULA", pista: "Insulto chistoso que te digo cada que puedo", secreta: 3 }, // A
+      { respuesta: "APOLO", pista: "Nombre de uno de tus perros", secreta: 7 },           // O
+      { respuesta: "HAMSTER", pista: "Mascota que tuviste (no el nombre)", secreta: 9 },  // A
+      { respuesta: "DIEZYSIETE", pista: "Hace cuánto tiempo nos conocemos (en letras y todo junto)", secreta: 2 }, // E
+      { respuesta: "MARISCOS", pista: "Tipo de platillo que más detesto", secreta: 8 },   // S
+      { respuesta: "TAIYO", pista: "Uno de los muchos autoapodos que te pusiste", secreta: 1 }, // T
+      { respuesta: "ALBERTO", pista: "Cómo se llamaba mi otra cuenta anterior, solo el nombre", secreta: 6 } // R
     ],
-    // ⚠️ FALTA COMPLETAR: cambiar estas palabras de ejemplo por las reales, cada una con su pista.
     final: {
       titulo: "¡¡Crucigrama completo!!",
-      mensaje: "<p>✏️ Escribe aquí el mensaje que sale al terminar.</p>"
-      // ⚠️ FALTA COMPLETAR: el mensaje que sale al terminar el crucigrama.
+      mensaje: "" // ✏️ (opcional) mensaje extra que sale al terminar, debajo del mensaje secreto
     }
   },
   /* Día 10 · Sudoku de dificultad media (js/dias/dia-10-sudoku.js)

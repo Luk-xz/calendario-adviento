@@ -3127,6 +3127,78 @@ section[id] { scroll-margin-top: calc(var(--header-h) + var(--safe-top) + 8px); 
 .cruci__estado { min-height: 1.4em; margin: .8rem 0 0; font-weight: 600; color: var(--c10-deep); }
 .cruci__final { margin-top: 1rem; animation: aparecer .5s var(--ease) both; }
 
+/* Mensaje secreto del crucigrama */
+.cruci__celda.is-secreta { border-color: var(--c10-deep); background: #FFF0F4; }
+.cruci__celda.is-secreta.is-palabra { background: #F3E3F6; }
+.cruci__celda.is-secreta.is-activa { background: var(--c10-soft); }
+.cruci__celda.is-secreta.is-bien { background: #F9D3DC; }
+.cruci__sec {
+  position: absolute;
+  right: -5px;
+  bottom: -6px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 15px;
+  color: #fff;
+  font-size: .52rem;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+}
+.cruci__sec::before {
+  content: "♥";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  color: var(--c10-deep);
+  font-size: 1.15rem;
+  line-height: .85;
+  text-align: center;
+}
+.cruci__mensaje {
+  margin: 1.2rem auto 0;
+  padding: .9rem .8rem 1rem;
+  max-width: 460px;
+  border: 2px dashed var(--c10);
+  border-radius: 18px;
+  background: #FFF6F8;
+}
+.cruci__mensaje-tit { margin: 0 0 .6rem; font-weight: 700; color: var(--c10-deep); }
+.cruci__mensaje-fila {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .55rem .9rem;
+}
+.cruci__grupo { display: flex; gap: .25rem; }
+.cruci__hueco { display: none; }
+.cruci__letra {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 38px;
+  border-bottom: 3px solid var(--c10);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--c10-deep);
+}
+.cruci__letra small {
+  position: absolute;
+  top: -4px;
+  left: 2px;
+  font-size: .55rem;
+  color: var(--ink-soft);
+}
+.cruci__letra.is-llena b { animation: rebote .4s var(--ease); }
+.cruci__mensaje-ayuda { margin: .6rem 0 0; font-size: .75rem; color: var(--ink-soft); }
+.cruci__mensaje.is-revelado { border-style: solid; background: linear-gradient(135deg, #FDE6EC, #EEE7FA); animation: saltar .7s var(--ease); }
+.cruci__mensaje.is-revelado .cruci__letra { font-size: 1.5rem; font-family: var(--font-script); }
+.cruci__mensaje.is-revelado .cruci__letra small,
+.cruci__mensaje.is-revelado .cruci__mensaje-ayuda { display: none; }
+
 /* ---------- Día 10 · Sudoku ---------- */
 .sudo__intro { margin-top: 0; margin-bottom: 1rem; }
 .sudo { display: grid; justify-items: center; gap: .8rem; }

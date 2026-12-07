@@ -5,6 +5,9 @@
    - Toca una casilla para escribir; tocarla otra vez cambia entre
      horizontal y vertical. También se puede tocar una pista.
    - Las tildes no importan (á = a), la Ñ sí cuenta.
+   - Mensaje secreto (opcional): cada palabra con  secreta: n  marca una
+     casilla con un corazón numerado; esas letras llenan la fila del
+     mensaje (mensajeSecreto) que se revela al completar el crucigrama.
    - Se guarda lo que va escribiendo; al completarlo bien sale el final.
    ---------------------------------------------------------------------
    REGLAS DEL PROYECTO (para futuros chats · detalle en el archivo de reglas local)
@@ -37,7 +40,7 @@
   /* ---------- Arma el tablero a partir de la lista de palabras ---------- */
   function armar(lista) {
     const palabras = lista
-      .map((p, i) => ({ texto: normalizar(p.respuesta), pista: p.pista || '', orden: i }))
+      .map((p, i) => ({ texto: normalizar(p.respuesta), pista: p.pista || '', orden: i, secreta: Number(p.secreta) || 0 }))
       .filter((p) => p.texto.length > 1)
       .sort((a, b) => b.texto.length - a.texto.length || a.orden - b.orden);
 
@@ -146,6 +149,21 @@
       }
     });
     const numeros = new Map(palabras.map((p) => [p.f * cols + p.c, p.num]));
+
+    // Mensaje secreto: casilla de cada palabra que lleva la letra n.º "secreta"
+    const mensaje = String(r.mensajeSecreto || '');
+    const letrasMensaje = normalizar(mensaje);
+    const secretas = new Map(); // idx de casilla → posición en el mensaje (1, 2, 3…)
+    palabras.forEach((p) => {
+      if (!p.secreta) return;
+      const buscada = letrasMensaje[p.secreta - 1];
+      for (let i = 0; i < p.texto.length; i++) {
+        const idx = (p.f + (p.dir === 'v' ? i : 0)) * cols + (p.c + (p.dir === 'h' ? i : 0));
+        if (p.texto[i] === buscada && !secretas.has(idx)) { secretas.set(idx, p.secreta); return; }
+      }
+      console.warn('Crucigrama: la palabra', p.texto, 'no tiene la letra', buscada);
+    });
+    const casillaDe = new Map([...secretas].map(([idx, n]) => [n, idx]));
     const firma = palabras.map((p) => `${p.texto}${p.f}${p.c}${p.dir}`).join('|');
 
     let guardado = api.leer(CLAVE, null);
@@ -157,6 +175,27 @@
       return Array.from({ length: p.texto.length }, (_, i) => (p.f + (p.dir === 'v' ? i : 0)) * cols + (p.c + (p.dir === 'h' ? i : 0)));
     };
 
+    function filaMensaje() {
+      let n = 0;
+      return mensaje.split(/(\s+)/).filter(Boolean).map((trozo) => {
+        if (/^\s+$/.test(trozo)) return '<span class="cruci__hueco"></span>';
+        return `<span class="cruci__grupo">${normalizar(trozo).split('').map(() => {
+          n++;
+          return `<span class="cruci__letra" data-pos="${n}"><small>${n}</small><b></b></span>`;
+        }).join('')}</span>`;
+      }).join('');
+    }
+
+    function pintarMensaje() {
+      cuerpo.querySelectorAll('.cruci__letra').forEach((el) => {
+        const n = Number(el.dataset.pos);
+        const idx = casillaDe.get(n);
+        const v = idx === undefined ? '' : guardado.letras[idx] || '';
+        el.querySelector('b').textContent = v;
+        el.classList.toggle('is-llena', !!v);
+      });
+    }
+
     const pistasHTML = (dir) => palabras
       .map((p, pi) => (p.dir === dir ? `<li><button type="button" class="cruci__pista" data-palabra="${pi}"><b>${p.num}</b> ${esc(p.pista)} <small>(${p.texto.length})</small></button></li>` : ''))
       .join('');
@@ -167,8 +206,9 @@
       if (!cel) { html += '<span class="cruci__vacia" aria-hidden="true"></span>'; continue; }
       const num = numeros.get(idx);
       html += `
-        <label class="cruci__celda" data-idx="${idx}">
+        <label class="cruci__celda${secretas.has(idx) ? ' is-secreta' : ''}" data-idx="${idx}">
           ${num ? `<span class="cruci__num" aria-hidden="true">${num}</span>` : ''}
+          ${secretas.has(idx) ? `<span class="cruci__sec" aria-hidden="true">${secretas.get(idx)}</span>` : ''}
           <input class="cruci__input" data-idx="${idx}" maxlength="2" autocomplete="off" autocorrect="off"
             autocapitalize="characters" spellcheck="false" inputmode="text" aria-label="Casilla ${Math.floor(idx / cols) + 1}-${idx % cols + 1}"
             value="${esc(guardado.letras[idx] || '')}">
@@ -185,6 +225,12 @@
         ${r.intro ? `<div class="gift-msg cruci__intro">${api.formatearMensaje(r.intro)}</div>` : ''}
         <p class="cruci__actual" data-actual aria-live="polite">Toca una casilla para empezar</p>
         <div class="cruci__tablero" style="--cols:${cols}">${html}</div>
+        ${secretas.size ? `
+          <div class="cruci__mensaje" data-mensaje>
+            <p class="cruci__mensaje-tit">♥ Mensaje secreto</p>
+            <div class="cruci__mensaje-fila">${filaMensaje()}</div>
+            <p class="cruci__mensaje-ayuda">Las letras de las casillas con corazón van llenando este mensaje</p>
+          </div>` : ''}
         <div class="cruci__pistas">
           <section><h4>Horizontales →</h4><ol>${pistasHTML('h')}</ol></section>
           <section><h4>Verticales ↓</h4><ol>${pistasHTML('v')}</ol></section>
@@ -235,6 +281,9 @@
       guardado.completo = true;
       guardar();
       inputs.forEach((el) => { el.readOnly = true; el.closest('.cruci__celda').classList.add('is-bien'); });
+      pintarMensaje();
+      const caja = cuerpo.querySelector('[data-mensaje]');
+      if (caja) caja.classList.add('is-revelado');
       const box = cuerpo.querySelector('[data-final]');
       box.innerHTML = `
         <h4 class="quiz__result-title">${esc(f.titulo || '¡Completo!')}</h4>
@@ -270,6 +319,7 @@
         guardado.letras[idx] = letra;
         el.closest('.cruci__celda').classList.remove('is-mal');
         guardar();
+        if (secretas.has(idx)) pintarMensaje();
         if (letra) { mover(idx, 1); revisarCompleto(); }
       });
       el.addEventListener('keydown', (e) => {
@@ -309,6 +359,7 @@
         : `Vas bien!! Solo faltan ${vacias} ${vacias === 1 ? 'letra' : 'letras'}.`;
     });
 
+    pintarMensaje();
     if (guardado.completo) ganar(false);
   };
 })();
