@@ -31,7 +31,7 @@ window.REGALOS = {
     titulo: "Día 1 · Nuestros matchs 💞",
     roblox: {
       titulo: "Matchs de Roblox",
-      mensaje: "<p>Elgie un match de roblox para ponernoslo, encontre estos, pero avisame sino para seguir buscando otros mas.</p>",
+      mensaje: "<p>Elige un match de roblox para ponérnoslo, encontré estos, pero avísame si no para seguir buscando otros más.</p>",
       imagenes: [
         "assets/regalos/dia-01/roblox-1.jpg",
         "assets/regalos/dia-01/roblox-2.jpg",
@@ -42,7 +42,7 @@ window.REGALOS = {
     },
     perfiles: {
       titulo: "Matchs de perfil",
-      mensaje: "<p>Elige uno de los matchs para ponernos en discord o en donde tu quieras amor.</p>",
+      mensaje: "<p>Elige uno de los matchs para ponernos en discord o en donde tú quieras amor.</p>",
       // Cada par: [mitad izquierda, mitad derecha]
       pares: [
         ["assets/regalos/dia-01/perfil-1a.jpg", "assets/regalos/dia-01/perfil-1b.jpg"],
@@ -53,7 +53,7 @@ window.REGALOS = {
     },
     final: {
       titulo: "¡Ya tenemos match! 💗",
-      mensaje: "<p>Mandame una captura de que escogiste para ponernos los matchs o si quieres buscamos otros JSJKJS</p>"
+      mensaje: "<p>Mándame una captura de qué escogiste para ponernos los matchs o si quieres buscamos otros JSJKJS</p>"
     }
   },
   /* Día 2 · Canción en vinilo (js/dias/dia-02-vinilo.js) */
@@ -96,7 +96,7 @@ window.REGALOS = {
       [205, "If I lose everything in the fire"],
       [210.8, "Did I ever make it through?"]
     ],
-    mensaje: "<p>Te quise dedicar esta canción porque siento que describe exactamente lo que tu significas para mi, Rosa. Siento que la canción esta como para dirigirlo al amor de tu vida, y como creo que tu te estas convirtiendo en ello para mi, me di el gusto de mostrarte como me siento contigo a mi lado, cada frase me hace pensar en ti la verdad, siento que la letra queda perfecta como para darte esto de regalo en este dia.. bueno.. Es mi forma de decirte que mi corazón te pertenece y esta dispuesto a amarte con locura y que, pase lo que pase siempre estaré allí para ti, pastrula.</p>"
+    mensaje: "<p>Te quise dedicar esta canción porque siento que describe exactamente lo que tú significas para mí, Rosa. Siento que la canción está como para dirigirlo al amor de tu vida, y como creo que tú te estás convirtiendo en ello para mí, me di el gusto de mostrarte cómo me siento contigo a mi lado, cada frase me hace pensar en ti la verdad, siento que la letra queda perfecta como para darte esto de regalo en este día.. bueno.. Es mi forma de decirte que mi corazón te pertenece y está dispuesto a amarte con locura y que, pase lo que pase siempre estaré allí para ti, pastrula.</p>"
   },
   /* Día 3 · Quiz "¿Cuánto me conoces?" (js/dias/dia-03-quiz.js)
      10 preguntas, un intento por pregunta. Marca con  correcta: true  la buena.
@@ -229,12 +229,12 @@ window.REGALOS = {
       { imagen: "assets/regalos/dia-04/perro-1.jpg", pie: "doki puto" },
       { imagen: "assets/regalos/dia-04/perro-2.jpg", pie: "doki gay" }
     ],
-    mensaje: "<p>Ya por fin, aca lo tienes despues de 1 semana amor : v</p>",
+    mensaje: "<p>Ya por fin, acá lo tienes después de 1 semana amor :v</p>",
     // ✏️ Agrega o quita anécdotas libremente
     anecdotas: [
-      { titulo: "Anécdota 1", texto: "<p>El pastrulo este me la pasa mordiendome todo el rato y ya me canse de eso :'v, parece una rata pero igual no se por qué es así si nada le hago ok</p>" },
-      { titulo: "Anécdota 2", texto: "<p>Es demasiado juguetón y tiene mucha mucha energía JDAKJDAJ de verdad que a veces es odioso y si, puede ser por que esta pequeño aun pero igual es demasiado molestoso como para aguantarlo al gay este, creo que se la agarra mas conmigo, nose</p>" },
-      { titulo: "Anécdota 3", texto: "<p>Para ser pequeño tiene una barba bien maciza :v, aunque no se si se note pero se ve un poco, parece viejito cuando en verdad seguro que tiene como 5 meses o algo asi, pero se ve demasiado viejo para su tamaño JDAKDJSJ, ademas de que le ladra a todo mundo, no se fia de nadie este kbron</p>" }
+      { titulo: "Anécdota 1", texto: "<p>El pastrulo este me la pasa mordiéndome todo el rato y ya me cansé de eso :'v, parece una rata pero igual no sé por qué es así si nada le hago ok</p>" },
+      { titulo: "Anécdota 2", texto: "<p>Es demasiado juguetón y tiene mucha mucha energía JDAKJDAJ de verdad que a veces es odioso y sí, puede ser porque está pequeño aún pero igual es demasiado molestoso como para aguantarlo al gay este, creo que se la agarra más conmigo, no sé</p>" },
+      { titulo: "Anécdota 3", texto: "<p>Para ser pequeño tiene una barba bien maciza :v, aunque no sé si se note pero se ve un poco, parece viejito cuando en verdad seguro que tiene como 5 meses o algo así, pero se ve demasiado viejo para su tamaño JDAKDJSJ, además de que le ladra a todo mundo, no se fía de nadie este kbron</p>" }
     ]
   },
   /* Día 5 · Menú del día en el restaurante "Los Pastrulos" (js/dias/dia-05-menu.js)
@@ -262,7 +262,7 @@ window.REGALOS = {
       {
         id: 1, nombre: "Café de los buenos días", precio: 10, comida: "cafe",
         desc: "Un cafecito calientito para empezar bien el día.",
-        contenido: { tipo: "texto", mensaje: "<p>BUENOS DIAS a lo mas pastrula de las pastrulas, a la más más más fastidiosha de todas, este cafecito solo te desea los buenos días a ti y que espera que te vaya bien todo hoy en clases y así, viste viste viste, y si no tienes clases ps te jodes, nose JAJAJAJ, en fin, solo quiero desearte los buenos dias mi chiquilla yyy que la pases muy bien hoy, ya veremos si podremos jugar hoy (espero que si) solo recuerda comer bien, bañate, y no seas tan floja, levantate temprano de tu cama, si?, te amo mucho</p>" }
+        contenido: { tipo: "texto", mensaje: "<p>BUENOS DÍAS a lo más pastrula de las pastrulas, a la más más más fastidiosha de todas, este cafecito solo te desea los buenos días a ti y que espera que te vaya bien todo hoy en clases y así, viste viste viste, y si no tienes clases ps te jodes, no sé JAJAJAJ, en fin, solo quiero desearte los buenos días mi chiquilla yyy que la pases muy bien hoy, ya veremos si podremos jugar hoy (espero que sí) solo recuerda comer bien, báñate, y no seas tan floja, levántate temprano de tu cama, ¿sí?, te amo mucho</p>" }
       },
       {
         id: 2, nombre: "Galleta de la fortuna", precio: 10, comida: "galleta",
@@ -272,7 +272,7 @@ window.REGALOS = {
       {
         id: 3, nombre: "Aperitivo de dato curioso", precio: 10, comida: "papas",
         desc: "Una historia corta contada a mi estilo.",
-        contenido: { tipo: "texto", mensaje: "<p><b>Este dato curioso es unico omg, por que pagas por algo así?</b></p><p>Bueno, te cuento que una vez cuando estaba en primaria, en receso mi mamá me había mandado como el desayuno, me fui ahi con mi pan todo feliz a verle a mi hermana que iba en 6to creo yy de la nada pasa un chico de ese año también corriendo y yo andaba caminando con mi pan en mi mano por que quería comer con mi hermana, y este me tumba el pan :,v y ni me pide perdón el puto ese, creo que me puse a llorar de la nada y se lo dije a mi hermana y me compró otro pan, yo feliz feliz y me quede ahí en el receso con mi hermana, yey</p><p>estaba en 2ndo ok yy en ese tiempo si me llevaba con mi hermana obvio JAJAJAJ.</p>" }
+        contenido: { tipo: "texto", mensaje: "<p><b>Este dato curioso es único omg, ¿por qué pagas por algo así?</b></p><p>Bueno, te cuento que una vez cuando estaba en primaria, en receso mi mamá me había mandado como el desayuno, me fui ahí con mi pan todo feliz a verle a mi hermana que iba en 6to creo yy de la nada pasa un chico de ese año también corriendo y yo andaba caminando con mi pan en mi mano porque quería comer con mi hermana, y este me tumba el pan :,v y ni me pide perdón el puto ese, creo que me puse a llorar de la nada y se lo dije a mi hermana y me compró otro pan, yo feliz feliz y me quedé ahí en el receso con mi hermana, yey</p><p>estaba en 2ndo ok yy en ese tiempo sí me llevaba con mi hermana obvio JAJAJAJ.</p>" }
       },
       {
         id: 4, nombre: "Bocadito de cumplido directo", precio: 10, comida: "macaron",
@@ -282,16 +282,16 @@ window.REGALOS = {
       {
         id: 5, nombre: "Torta de tres palabras", precio: 15, comida: "torta",
         desc: "Te respondo lo que me cuentes con solo 3 palabras.",
-        contenido: { tipo: "texto", mensaje: "<p><b>te respondo algo que me cuentes hoy usando solo 3 palabras!!</b></p><p>(mandame captura de que te salió esto sino no cuenta)</p>" }
+        contenido: { tipo: "texto", mensaje: "<p><b>te respondo algo que me cuentes hoy usando solo 3 palabras!!</b></p><p>(mándame captura de que te salió esto, si no, no cuenta)</p>" }
       },
       {
         id: 6, nombre: "Hamburguesa de ánimo", precio: 15, comida: "hamburguesa",
         desc: "Para cuando el día viene pesado.",
         contenido: {
           tipo: "animo",
-          antes: "<p>OYE OYE OYE pediste esta hamburguesa de animo.</p><p><b>ANIMOOOOS, muchas gracias</b></p>",
+          antes: "<p>OYE OYE OYE pediste esta hamburguesa de ánimo.</p><p><b>ANIMOOOOS, muchas gracias</b></p>",
           lineasVacias: 50,
-          despues: "<p><b>MENTIRAAA</b>, amor suerte en todo, yo se que lo lograrás, deja de ser tan flojita y levantate de la cama oye te vas a pudrir allí creo yo JAJAJAJA, sal cuando puedas, se feliz, haz lo que te gusta y que nadie apague tu brillo, ningun examen ni nadie ok!!, yo se que tu puedes, solo que te falta algo de voluntad, pero igual tu eres una MEONA y vas a poder con todo!!!</p>"
+          despues: "<p><b>MENTIRAAA</b>, amor suerte en todo, yo sé que lo lograrás, deja de ser tan flojita y levántate de la cama oye te vas a pudrir allí creo yo JAJAJAJA, sal cuando puedas, sé feliz, haz lo que te gusta y que nadie apague tu brillo, ningún examen ni nadie ok!!, yo sé que tú puedes, solo que te falta algo de voluntad, pero igual tú eres una MEONA y vas a poder con todo!!!</p>"
         }
       },
       {
@@ -318,34 +318,34 @@ window.REGALOS = {
       {
         id: 9, nombre: "Alitas de adelanto futuro", precio: 30, comida: "alitas",
         desc: "Una pista de un regalo que se viene más adelante.",
-        contenido: { tipo: "texto", mensaje: "<p>capaz en un regalo de estos se viene tu apodo, nose JAJAJAJ, imaginateeee</p>" }
+        contenido: { tipo: "texto", mensaje: "<p>capaz en un regalo de estos se viene tu apodo, no sé JAJAJAJ, imagínateeee</p>" }
       },
       {
         id: 10, nombre: "Plato fuerte secreto", precio: 35, comida: "cloche",
         desc: "Un secreto mío que no le he contado a cualquiera.",
-        contenido: { tipo: "texto", mensaje: "<p>Un secreto mio y que me da verguenza contar es que yo antes tenía un problema para comer, te digo hace como 3 o 4 años, tipo intentaba comer y me daba asco todo o comia muy poco y luego me daba asco, recuerdo cuando me paso por primera vez, fue bien raro y después creo que tardé como más de un año en recuperarme de eso, por que cuando me recuperé fui de apocos, luego no me gustaba comer fuera o que otras personas me vieran, me seguía dando asco, pero poco a poco se me fue pasando el miedo la verdad, nunca supe lo que me paso, por que fue de la nada.. aunque lo mismo me pasaba cuando simplemente iba a clases, como que me daba asco de la nada estar ahí en un lugar que no fuera mi casa, no se porque siempre me puse así, pero felizmente ya se me pasó.</p><p>se que puede ser un secreto no tan bueno que digamos pero si me da verguenza contar y creo que solo te lo he contado a ti (si es que vez esto obvio)</p>" }
+        contenido: { tipo: "texto", mensaje: "<p>Un secreto mío y que me da vergüenza contar es que yo antes tenía un problema para comer, te digo hace como 3 o 4 años, tipo intentaba comer y me daba asco todo o comía muy poco y luego me daba asco, recuerdo cuando me pasó por primera vez, fue bien raro y después creo que tardé como más de un año en recuperarme de eso, por que cuando me recuperé fui de a pocos, luego no me gustaba comer fuera o que otras personas me vieran, me seguía dando asco, pero poco a poco se me fue pasando el miedo la verdad, nunca supe lo que me pasó, porque fue de la nada.. aunque lo mismo me pasaba cuando simplemente iba a clases, como que me daba asco de la nada estar ahí en un lugar que no fuera mi casa, no sé por qué siempre me puse así, pero felizmente ya se me pasó.</p><p>sé que puede ser un secreto no tan bueno que digamos pero sí me da vergüenza contar y creo que solo te lo he contado a ti (si es que ves esto obvio)</p>" }
       }
     ],
     // ✏️ Galleta de la fortuna: sale una al azar (buenas y malas)
     fortunas: [
-      "la galleta dice que hoy vas a estar mas fastidiosha que nunca… o sea normal, nada nuevo JAJAJAJ",
+      "la galleta dice que hoy vas a estar más fastidiosha que nunca… o sea normal, nada nuevo JAJAJAJ",
       "hoy te vas a levantar temprano. MENTIRA, ni la galleta se lo cree JAJAJAJ",
-      "hoy doki va a ir a tu casa a morderte los tobillos, el kbron ya sabe donde vives ok",
+      "hoy doki va a ir a tu casa a morderte los tobillos, el kbron ya sabe dónde vives ok",
       "hoy te va a tocar un match de roblox horrible y te lo vas a tener que poner igual JAJAJAJ",
-      "la galleta dice que hoy ganas en todo… menos contra mi, ahi pierdes como siempre osiosi",
+      "la galleta dice que hoy ganas en todo… menos contra mí, ahí pierdes como siempre osiosi",
       "hoy vas a decir «ya voy» y no vas a ir, viste viste viste, la galleta te conoce",
-      "fortuna del dia: te vas a bañar. bueno… capaz, nose, la galleta tampoco esta segura",
+      "fortuna del día: te vas a bañar. bueno… capaz, no sé, la galleta tampoco está segura",
       "hoy vas a abrir la refri 5 veces buscando algo que no existe, y vas a volver a la cama",
       "nivel de meona hoy: legendario 🏆 ni la galleta puede contigo",
-      "hoy alguien te va a extrañar demasiado… se llama Luk y es medio tonto, cuidalo",
-      "la galleta dice que hoy eres la mas linda de todas. la galleta esta comprada pero igual es verdad",
-      "hoy vas a tener suerte en todo amor, la galleta te quiere (pero yo mas, no le hagas caso)",
+      "hoy alguien te va a extrañar demasiado… se llama Luk y es medio tonto, cuídalo",
+      "la galleta dice que hoy eres la más linda de todas. la galleta está comprada pero igual es verdad",
+      "hoy vas a tener suerte en todo amor, la galleta te quiere (pero yo más, no le hagas caso)",
       "hoy te toca abrazo obligatorio, si no lo cobras la galleta se pone a llorar",
       "cuidado: hoy hay 99% de probabilidad de chismear. el otro 1% es para dormir",
       "hoy vas a reprobar… no mentira JAJAJAJ, vas a aprobar todo pastrula, pero estudia ok",
-      "la galleta se rompio mal y solo dice: «deja de ser tan flojita». sorry, yo no fui",
-      "fortuna: hoy vas a pensar en mi como 300 veces. si son menos te jodes, la galleta no miente",
-      "hoy vas a querer jugar conmigo y yo voy a decir que si. eso no es fortuna, es spoiler",
+      "la galleta se rompió mal y solo dice: «deja de ser tan flojita». sorry, yo no fui",
+      "fortuna: hoy vas a pensar en mí como 300 veces. si son menos te jodes, la galleta no miente",
+      "hoy vas a querer jugar conmigo y yo voy a decir que sí. eso no es fortuna, es spoiler",
       "la galleta dice que hoy tu cama te va a extrañar… ah no, si nunca te levantas JAJAJAJ"
     ],
     // ✏️ Bocadito de cumplido: sale uno al azar
@@ -423,7 +423,7 @@ window.REGALOS = {
     titulo: "Día 7 · Ánimos para tus exámenes juash juash",
     carta: {
       para: "Para la pastrula más chambeadora,",
-      mensaje: "<p>Hola rosa, quería solo desearte exitos en tus examenes aunque sean virtuales JADKADJSDJ, por que aunque puedan ser algo pesaditos, estaré para ti apoyandote en todo, ya que se que te esfuerzas mucho en que todo salga bien y confío en que lo lograrás, se que este mensaje no pueda ser el mas alentador, pero lo intento ok, y aunque no lo veas tan necesario para mí si lo es y quiero dejarte en claro que estoy a tu lado en cualquier cosa, me importas mucho y obvio que te apoyaré y te daré animos para que te vaya bien en cualquier cosa, ya sea esto o otras cosas similares, solo quiero que tengas en cuenta ello.</p><p>Te quiero mucho y yo se que esa cabecita floja tiene algo de que esforzarse esta vez JJAJAJ, bueno solo eso, ya sabes que despúes vamos a comersh alguito rico ahi bien pro JKDAJS te esperaré con ansias para si comer esta vez casi juntos ok.</p><p>Te quiero mucho rosa, y a partir de ahora habrá un pequeño mensajito acerca de tus examenes en cada regalito, por que quiero ok JAJAJ.</p>",
+      mensaje: "<p>Hola rosa, quería solo desearte éxitos en tus exámenes aunque sean virtuales JADKADJSDJ, porque aunque puedan ser algo pesaditos, estaré para ti apoyándote en todo, ya que sé que te esfuerzas mucho en que todo salga bien y confío en que lo lograrás, sé que este mensaje no pueda ser el más alentador, pero lo intento ok, y aunque no lo veas tan necesario para mí sí lo es y quiero dejarte en claro que estoy a tu lado en cualquier cosa, me importas mucho y obvio que te apoyaré y te daré ánimos para que te vaya bien en cualquier cosa, ya sea esto o otras cosas similares, solo quiero que tengas en cuenta ello.</p><p>Te quiero mucho y yo sé que esa cabecita floja tiene algo de qué esforzarse esta vez JJAJAJ, bueno solo eso, ya sabes que después vamos a comersh alguito rico ahí bien pro JKDAJS te esperaré con ansias para sí comer esta vez casi juntos ok.</p><p>Te quiero mucho rosa, y a partir de ahora habrá un pequeño mensajito acerca de tus exámenes en cada regalito, porque quiero ok JAJAJ.</p>",
       firma: "— Luk 💗"
     }
   },
@@ -431,7 +431,7 @@ window.REGALOS = {
      Guarda las fotos en assets/regalos/dia-08/ con estos nombres. */
   8: {
     // 💌 Frase de ánimo para su examen de hoy (sale debajo del regalo)
-    animo: "<p>segundo día y como lo dije ayer aca tienes otro mnensahito motivacional. hoy te toca darlo todo esforzarte otra vesh amor, nada de quedarte en la cama 5 min mas o hacer tus exámenes acostada eh, levántate, toma tu desayuno y a romperle la cara al profesor JADKADJS.</p><p>confío en ti más que en mí mismo osiosi</p>",
+    animo: "<p>segundo día y como lo dije ayer acá tienes otro mensajito motivacional. hoy te toca darlo todo esforzarte otra vesh amor, nada de quedarte en la cama 5 min más o hacer tus exámenes acostada eh, levántate, toma tu desayuno y a romperle la cara al profesor JADKADJS.</p><p>confío en ti más que en mí mismo osiosi</p>",
     tipo: "fotos",
     titulo: "Día 8 · Mini Luk Lukote!!",
     fotos: [
@@ -439,12 +439,12 @@ window.REGALOS = {
       { imagen: "assets/regalos/dia-08/bebe-2.jpg", pie: "cuando me dices que sí a jugar" }
     ],
     // ⚠️ OPCIONAL: los pies de foto son de ejemplo, cámbialos si quieres.
-    mensaje: "<p> Este soy yo de pequeño, tengo mas fotos pero estas son las mejores según yo.</p>",
+    mensaje: "<p> Este soy yo de pequeño, tengo más fotos pero estas son las mejores según yo.</p>",
     // ✏️ Escribe tus anécdotas chistosas de cuando eras niño (agrega o quita libremente)
     anecdotas: [
-      { titulo: "Anécdota 1", texto: "Me contaron una vez que de bebé cuando ni siquiera tenia consciencia mi papá me tiro de la cama bien feo con una madera :,v yyy yo lloré asi bien macizo oye, de verdad, seguro por eso estoy como estoy, asi bien tonto de verdad, pero creo que por poco me matan, asi me dijeron pq si tenia ahi como unos 4 o 5 meses de nacido.. joder si hubiera estado consciente le hubiera dicho ya ahi mil y un cosas pero no me podia defender :d" },
-      { titulo: "Anécdota 2", texto: "Un día en año nuevo creo o en navidad no me acuerdo bien estaba jugando con mis primos asi como a encender chispitas, que con como un cerrillo que lo prendes por arriba y se va como que gastando, pero este botaba chispas y era mas grande, la cosa es que como era bien tonto a los 5 años se me ocurrió la grandiosa idea obvio de agarrar la parte de la chispa con mi mano y pues me queme, de eso si me acuerdo pq soy consciente de que estuve como llorando casi toda la noche por ese dolor, es que si fue bien feito, hasta me dejo un cicatriz o dos en la mano JADKJDS" },
-      { titulo: "Anécdota 3", texto: "Por ultimo, no se si esto sea anecdota o no, pero siempre hacia berrinches como para no ir a la iglesia la verdad, nunca me gusto ir y de pequeño obvio que me obligaban a ir a mi, no se que hacía, lloraba y todo por que de verdad me aburría, pero cuando iba si trataba de hacer lo que hacen todos en una iglesia obvio, es que no se si sabes pero soy de otra religión a la católica y pues en la iglesia a la que iba era como algo pequeñita y casi todos se conocian entre si, la cosa es que no es que me la quedaba asi de molesto ahi tampoco, yo si trataba de hacer todo ya ahí orar y acoplarme, solo lo unico malo fue que nunca me gusto como que me obligaran a ir a un lugar que yo no quería ir, y ahora que tengo la oportunidad no voy igual por que de verdad no lo veo necesario.. nose.." }
+      { titulo: "Anécdota 1", texto: "Me contaron una vez que de bebé cuando ni siquiera tenía consciencia mi papá me tiró de la cama bien feo con una madera :,v yyy yo lloré así bien macizo oye, de verdad, seguro por eso estoy como estoy, así bien tonto de verdad, pero creo que por poco me matan, así me dijeron pq sí tenía ahí como unos 4 o 5 meses de nacido.. joder si hubiera estado consciente le hubiera dicho ya ahí mil y una cosas pero no me podía defender :d" },
+      { titulo: "Anécdota 2", texto: "Un día en año nuevo creo o en navidad no me acuerdo bien estaba jugando con mis primos así como a encender chispitas, que son como un cerrillo que lo prendes por arriba y se va como que gastando, pero este botaba chispas y era más grande, la cosa es que como era bien tonto a los 5 años se me ocurrió la grandiosa idea obvio de agarrar la parte de la chispa con mi mano y pues me quemé, de eso sí me acuerdo pq soy consciente de que estuve como llorando casi toda la noche por ese dolor, es que sí fue bien feíto, hasta me dejó una cicatriz o dos en la mano JADKJDS" },
+      { titulo: "Anécdota 3", texto: "Por último, no sé si esto sea anécdota o no, pero siempre hacía berrinches como para no ir a la iglesia la verdad, nunca me gustó ir y de pequeño obvio que me obligaban a ir a mí, no sé qué hacía, lloraba y todo porque de verdad me aburría, pero cuando iba sí trataba de hacer lo que hacen todos en una iglesia obvio, es que no sé si sabes pero soy de otra religión a la católica y pues en la iglesia a la que iba era como algo pequeñita y casi todos se conocían entre sí, la cosa es que no es que me la quedaba así de molesto ahí tampoco, yo sí trataba de hacer todo ya ahí orar y acoplarme, solo lo único malo fue que nunca me gustó como que me obligaran a ir a un lugar que yo no quería ir, y ahora que tengo la oportunidad no voy igual porque de verdad no lo veo necesario.. no sé.." }
     ]
   },
   /* Día 9 · Crucigrama personalizado (js/dias/dia-09-crucigrama.js)
@@ -454,7 +454,7 @@ window.REGALOS = {
      de  mensajeSecreto  (se marca con un corazón en el tablero). */
   9: {
     // 💌 Frase de ánimo para su examen de hoy (sale debajo del regalo)
-    animo: "<p>OMG sigues resistiendo babosha!! espero que ayer te haya ido excelente tonta, hoy es otro día y otro examen. recuerda que tú eres la mas meona de la clase y vas poder obviamente amor JADKDJSJK, yo estaré aquí para ti si es que me necesitas, que te vaya de maravila!.</p>",
+    animo: "<p>OMG sigues resistiendo babosha!! espero que ayer te haya ido excelente tonta, hoy es otro día y otro examen. recuerda que tú eres la más meona de la clase y vas a poder obviamente amor JADKDJSJK, yo estaré aquí para ti si es que me necesitas, que te vaya de maravilla!.</p>",
     tipo: "crucigrama",
     titulo: "Día 9 · Crucigrama de nosotros",
     intro: "<p>Un crucigrama de cosas nuestras!! Toca una casilla y escribe; si la vuelves a tocar cambias entre horizontal y vertical.</p><p>Ojo con las casillas con corazón: esconden un mensaje secreto ♥</p>",
@@ -480,7 +480,7 @@ window.REGALOS = {
      Si quieres otro sudoku distinto, cambia la semilla por cualquier número. */
   10: {
     // 💌 Frase de ánimo para su examen de hoy (sale debajo del regalo)
-    animo: "<p>oye meona, ya casi terminas tus examenes de la semana wuju!! sé que debes estar cansada y con ganas de ahí dormir todo el día de seguro, pero aguanta un poquito más que lo estás haciendo bien, la nena la nena puede con sus examenes!!.</p><p>después me cuentas cómo te fue ok, si te salió bien lo celebramos y si no, igual te escucho todo lo que quieras.</p>",
+    animo: "<p>oye meona, ya casi terminas tus exámenes de la semana wuju!! sé que debes estar cansada y con ganas de ahí dormir todo el día de seguro, pero aguanta un poquito más que lo estás haciendo bien, la nena la nena puede con sus exámenes!!</p><p>después me cuentas cómo te fue ok, si te salió bien lo celebramos y si no, igual te escucho todo lo que quieras.</p>",
     tipo: "sudoku",
     titulo: "Día 10 · Sudoku",
     semilla: 1210,
@@ -488,7 +488,7 @@ window.REGALOS = {
     intro: "<p>Completa el sudoku: cada fila, columna y cuadrito de 3×3 tiene que tener los números del 1 al 9 sin repetirse. Si al terminar está todo bien, te sale un mensaje!!</p>",
     final: {
       titulo: "¡¡Lo Completaste!!",
-      mensaje: "<p>Mandame una captura de pantalla de que te salio este mensaje por que puesh, te tengo una recompensa amor mio.</p>"
+      mensaje: "<p>Mándame una captura de pantalla de que te salió este mensaje porque puesh, te tengo una recompensa amor mío.</p>"
     }
   },
   /* Día 11 · Raspa y gana (js/dias/dia-11-raspa.js)
@@ -570,7 +570,7 @@ window.REGALOS = {
   },
   16: {
     // 💌 Frase de ánimo para su examen de hoy (sale debajo del regalo)
-    animo: "<p>ya pasaste la mitad de la segunda semana!! si estás estresada respira hondo, cierra los ojos un ratito y piensa que ya casi es navidad.</p><p>ningún examen va a apagar tu brillo, me escuchaste? ninguno.</p>",
+    animo: "<p>ya pasaste la mitad de la segunda semana!! si estás estresada respira hondo, cierra los ojos un ratito y piensa que ya casi es navidad.</p><p>ningún examen va a apagar tu brillo, ¿me escuchaste? ninguno.</p>",
     titulo: "Día 16",
     mensaje: "<p>✏️ Escribe aquí el regalo del día 16.</p>",
     // ⚠️ FALTA COMPLETAR: regalo del día 16, todavía sin diseñar.
