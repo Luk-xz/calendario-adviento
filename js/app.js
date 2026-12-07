@@ -477,6 +477,7 @@
 
     const r = REGALOS[dia] || {};
     const especial = esEspecial(dia);
+    animoModal = r.animo || ''; // frase de ánimo que va debajo del regalo (días de examen)
 
     // Regalos interactivos (matchs, vinilo, quiz…): cada uno vive en js/dias/
     const experiencia = r.tipo && window.EXPERIENCIAS && window.EXPERIENCIAS[r.tipo];
@@ -506,7 +507,8 @@
       etiqueta: `Casilla ${dia}`,
       titulo: r.titulo || `Día ${dia}`,
       variante: especial ? 'gold' : 'reward',
-      html
+      html,
+      animo: animoModal
     });
 
     if (especial) lanzarConfeti(150);
@@ -578,7 +580,7 @@
     try { fn(); } catch (e) { /* nada */ }
   }
 
-  function abrirModal({ icono = '', etiqueta = '', titulo = '', html = '', variante = '', ancho = '', diaBloqueado = null, alCerrar = null }) {
+  function abrirModal({ icono = '', etiqueta = '', titulo = '', html = '', variante = '', ancho = '', diaBloqueado = null, alCerrar = null, animo = '' }) {
     clearTimeout(timerCierre);
     if (modal.hidden) focoPrevio = document.activeElement;
     ejecutarLimpieza();
@@ -589,6 +591,7 @@
     $('#modalKicker').textContent = etiqueta;
     $('#modalTitle').textContent = titulo;
     $('#modalBody').innerHTML = html;
+    pintarAnimo(animo);
     dialogo.className = clasesDialogo(variante, ancho);
     diaModal = diaBloqueado;
     limpiezaModal = alCerrar;
@@ -602,7 +605,19 @@
     dialogo.focus({ preventScroll: true });
   }
 
+  // Frase de ánimo debajo del regalo (campo  animo  en regalos.js)
+  let animoModal = '';
+  function pintarAnimo(texto) {
+    const caja = $('#modalAnimo');
+    if (!caja) return;
+    caja.hidden = !texto;
+    caja.innerHTML = texto
+      ? `<p class="modal__animo-tit">💌 Para tu examen de hoy</p><div class="modal__animo-txt">${formatearMensaje(texto)}</div>`
+      : '';
+  }
+
   function cerrarModal() {
+    animoModal = '';
     if (modal.hidden) return;
     ejecutarLimpieza();
     cerrarSubmodal(true);
@@ -612,6 +627,7 @@
     timerCierre = setTimeout(() => {
       modal.hidden = true;
       $('#modalBody').innerHTML = '';
+      pintarAnimo('');
     }, 260);
     if (focoPrevio && typeof focoPrevio.focus === 'function') focoPrevio.focus({ preventScroll: true });
   }
@@ -670,7 +686,7 @@
 
   /* Herramientas que reciben los regalos interactivos de js/dias/ */
   const API = {
-    abrirModal,
+    abrirModal: (opciones) => abrirModal(Object.assign({ animo: animoModal }, opciones)),
     cerrarModal,
     abrirSubmodal,
     cerrarSubmodal: () => cerrarSubmodal(),

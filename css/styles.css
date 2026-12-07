@@ -2974,7 +2974,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + var(--safe-top) + 8px); 
 @keyframes wyrTiempo { from { transform: scaleX(1); } to { transform: scaleX(0); } }
 @keyframes wyrLlenar { from { width: 0; } }
 
-/* ---------- Día 7 · Carta + paquete de ánimos ---------- */
+/* ---------- Día 7 · Carta de ánimos ---------- */
 .carta-animo {
   position: relative;
   margin: .4rem 0 0;
@@ -3015,186 +3015,33 @@ section[id] { scroll-margin-top: calc(var(--header-h) + var(--safe-top) + 8px); 
   color: var(--c30-ink);
 }
 
-.animos { margin-top: 1.6rem; }
-.animos__titulo { margin: 0; font-size: 1.15rem; }
-.animos__texto { margin: .3rem auto 0; max-width: 46ch; font-size: .9rem; color: var(--ink-soft); }
-.animos__contador {
-  display: inline-block;
-  margin: .7rem 0 0;
-  padding: .15rem .8rem;
-  border-radius: 999px;
-  background: var(--c10-soft);
-  color: var(--c10-darker);
-  font-size: .78rem;
-  font-weight: 700;
-}
-.animos__semana { margin-top: 1rem; }
-.animos__semana-tit {
-  margin: 0 0 .4rem;
-  font-size: .72rem;
-  font-weight: 700;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-}
-.animos__sobres {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: .5rem;
-}
-@media (max-width: 479.98px) {
-  .animos__sobres { grid-template-columns: repeat(3, 1fr); }
-}
-
-.sobre {
-  display: grid;
-  justify-items: center;
-  gap: .25rem;
-  padding: .3rem .1rem;
-  border: 0;
-  border-radius: 12px;
-  background: none;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-}
-.sobre__cuerpo {
+/* Frase de ánimo debajo del regalo (días de examen, campo "animo") */
+.modal__animo {
   position: relative;
-  width: 100%;
-  max-width: 92px;
-  aspect-ratio: 3 / 2;
-  overflow: hidden;
-  border: 2.5px solid var(--ink);
-  border-radius: 8px;
-  background: #FDE6EC;
-  transition: transform .2s var(--ease);
+  margin-top: 1.4rem;
+  padding: 1.1rem 1.1rem .95rem;
+  border: 2px dashed var(--c10);
+  border-radius: 18px;
+  background: repeating-linear-gradient(#FFFDF8 0 1.6rem, #FBE7EC 1.6rem calc(1.6rem + 1px));
+  text-align: left;
+  animation: aparecer .5s .2s var(--ease) both;
 }
-.sobre__cuerpo::before,
-.sobre__cuerpo::after {
-  content: "";
+.modal__animo[hidden] { display: none; }
+.modal__animo-tit {
   position: absolute;
-  bottom: 0;
-  width: 60%;
-  height: 70%;
-  background: rgba(222, 91, 123, .14);
-}
-.sobre__cuerpo::before { left: 0; clip-path: polygon(0 0, 100% 100%, 0 100%); }
-.sobre__cuerpo::after { right: 0; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
-.sobre__solapa {
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: 1;
-  height: 62%;
-  background: #F9C6D3;
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
-  transform-origin: top center;
-  transition: transform .4s var(--ease);
-}
-.sobre__sello {
-  position: absolute;
-  top: 46%;
-  left: 50%;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  translate: -50% -50%;
-  border-radius: 50%;
-  background: var(--c10);
+  top: -.8rem;
+  left: 1rem;
+  margin: 0;
+  padding: .05rem .7rem;
+  border-radius: 999px;
+  background: var(--c10-deep);
   color: #fff;
   font-size: .75rem;
   font-weight: 700;
-  box-shadow: 0 0 0 2px #fff;
 }
-.sobre__fecha { display: grid; line-height: 1.05; font-size: 1.05rem; font-weight: 700; }
-.sobre__fecha small { font-size: .65rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
-.sobre__estado {
-  padding: .02rem .45rem;
-  border-radius: 999px;
-  font-size: .62rem;
-  font-weight: 700;
-}
-
-.sobre.is-listo .sobre__cuerpo { animation: latido 2s ease-in-out infinite; }
-.sobre.is-listo .sobre__estado { background: var(--c10-deep); color: #fff; }
-.sobre.is-cerrado .sobre__cuerpo { background: #EEEAF3; filter: grayscale(.6); }
-.sobre.is-cerrado .sobre__solapa { background: #DCD5E6; }
-.sobre.is-cerrado .sobre__sello { background: var(--ink-soft); font-size: .65rem; }
-.sobre.is-cerrado .sobre__estado { background: var(--c30-soft); color: var(--ink-soft); }
-.sobre.is-leido .sobre__solapa { transform: scaleY(-1); }
-.sobre.is-leido .sobre__sello { background: var(--green-2); color: var(--green-ink); }
-.sobre.is-leido .sobre__estado { background: var(--green-3); color: var(--green-ink); }
-.sobre.is-sacudir .sobre__cuerpo { animation: sacudir .45s; }
-@media (hover: hover) {
-  .sobre:hover .sobre__cuerpo { transform: translateY(-3px) rotate(-2deg); }
-}
-
-.animos__aviso {
-  min-height: 0;
-  margin: .8rem 0 0;
-  padding: 0 .9rem;
-  border-radius: 12px;
-  background: var(--ink);
-  color: #fff;
-  font-size: .82rem;
-  font-weight: 600;
-  opacity: 0;
-  transition: opacity .25s, padding .25s;
-}
-.animos__aviso:empty { display: none; }
-.animos__aviso.is-visible { padding: .55rem .9rem; opacity: 1; }
-
-/* Sobre abierto (segunda capa) */
-.animo-sobre {
-  position: relative;
-  width: 110px;
-  height: 72px;
-  margin: 2.6rem auto -18px;
-  border: 2.5px solid var(--ink);
-  border-radius: 8px;
-  background: #FDE6EC;
-}
-.animo-sobre__solapa {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 62%;
-  background: #F9C6D3;
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
-  transform-origin: top center;
-  animation: solapaAbre .6s .1s var(--ease) forwards;
-}
-.animo-sobre__sello {
-  position: absolute;
-  top: 44%;
-  left: 50%;
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  translate: -50% -50%;
-  border-radius: 50%;
-  background: var(--c10);
-  color: #fff;
-  font-size: .8rem;
-  animation: selloSale .4s .1s ease-in forwards;
-}
-.animo-papel {
-  position: relative;
-  padding: 1.3rem 1.2rem 1.1rem;
-  border-radius: 6px;
-  background: repeating-linear-gradient(#FFFDF8 0 1.65rem, #EEE7FA 1.65rem calc(1.65rem + 1px));
-  box-shadow: var(--shadow);
-  line-height: 1.65rem;
-  text-align: left;
-  animation: papelSube .6s .35s var(--ease) both;
-}
-.animo-papel p { margin: 0 0 1.65rem; }
-.animo-papel p:last-child { margin-bottom: 0; }
-
-@keyframes solapaAbre { to { transform: scaleY(-1); } }
-@keyframes selloSale { to { opacity: 0; transform: scale(.4); } }
-@keyframes papelSube { from { opacity: 0; transform: translateY(24px); } }
+.modal__animo-txt { font-size: .95rem; line-height: 1.6rem; }
+.modal__animo-txt p { margin: 0 0 .5rem; }
+.modal__animo-txt p:last-child { margin-bottom: 0; }
 
 /* ---------- Día 9 · Crucigrama ---------- */
 .cruci__intro { margin-top: 0; margin-bottom: 1rem; }

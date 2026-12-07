@@ -415,41 +415,23 @@ window.REGALOS = {
     ],
     nota: "Mándame captura de tu resultado!! 📸"
   },
-  /* Día 7 · Carta especial + paquete de ánimos para los exámenes (js/dias/dia-07-animos.js)
-     Arriba la carta (✏️ la escribes tú). Abajo un sobre por cada día de
-     exámenes (sin sábados ni domingos): cada sobre se abre ese día a las
-     7:00 a.m., así que tiene que volver a esta casilla cada mañana. */
+  /* Día 7 · Carta especial de ánimos para los exámenes (js/dias/dia-07-animos.js)
+     Desde el día 8 hasta el 18 (sin sábados ni domingos), cada regalo trae
+     debajo una frase de ánimo para su examen: es el campo  animo  de cada día. */
   7: {
     tipo: "animos",
     titulo: "Día 7 · Ánimos para tus exámenes",
     carta: {
       para: "Para la pastrula más chambeadora,",
-      // ✏️ ESCRIBE AQUÍ TU CARTA (puedes poner varios <p>…</p>)
-      mensaje: "<p>✏️ Escribe aquí tu carta especial de ánimos para sus exámenes.</p>",
-      // ⚠️ FALTA COMPLETAR: escribir la carta especial de ánimos para sus exámenes.
+      mensaje: "<p>Hola rosa, quería solo desearte exitos en tus examenes aunque sean virtuales JADKADJSDJ, por que aunque puedan ser algo pesaditos, estaré para ti apoyandote en todo, ya que se que te esfuerzas mucho en que todo salga bien y confío en que lo lograrás, se que este mensaje no pueda ser el mas alentador, pero lo intento ok, y aunque no lo veas tan necesario para mí si lo es y quiero dejarte en claro que estoy a tu lado en cualquier cosa, me importas mucho y obvio que te apoyaré y te daré animos para que te vaya bien en cualquier cosa, ya sea esto o otras cosas similares, solo quiero que tengas en cuenta ello.</p><p>Te quiero mucho y yo se que esa cabecita floja tiene algo de que esforzarse esta vez JJAJAJ, bueno solo eso, ya sabes que despúes vamos a comersh alguito rico ahi bien pro JKDAJS te esperaré con ansias para si comer esta vez casi juntos ok.</p><p>Te quiero mucho rosa, y a partir de ahora habrá un pequeño mensajito acerca de tus examenes en cada regalito, por que quiero ok JAJAJ.</p>",
       firma: "— Luk 💗"
-    },
-    paquete: {
-      titulo: "Paquete de ánimos",
-      texto: "Te dejé un sobre para cada día de exámenes. Cada uno se abre su día a las 7:00 a.m., así que vuelve aquí cada mañana antes de tu examen!!"
-    },
-    // ✏️ Un mensaje por día de examen (dia = día de diciembre)
-    sobres: [
-      { dia: 7, mensaje: "<p>primer día de exámenes pastrula!! tú tranquila ok, respira, lee bien cada pregunta y no te pongas nerviosa, que tú sabes más de lo que crees. y si te da sueño en pleno examen aguanta JAJAJAJ, después duermes todo lo que quieras.</p><p>yo se que tu puedes, mi chiquilla!!</p>" },
-      { dia: 8, mensaje: "<p>segundo día y sigues viva, eso ya es un logro JAJAJ. hoy toca darlo todo otra vez, nada de quedarte en la cama «5 minutitos más» eh, levántate, toma tu desayuno y a romperla.</p><p>confío en ti más que en mí mismo osiosi</p>" },
-      { dia: 9, mensaje: "<p>mitad de semana babosha!! si ayer no salió como querías no importa, hoy es otro día y otro examen. tú eres más fuerte que cualquier pregunta tramposa del profe.</p><p>hasta Doki te manda suerte (bueno, mordidas, pero es su forma de decir suerte) JAJAJAJ</p>" },
-      { dia: 10, mensaje: "<p>oye meona, ya casi terminas la semana!! sé que debes estar cansada y con ganas de tirarte a dormir, pero aguanta un poquito más que lo estás haciendo increíble.</p><p>después me cuentas cómo te fue ok, si te salió bien lo celebramos y si no, igual te escucho todo lo que quieras.</p>" },
-      { dia: 11, mensaje: "<p>ÚLTIMO DÍA DE LA SEMANA!! dale con todo pastrula, que después de hoy te ganaste tu descanso del finde, tu cama ya te está esperando JAJAJAJ.</p><p>estoy muy orgulloso de ti por toda esta semana, de verdad.</p>" },
-      { dia: 14, mensaje: "<p>nueva semana, misma pastrula imparable. ya sobreviviste a una semana entera de exámenes, así que esta también la vas a pasar.</p><p>levántate con todo hoy, nada de flojera, que yo sé que tú puedes con esto y con más!!</p>" },
-      { dia: 15, mensaje: "<p>recuerda comer bien antes de tu examen ok, nada de ir con la panza vacía que después no te concentras, y toma agüita.</p><p>tú estudiaste, tú sabes, solo confía en ti. te mando toda la suerte del mundo (y un poquito más).</p>" },
-      { dia: 16, mensaje: "<p>ya pasaste la mitad de la segunda semana!! si estás estresada respira hondo, cierra los ojos un ratito y piensa que ya casi es navidad.</p><p>ningún examen va a apagar tu brillo, me escuchaste? ninguno.</p>" },
-      { dia: 17, mensaje: "<p>penúltimo día!! ya casi casi, la meta está ahí nomás. sé que estás cansada, pero mira todo lo que ya lograste.</p><p>hoy la rompes como siempre y mañana terminamos esto juntos (bueno tú, yo solo te echo porras desde aquí JAJAJAJ)</p>" },
-      { dia: 18, mensaje: "<p>ÚLTIMO DÍA DE EXÁMENES AMOR!!! hoy terminas todo y después eres libre: libre para dormir, jugar, salir y fastidiarme todo lo que quieras.</p><p>pase lo que pase con las notas, yo estoy demasiado orgulloso de ti. dale con todo una última vez, te amo mucho!!</p>" }
-    ]
+    }
   },
   /* Día 8 · Fotos de bebé + anécdotas (mismo formato que el día 4, js/dias/dia-04-perro.js)
      Guarda las fotos en assets/regalos/dia-08/ con estos nombres. */
   8: {
+    // 💌 Frase de ánimo para su examen de hoy (sale debajo del regalo)
+    animo: "<p>segundo día y sigues viva, eso ya es un logro JAJAJ. hoy toca darlo todo otra vez, nada de quedarte en la cama «5 minutitos más» eh, levántate, toma tu desayuno y a romperla.</p><p>confío en ti más que en mí mismo osiosi</p>",
     tipo: "fotos",
     titulo: "Día 8 · Mini Luk!!",
     fotos: [
@@ -472,6 +454,8 @@ window.REGALOS = {
      (busca dónde cruzar las palabras). Las tildes no importan.
      ✏️ Las palabras de abajo son de EJEMPLO, cámbialas por las tuyas. */
   9: {
+    // 💌 Frase de ánimo para su examen de hoy (sale debajo del regalo)
+    animo: "<p>mitad de semana babosha!! si ayer no salió como querías no importa, hoy es otro día y otro examen. tú eres más fuerte que cualquier pregunta tramposa del profe.</p><p>hasta Doki te manda suerte (bueno, mordidas, pero es su forma de decir suerte) JAJAJAJ</p>",
     tipo: "crucigrama",
     titulo: "Día 9 · Crucigrama de nosotros",
     intro: "<p>✏️ Escribe aquí la intro del crucigrama.</p>",
@@ -496,6 +480,8 @@ window.REGALOS = {
      El sudoku se genera solo a partir de la "semilla" (siempre sale el mismo).
      Si quieres otro sudoku distinto, cambia la semilla por cualquier número. */
   10: {
+    // 💌 Frase de ánimo para su examen de hoy (sale debajo del regalo)
+    animo: "<p>oye meona, ya casi terminas la semana!! sé que debes estar cansada y con ganas de tirarte a dormir, pero aguanta un poquito más que lo estás haciendo increíble.</p><p>después me cuentas cómo te fue ok, si te salió bien lo celebramos y si no, igual te escucho todo lo que quieras.</p>",
     tipo: "sudoku",
     titulo: "Día 10 · Sudoku",
     semilla: 1210,
@@ -511,6 +497,8 @@ window.REGALOS = {
      3 monedas para raspar. Con 3 Lyns (hamsters) gana el vale.
      La probabilidad de ganar sube con cada tarjeta, así que siempre termina ganando. */
   11: {
+    // 💌 Frase de ánimo para su examen de hoy (sale debajo del regalo)
+    animo: "<p>ÚLTIMO DÍA DE LA SEMANA!! dale con todo pastrula, que después de hoy te ganaste tu descanso del finde, tu cama ya te está esperando JAJAJAJ.</p><p>estoy muy orgulloso de ti por toda esta semana, de verdad.</p>",
     tipo: "raspa",
     titulo: "Día 11 · Raspa y gana",
     intro: "Raspa las 3 monedas con el dedo (o el mouse). Si te salen <b>3 Lyns seguidos</b> te ganas el premio mayor!!",
@@ -562,6 +550,8 @@ window.REGALOS = {
     textoEnlace: ""
   },
   14: {
+    // 💌 Frase de ánimo para su examen de hoy (sale debajo del regalo)
+    animo: "<p>nueva semana, misma pastrula imparable. ya sobreviviste a una semana entera de exámenes, así que esta también la vas a pasar.</p><p>levántate con todo hoy, nada de flojera, que yo sé que tú puedes con esto y con más!!</p>",
     titulo: "Día 14",
     mensaje: "<p>✏️ Escribe aquí el regalo del día 14.</p>",
     // ⚠️ FALTA COMPLETAR: regalo del día 14, todavía sin diseñar.
@@ -570,6 +560,8 @@ window.REGALOS = {
     textoEnlace: ""
   },
   15: {
+    // 💌 Frase de ánimo para su examen de hoy (sale debajo del regalo)
+    animo: "<p>recuerda comer bien antes de tu examen ok, nada de ir con la panza vacía que después no te concentras, y toma agüita.</p><p>tú estudiaste, tú sabes, solo confía en ti. te mando toda la suerte del mundo (y un poquito más).</p>",
     titulo: "Día 15",
     mensaje: "<p>✏️ Escribe aquí el regalo del día 15.</p>",
     // ⚠️ FALTA COMPLETAR: regalo del día 15, todavía sin diseñar.
@@ -578,6 +570,8 @@ window.REGALOS = {
     textoEnlace: ""
   },
   16: {
+    // 💌 Frase de ánimo para su examen de hoy (sale debajo del regalo)
+    animo: "<p>ya pasaste la mitad de la segunda semana!! si estás estresada respira hondo, cierra los ojos un ratito y piensa que ya casi es navidad.</p><p>ningún examen va a apagar tu brillo, me escuchaste? ninguno.</p>",
     titulo: "Día 16",
     mensaje: "<p>✏️ Escribe aquí el regalo del día 16.</p>",
     // ⚠️ FALTA COMPLETAR: regalo del día 16, todavía sin diseñar.
@@ -586,6 +580,8 @@ window.REGALOS = {
     textoEnlace: ""
   },
   17: {
+    // 💌 Frase de ánimo para su examen de hoy (sale debajo del regalo)
+    animo: "<p>penúltimo día!! ya casi casi, la meta está ahí nomás. sé que estás cansada, pero mira todo lo que ya lograste.</p><p>hoy la rompes como siempre y mañana terminamos esto juntos (bueno tú, yo solo te echo porras desde aquí JAJAJAJ)</p>",
     titulo: "Día 17",
     mensaje: "<p>✏️ Escribe aquí el regalo del día 17.</p>",
     // ⚠️ FALTA COMPLETAR: regalo del día 17, todavía sin diseñar.
@@ -594,6 +590,8 @@ window.REGALOS = {
     textoEnlace: ""
   },
   18: {
+    // 💌 Frase de ánimo para su examen de hoy (sale debajo del regalo)
+    animo: "<p>ÚLTIMO DÍA DE EXÁMENES AMOR!!! hoy terminas todo y después eres libre: libre para dormir, jugar, salir y fastidiarme todo lo que quieras.</p><p>pase lo que pase con las notas, yo estoy demasiado orgulloso de ti. dale con todo una última vez, te amo mucho!!</p>",
     titulo: "Día 18",
     mensaje: "<p>✏️ Escribe aquí el regalo del día 18.</p>",
     // ⚠️ FALTA COMPLETAR: regalo del día 18, todavía sin diseñar.
