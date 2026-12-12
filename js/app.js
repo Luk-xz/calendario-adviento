@@ -110,6 +110,24 @@
     (formateador ? formateador.format(new Date(ms)) : new Date(ms).toLocaleString())
       .replace(/\s*([ap])\.\s*m\./g, ' $1. m.');
 
+  // Con año y segundos: "sábado, 12 de diciembre de 2026, 7:03:15 a. m."
+  let formateadorExacto = null;
+  try {
+    formateadorExacto = new Intl.DateTimeFormat('es-PE', {
+      timeZone: C.zonaHoraria,
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+      hour: 'numeric',
+      minute: '2-digit',
+      second: '2-digit'
+    });
+  } catch (e) { /* navegador muy antiguo */ }
+  const formatearFechaExacta = (ms) =>
+    (formateadorExacto ? formateadorExacto.format(new Date(ms)) : new Date(ms).toLocaleString())
+      .replace(/\s*([ap])\.\s*m\./g, ' $1. m.');
+
   /* ===================================================================
      PROGRESO COMPARTIDO
      Todo lo que se hace en la página (casillas abiertas, respuestas,
@@ -701,6 +719,8 @@
     horaDesbloqueo,
     ahora,
     formatearFecha,
+    formatearFechaExacta,
+    partes,
     textoRestante,
     leer(clave, porDefecto = null) {
       try {
@@ -905,7 +925,8 @@
     'js/dias/dia-07-animos.js',
     'js/dias/dia-09-crucigrama.js',
     'js/dias/dia-10-sudoku.js',
-    'js/dias/dia-11-raspa.js'
+    'js/dias/dia-11-raspa.js',
+    'js/dias/dia-12-propuesta.js'
   ];
 
   function cargarExperiencias() {

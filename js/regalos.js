@@ -537,13 +537,38 @@ window.REGALOS = {
       mensaje: "<p>¡¡GANASTE!! salieron los 3 Lyns, así que ese día mandas tú: lo que quieras hacer, jugar, ver o comer, yo te sigo. mándame captura de este vale para cobrarlo!!</p>"
     }
   },
+  /* Día 12 · Carta especial con pregunta (js/dias/dia-12-propuesta.js) · DORADA
+     Sobre → carta → pregunta con SÍ y NO. El NO se escapa sin fin y el SÍ
+     guarda la hora exacta (la usa el día 13). Una vez respondido, queda así. */
   12: {
-    titulo: "Día 12 · ¡Regalo especial! ✨",
-    mensaje: "<p>✏️ Escribe aquí el regalo ESPECIAL del día 12.</p>",
-    // ⚠️ FALTA COMPLETAR: regalo ESPECIAL (casilla dorada) del día 12, todavía sin diseñar.
-    imagen: "",
-    enlace: "",
-    textoEnlace: ""
+    tipo: "propuesta",
+    titulo: "Día 12 · Una carta muy especial ✨",
+    sobre: "Toca el sobre para abrirlo 💌",
+    carta: {
+      para: "Para Rosa,",
+      mensaje: "<p>hola buenos días, bueno como ya habrás visto hoy el día está marcado en dorado yy la verdad es por una razón muy especial..</p><p>bueno como ya sabes llevamos conociéndonos un tiempo, hemos pasado por momentos divertidos, felices, y también altibajos diría, cosas que nos hicieron distanciarnos un tiempo, y me hicieron ver que no te había apreciado lo suficiente en ese tiempo, sé que me tardé mucho en ver eso y en corresponder tus sentimientos también, pero simplemente para mí ese no era el momento, pero ahora mismo siento diferente la verdad, siento que podemos construir algo juntos, no sé si estamos de la mejor manera o como queremos estar, pero si algo quiero es mejorar cómo nos llevamos cada día, quiero comprenderte, ir más allá de solo un te quiero, quiero elegirte solo a ti, quiero seguir amándote al estilo que sé y demostrarte que esto puede ir a más, (sé que no te gusta que te llame así, pero) Rosa, te amo y quiero algo serio contigo, quiero ser la luz de tu mañana y tu almohada de consuelo, quiero estar para ti en las buenas y en las malas, quiero solo estar contigo y pasar tiempo ya sea hablando de cualquier cosa, que me cuentes tu día, a quién odiamos hoy, de quién nos reímos y sobre qué me cuentas esta vez y así JAJAKSJSS, te amo mucho de verdad, yy no pido que sea perfecto, solo quiero que seamos nosotros mismos amando de la manera que sabemos, darnos detalles como mejor se nos dé y simplemente ser nosotros mismos así pase el tiempo..</p><p>Ahora mismo solo quiero seguir caminando contigo, pero de una manera diferente y si me lo permites quiero pedirte algo bonito y un poco infantil..</p>",
+      firma: "— Luk 💗"
+    },
+    pregunta: "Rosa, ¿quieres ser mi novia?",
+    // Frases cuando intenta tocar el NO (se repiten sin fin). {n} = cuántas veces lo intentó.
+    respuestasNo: [
+      "¿segura? piénsalo bien",
+      "ese botón no funciona, prueba con el otro",
+      "error 404: el NO no existe",
+      "Doki se comió el NO, ups",
+      "esa respuesta no está disponible en tu región",
+      "respuesta incorrecta, vuelve a intentarlo osiosi",
+      "los Lyns votaron y ganó el SÍ",
+      "cada NO cuesta 100 lynpesos, ¿tienes? JAJAJAJ",
+      "mira lo grande que está el SÍ, eso es una señal",
+      "nop, así no funciona esto meona",
+      "llevas {n} intentos y el NO sigue sin funcionar, qué raro 7w7",
+      "el NO es infinito, pero mi paciencia también!!"
+    ],
+    final: {
+      titulo: "Dijiste que sí 💗",
+      mensaje: "<p>ahora sí es oficial. te amo mucho Rosa.</p>"
+    }
   },
   13: {
     titulo: "Día 13",

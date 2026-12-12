@@ -6,6 +6,9 @@
    - GET  → devuelve todo el progreso guardado { clave: valor }.
    - POST → { cambios: { clave: valor } } guarda o reemplaza esas claves.
    No se puede borrar nada desde la página (para que nadie lo reinicie).
+   Las claves de UNA_SOLA_VEZ (respuestas definitivas) se guardan solo la
+   primera vez: si llega otra después (ej. desde un celular sin internet
+   que no sabía que ya se respondió), se ignora y se queda la original.
    Para reiniciarlo de verdad: Netlify → tu sitio → Blobs → "calendario".
    ===================================================================== */
 import { getStore } from '@netlify/blobs';
@@ -13,6 +16,7 @@ import { getStore } from '@netlify/blobs';
 const CLAVE_VALIDA = /^adviento-\d{4}-[a-z0-9-]+$/i;
 const MAX_TEXTO = 20000;
 const MAX_CLAVES = 50;
+const UNA_SOLA_VEZ = /-dia-\d+-(propuesta|contrato)$/;
 
 const respuesta = (datos, estado = 200) =>
   new Response(JSON.stringify(datos), {
@@ -42,8 +46,12 @@ export default async (req) => {
     const entradas = Object.entries(cambios)
       .filter(([k, v]) => CLAVE_VALIDA.test(k) && typeof v === 'string' && v.length <= MAX_TEXTO)
       .slice(0, MAX_CLAVES);
-    await Promise.all(entradas.map(([k, v]) => store.set(k, v)));
-    return respuesta({ ok: true, guardados: entradas.length });
+    const guardados = await Promise.all(entradas.map(async ([k, v]) => {
+      if (UNA_SOLA_VEZ.test(k) && (await store.get(k)) !== null) return false; // ya respondido: se queda lo primero
+      await store.set(k, v);
+      return true;
+    }));
+    return respuesta({ ok: true, guardados: guardados.filter(Boolean).length });
   }
 
   return respuesta({ error: 'Método no permitido' }, 405);

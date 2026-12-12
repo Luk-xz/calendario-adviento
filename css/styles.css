@@ -3350,6 +3350,152 @@ section[id] { scroll-margin-top: calc(var(--header-h) + var(--safe-top) + 8px); 
 .raspa__msg--casi { background: var(--c10-soft); color: var(--c10-darker); }
 .raspa__vale { margin: .8rem auto 0; }
 
+/* ---------- Día 12 · Carta especial con pregunta ---------- */
+.sobre {
+  position: relative;
+  display: block;
+  width: min(280px, 82%);
+  aspect-ratio: 3 / 2;
+  margin: .6rem auto 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  perspective: 700px;
+  animation: flotar 3s ease-in-out infinite;
+}
+.sobre.is-abierto { animation: none; }
+.sobre__fondo,
+.sobre__frente,
+.sobre__tapa,
+.sobre__papel { position: absolute; }
+.sobre__fondo {
+  inset: 0;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background: var(--c10-soft);
+}
+.sobre__papel {
+  inset: 12% 9% 10%;
+  z-index: 1;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: repeating-linear-gradient(#FFFDF8 0 12px, #EEE7FA 12px 13px);
+  transition: transform .6s .35s var(--ease);
+}
+.sobre__frente {
+  inset: 3px;
+  z-index: 2;
+  border-radius: 10px;
+  background: var(--red-1);
+  clip-path: polygon(0 38%, 50% 72%, 100% 38%, 100% 100%, 0 100%);
+}
+.sobre__tapa {
+  top: 3px;
+  left: 3px;
+  right: 3px;
+  height: 62%;
+  z-index: 3;
+  border-radius: 10px 10px 0 0;
+  background: var(--red-2);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top;
+  transition: transform .5s var(--ease), z-index 0s .25s;
+}
+.sobre__sello {
+  position: absolute;
+  top: 56%;
+  left: 50%;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  translate: -50% -50%;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: var(--c10-deep);
+  font-size: 1.3rem;
+  transition: scale .3s var(--ease), opacity .3s;
+}
+.sobre.is-abierto .sobre__sello { scale: 0; opacity: 0; }
+.sobre.is-abierto .sobre__tapa { z-index: 0; transform: rotateX(180deg); }
+.sobre.is-abierto .sobre__papel { transform: translateY(-58%); }
+.sobre__hint { margin: .9rem 0 0; font-weight: 700; color: var(--c30-ink); }
+
+.propuesta__carta { margin-top: .8rem; animation: aparecer .6s var(--ease) both; }
+.propuesta__abajo { position: relative; }
+.propuesta__pregunta { margin-top: 1.8rem; animation: aparecer .6s .3s var(--ease) both; }
+.propuesta__titulo {
+  margin: 0 0 .5rem;
+  font-family: var(--font-script);
+  font-size: clamp(1.8rem, 7vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--c10-deep);
+  animation: pulsoTexto 2.2s ease-in-out infinite;
+}
+.propuesta__zona {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  min-height: 200px;
+  border-radius: 22px;
+  background: radial-gradient(circle at 50% 50%, rgba(249, 211, 220, .7), rgba(249, 211, 220, 0) 70%);
+}
+.propuesta__si {
+  z-index: 1;
+  padding: .8rem 2rem;
+  background: var(--c10-deep);
+  color: #fff;
+  font-size: 1.2rem;
+  scale: var(--crece, 1);
+  transition: scale .35s var(--ease), background-color .2s;
+  animation: latido 1.8s ease-in-out infinite;
+}
+.propuesta__no {
+  border-color: var(--c30-deep);
+  background: #fff;
+  color: var(--ink);
+  scale: var(--encoge, 1);
+  transition: left .3s var(--ease), top .3s var(--ease), scale .3s var(--ease);
+}
+.propuesta__no.is-suelto { position: absolute; }
+@media (hover: hover) { .propuesta__si:hover { background: var(--c10-darker); } }
+.propuesta__burbuja {
+  display: inline-block;
+  max-width: 340px;
+  margin: .7rem auto 0;
+  padding: .6rem 1rem;
+  border-radius: 16px;
+  background: var(--c30-soft);
+  font-weight: 700;
+  color: var(--c30-ink);
+}
+.propuesta__burbuja[hidden] { display: none; }
+.propuesta__burbuja.is-nueva { animation: rebote .45s var(--ease); }
+
+.propuesta__respuesta {
+  margin-top: 1.6rem;
+  padding: 1.1rem 1rem 1rem;
+  border-radius: 18px;
+  background: var(--c10-soft);
+}
+.propuesta__respuesta.is-recien { animation: aparecer .5s var(--ease) both; }
+.propuesta__grito {
+  margin: 0 0 .4rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--c10-deep);
+}
+.propuesta__registro {
+  margin: .8rem 0 0;
+  font-size: .85rem;
+  color: var(--ink-soft);
+}
+
 /* =====================================================================
    EFECTOS: nieve, pétalos y confeti
    ===================================================================== */
