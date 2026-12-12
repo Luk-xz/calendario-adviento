@@ -570,13 +570,48 @@ window.REGALOS = {
       mensaje: "<p>ahora sí es oficial. te amo mucho Rosa.</p>"
     }
   },
+  /* Día 13 · Contador de novios + contrato (js/dias/dia-13-contrato.js)
+     El contador cuenta desde la hora exacta en que tocó SÍ el día 12.
+     En las cláusulas: {fecha} = esa hora exacta, {n} = veces que intentó el NO. */
   13: {
-    titulo: "Día 13",
-    mensaje: "<p>✏️ Escribe aquí el regalo del día 13.</p>",
-    // ⚠️ FALTA COMPLETAR: regalo del día 13, todavía sin diseñar.
-    imagen: "",
-    enlace: "",
-    textoEnlace: ""
+    tipo: "contrato",
+    titulo: "Día 13 · Ya es oficial!!",
+    contador: {
+      titulo: "Somos novios desde hace",
+      nota: "y este contador no se detiene nunca juasjuas",
+      sinFecha: "Todavía no hay fecha… primero tienes que responder la pregunta de la casilla 12"
+    },
+    contrato: {
+      encabezado: "República del Amor · Notaría Lyn 🐹",
+      titulo: "Contrato oficial de noviazgo",
+      // ✏️ Cláusulas de ejemplo: cambia, quita o agrega las que quieras
+      partes: "<p>Entre <b>Lucas</b> y <b>Rosa</b>, alias Meli, Pastrula, Chiquilla, Melilyn o Babosha, se firma este contrato con las siguientes cláusulas:</p>",
+      clausulas: [
+        "<b>Vigencia:</b> este contrato empieza el {fecha} y no tiene fecha de vencimiento. No se aceptan devoluciones.",
+        "<b>Buenos días:</b> Se darán los buenos días mutuamente, quien lo hace primero gana.",
+        "<b>Chismes:</b> ambas partes deben contarse todos los chismes del día con lujo de detalles (solo tú).",
+        "<b>Odio compartido:</b> si alguien le cae mal a uno, automáticamente le cae mal al otro.",
+        "<b>Discord:</b> Tiene que haber al menos un mensaje en discord todos los días, si no me enojo.",
+        "<b>Comida:</b> la comida rica se comparte, si uno dice que le invites, se invita.",
+        "<b>Peleas:</b> ninguna pelea dura más de un día, todo se arregla hablando (y con un detallito si hace falta).",
+        "<b>Apoyo:</b> en las buenas y en las malas, en los exámenes y en las vacaciones.",
+        "<b>Te amo:</b> decir «te amo» no tiene límite diario."
+      ],
+      multa: "<b>Multa:</b> no cumplir cualquier cláusula se paga con 100 lynpesos (L$) o un abrazo, a elección de la novia.",
+      datoNo: "Antes de aceptar, la novia intentó apretar el NO {n} veces. Queda constancia JAJAJAJ.",
+      datoSinNo: "La novia aceptó a la primera, sin dudarlo ni un segundo. Queda constancia JJAKDJADJS.",
+      firmaLuk: "Lucas",
+      rolLuk: "el novio",
+      rolElla: "la novia",
+      aquiFirma: "aquí va tu firma",
+      instrucciones: "Firma con tu dedo (o el mouse) en el recuadro:",
+      aviso: "ojo: una vez firmado ya no hay vuelta atrás, como el SÍ de ayer"
+    },
+    final: {
+      titulo: "¡¡Contrato firmado!!",
+      // ✏️ Texto de ejemplo
+      mensaje: "<p>listo, ahora ya es oficial oficial, con papeles y todo JAJAJAJ. mándame captura de tu firma ok!!</p>"
+    }
   },
   14: {
     // 💌 Frase de ánimo para su examen de hoy (sale debajo del regalo)

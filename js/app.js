@@ -926,7 +926,8 @@
     'js/dias/dia-09-crucigrama.js',
     'js/dias/dia-10-sudoku.js',
     'js/dias/dia-11-raspa.js',
-    'js/dias/dia-12-propuesta.js'
+    'js/dias/dia-12-propuesta.js',
+    'js/dias/dia-13-contrato.js'
   ];
 
   function cargarExperiencias() {
