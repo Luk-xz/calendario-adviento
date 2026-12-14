@@ -3661,6 +3661,237 @@ section[id] { scroll-margin-top: calc(var(--header-h) + var(--safe-top) + 8px); 
   color: var(--c10-deep);
 }
 
+/* ---------- Día 14 · Wordle del apodo + feliz lunes ---------- */
+.wordle__intro { font-size: .95rem; }
+.wordle__intro p { margin: 0 0 .9rem; }
+.wordle__grid {
+  display: grid;
+  gap: 6px;
+  width: min(100%, calc(var(--n) * 56px));
+  margin: 0 auto;
+}
+.wordle__fila { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 6px; }
+.wordle__fila.is-sacude { animation: sacudir .4s; }
+.wordle__celda {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 2px solid var(--c30);
+  border-radius: 10px;
+  background: #fff;
+  font-size: clamp(1.05rem, 5vw, 1.55rem);
+  font-weight: 800;
+  color: var(--ink);
+  transition: background-color .2s, border-color .2s, color .2s;
+}
+.wordle__celda.is-llena { border-color: var(--c30-ink); animation: tecleo .15s; }
+.wordle__celda.is-ok,
+.wordle__tecla.is-ok { background: var(--green-2); border-color: var(--green-2); color: var(--green-ink); }
+.wordle__celda.is-casi,
+.wordle__tecla.is-casi { background: var(--gold-2); border-color: var(--gold-2); color: var(--gold-ink); }
+.wordle__celda.is-no,
+.wordle__tecla.is-no { background: #CFC6DB; border-color: #CFC6DB; color: var(--ink); }
+.wordle__celda.is-revelando {
+  animation: voltear .5s calc(var(--i) * .15s) both;
+  transition-delay: calc(var(--i) * .15s + .25s);
+}
+.wordle__fila.is-gano .wordle__celda { animation: saltar .5s calc(var(--i) * .08s) var(--ease); }
+@keyframes voltear {
+  0%, 100% { transform: rotateX(0); }
+  50% { transform: rotateX(90deg); }
+}
+@keyframes tecleo { 50% { transform: scale(1.1); } }
+.wordle__msg { min-height: 1.5rem; margin: .8rem 0; font-weight: 700; }
+.wordle__msg--error { color: var(--c10-deep); }
+.wordle__msg--bien { color: var(--green-ink); }
+.wordle__msg--casi { color: var(--c30-ink); }
+.wordle__teclado { display: grid; gap: 6px; user-select: none; -webkit-user-select: none; }
+.wordle__teclado[hidden] { display: none; }
+.wordle__tfila { display: flex; justify-content: center; gap: 4px; }
+.wordle__tecla {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 44px;
+  height: 50px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: var(--c30-soft);
+  color: var(--ink);
+  font: inherit;
+  font-size: .95rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color .2s, transform .1s;
+}
+.wordle__tecla:active { transform: scale(.92); }
+.wordle__tecla--ancha { flex-grow: 1.7; max-width: 76px; font-size: .68rem; }
+@media (hover: hover) { .wordle__tecla:not(.is-ok):not(.is-casi):not(.is-no):hover { background: var(--c30); } }
+
+.caja-lunes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 1.4rem auto 0;
+  padding: 1.4rem .5rem .5rem;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  animation: flotar 2.6s ease-in-out infinite;
+}
+.caja-lunes__tapa,
+.caja-lunes__caja {
+  border: 3px solid var(--ink);
+  background: linear-gradient(90deg, transparent 42%, var(--gold-2) 42% 58%, transparent 58%), var(--c10);
+}
+.caja-lunes__tapa {
+  position: relative;
+  z-index: 1;
+  width: 108px;
+  height: 26px;
+  margin-bottom: -3px;
+  border-radius: 6px;
+  background-color: var(--c10-deep);
+  transition: transform .5s var(--ease), opacity .5s;
+}
+.caja-lunes__tapa::after {
+  content: "🎀";
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  translate: -50% 0;
+  font-size: 1.7rem;
+}
+.caja-lunes__caja { width: 92px; height: 72px; border-radius: 0 0 8px 8px; }
+.caja-lunes__txt { margin-top: .7rem; font-weight: 700; color: var(--c10-deep); }
+.caja-lunes.is-abriendo { animation: sacudir .5s; }
+.caja-lunes.is-abriendo .caja-lunes__tapa { transform: translateY(-46px) rotate(-25deg); opacity: 0; transition-delay: .3s; }
+
+.lunes {
+  margin-top: 1.3rem;
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 8px 0 -2px rgba(74, 58, 92, .2), var(--shadow);
+}
+.lunes.is-recien { animation: rebote .7s var(--ease); }
+.lunes__cielo {
+  position: relative;
+  height: 150px;
+  overflow: hidden;
+  border-bottom: 3px solid var(--ink);
+  background: linear-gradient(#FFE9B8, var(--c10-soft));
+}
+.lunes__sol {
+  position: absolute;
+  top: 26px;
+  left: 50%;
+  width: 86px;
+  height: 86px;
+  margin-left: -43px;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: var(--gold-2);
+  box-shadow: 0 0 0 10px rgba(242, 201, 76, .35), 0 0 0 22px rgba(242, 201, 76, .16);
+  animation: flotar 3.2s ease-in-out infinite;
+}
+.lunes__ojo {
+  position: absolute;
+  top: 30px;
+  width: 15px;
+  height: 9px;
+  border: 3px solid var(--ink);
+  border-bottom: 0;
+  border-radius: 15px 15px 0 0;
+}
+.lunes__ojo--i { left: 18px; }
+.lunes__ojo--d { right: 18px; }
+.lunes__cachete {
+  position: absolute;
+  top: 44px;
+  width: 14px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--red-2);
+  opacity: .8;
+}
+.lunes__cachete--i { left: 9px; }
+.lunes__cachete--d { right: 9px; }
+.lunes__boca {
+  position: absolute;
+  top: 46px;
+  left: 50%;
+  width: 16px;
+  height: 9px;
+  margin-left: -8px;
+  border: 3px solid var(--ink);
+  border-top: 0;
+  border-radius: 0 0 16px 16px;
+}
+.lunes__nube {
+  position: absolute;
+  height: 24px;
+  border-radius: 999px;
+  background: #fff;
+  opacity: .92;
+  animation: nube 16s linear infinite;
+}
+.lunes__nube::before {
+  content: "";
+  position: absolute;
+  bottom: 6px;
+  left: 20%;
+  width: 45%;
+  height: 150%;
+  border-radius: 50%;
+  background: #fff;
+}
+.lunes__nube--1 { top: 22px; width: 70px; }
+.lunes__nube--2 { top: 96px; width: 54px; animation-delay: -8s; }
+@keyframes nube {
+  from { left: -90px; }
+  to { left: 105%; }
+}
+.lunes__taza { position: absolute; right: 12%; bottom: 8px; font-size: 2.2rem; line-height: 1; }
+.lunes__taza i {
+  position: absolute;
+  top: -8px;
+  left: 30%;
+  font-size: .8rem;
+  font-style: normal;
+  opacity: 0;
+  animation: vapor 2.4s ease-out infinite;
+}
+.lunes__taza i:nth-child(2) { animation-delay: .8s; }
+.lunes__taza i:nth-child(3) { animation-delay: 1.6s; }
+@keyframes vapor {
+  0% { transform: translate(0, 0) scale(.5); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translate(10px, -46px) scale(1); opacity: 0; }
+}
+.lunes__tit {
+  margin: 1rem 1rem .4rem;
+  font-family: var(--font-script);
+  font-size: clamp(1.8rem, 7vw, 2.3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--c10-deep);
+}
+.lunes__txt { padding: 0 1.2rem; text-align: left; }
+.lunes__txt p { margin: 0 0 .7rem; }
+.lunes__firma {
+  margin: .2rem 0 0;
+  padding: 0 1.2rem 1rem;
+  font-family: var(--font-script);
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-align: right;
+  color: var(--c30-ink);
+}
+
 /* =====================================================================
    EFECTOS: nieve, pétalos y confeti
    ===================================================================== */

@@ -613,19 +613,33 @@ window.REGALOS = {
       mensaje: "<p>listo, ahora ya es oficial oficial, con papeles y todo JAJAJAJ. mándame captura de tu firma ok!!</p>"
     }
   },
+  /* Día 14 · Wordle del apodo + regalo de "feliz lunes" (js/dias/dia-14-wordle.js)
+     La palabra puede tener cualquier largo (mejor de 4 a 8 letras). Las tildes
+     no importan y la Ñ sí vale. En los textos: {n} = número de letras,
+     {palabra} = la palabra en mayúsculas, {apodo} = cómo se muestra en la tarjeta. */
   14: {
     // 💌 Frase de ánimo para su examen de hoy (sale debajo del regalo)
-    animo: "<p>nueva semana, misma pastrula imparable. ya sobreviviste a una semana entera de exámenes, así que esta también la vas a pasar.</p><p>levántate con todo hoy, nada de flojera, que yo sé que tú puedes con esto y con más!!</p>",
-    titulo: "Día 14",
-    mensaje: "<p>✏️ Escribe aquí el regalo del día 14.</p>",
-    // ⚠️ FALTA COMPLETAR: regalo del día 14, todavía sin diseñar.
-    imagen: "",
-    enlace: "",
-    textoEnlace: ""
+    animo: "<p>nueva semana de exámenes pastrula, ya sobreviviste a una así que esta también sale. levántate y a darle, nada de 5 minutitos más eh JADKADJ</p>",
+    tipo: "wordle",
+    titulo: "Día 14 · Adivina el apodo",
+    palabra: "CHERISH",
+    apodo: "Cherish",
+    intentos: 6,
+    intro: "<p>Adivina el apodo bonito que te tengo, tiene <b>{n} letras</b>. Tienes 6 intentos: <b>verde</b> = letra en su lugar, <b>amarillo</b> = está pero en otro lugar, <b>gris</b> = no está.</p>",
+    faltan: "faltan letras pastrula, son {n}!!",
+    ganaste: "¡¡ADIVINASTE!! era {palabra} 💗",
+    perdiste: "uyy casi!! era {palabra}, pero igual te ganaste tu regalo osiosi",
+    regalo: {
+      boton: "Toca tu regalo de lunes 🎁",
+      titulo: "¡Feliz lunes, {apodo}!",
+      // ✏️ Texto de ejemplo: cámbialo por el tuyo
+      mensaje: "<p>sé que los lunes son feos y que encima hoy tienes examen, pero aquí estoy yo para hacerlo un poquito más bonito. además es tu primer lunes como mi novia (oficialmente 7w7), así que este lunes cuenta doble.</p><p>tómate tu desayuno, ponte bonita (bueno, ya lo eres) y sal a comerte el día. te amo mucho!!</p>",
+      firma: "— Luk 💗"
+    }
   },
   15: {
     // 💌 Frase de ánimo para su examen de hoy (sale debajo del regalo)
-    animo: "<p>recuerda comer bien antes de tu examen ok, nada de ir con la panza vacía que después no te concentras, y toma agüita.</p><p>tú estudiaste, tú sabes, solo confía en ti. te mando toda la suerte del mundo (y un poquito más).</p>",
+    animo: "<p>come algo antes del examen ok, que con hambre no se piensa nada. tú ya estudiaste, así que tranquila que sí sale.</p>",
     titulo: "Día 15",
     mensaje: "<p>✏️ Escribe aquí el regalo del día 15.</p>",
     // ⚠️ FALTA COMPLETAR: regalo del día 15, todavía sin diseñar.
@@ -635,7 +649,7 @@ window.REGALOS = {
   },
   16: {
     // 💌 Frase de ánimo para su examen de hoy (sale debajo del regalo)
-    animo: "<p>ya pasaste la mitad de la segunda semana!! si estás estresada respira hondo, cierra los ojos un ratito y piensa que ya casi es navidad.</p><p>ningún examen va a apagar tu brillo, ¿me escuchaste? ninguno.</p>",
+    animo: "<p>mitad de semana ya!! si estás cansada descansa un ratito y sigues nomás, que ya falta poquito para navidad osiosi</p>",
     titulo: "Día 16",
     mensaje: "<p>✏️ Escribe aquí el regalo del día 16.</p>",
     // ⚠️ FALTA COMPLETAR: regalo del día 16, todavía sin diseñar.
@@ -645,7 +659,7 @@ window.REGALOS = {
   },
   17: {
     // 💌 Frase de ánimo para su examen de hoy (sale debajo del regalo)
-    animo: "<p>penúltimo día!! ya casi casi, la meta está ahí nomás. sé que estás cansada, pero mira todo lo que ya lograste.</p><p>hoy la rompes como siempre y mañana terminamos esto juntos (bueno tú, yo solo te echo porras desde aquí JAJAJAJ)</p>",
+    animo: "<p>penúltimo día meona!! hoy le das y mañana es el último. después me cuentas cómo te fue ok.</p>",
     titulo: "Día 17",
     mensaje: "<p>✏️ Escribe aquí el regalo del día 17.</p>",
     // ⚠️ FALTA COMPLETAR: regalo del día 17, todavía sin diseñar.
@@ -655,7 +669,7 @@ window.REGALOS = {
   },
   18: {
     // 💌 Frase de ánimo para su examen de hoy (sale debajo del regalo)
-    animo: "<p>ÚLTIMO DÍA DE EXÁMENES AMOR!!! hoy terminas todo y después eres libre: libre para dormir, jugar, salir y fastidiarme todo lo que quieras.</p><p>pase lo que pase con las notas, yo estoy demasiado orgulloso de ti. dale con todo una última vez, te amo mucho!!</p>",
+    animo: "<p>ÚLTIMO DÍA DE EXÁMENES!! hoy terminas y ya eres libre para dormir y fastidiarme todo lo que quieras JADKADJ. dale con todo amor, te amo.</p>",
     titulo: "Día 18",
     mensaje: "<p>✏️ Escribe aquí el regalo del día 18.</p>",
     // ⚠️ FALTA COMPLETAR: regalo del día 18, todavía sin diseñar.
