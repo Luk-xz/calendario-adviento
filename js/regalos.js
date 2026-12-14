@@ -632,8 +632,7 @@ window.REGALOS = {
     regalo: {
       boton: "Toca tu regalo de lunes 🎁",
       titulo: "¡Feliz lunes, {apodo}!",
-      // ✏️ Texto de ejemplo: cámbialo por el tuyo
-      mensaje: "<p>sé que los lunes son feos y que encima hoy tienes examen, pero aquí estoy yo para hacerlo un poquito más bonito. además es tu primer lunes como mi novia (oficialmente 7w7), así que este lunes cuenta doble.</p><p>tómate tu desayuno, ponte bonita (bueno, ya lo eres) y sal a comerte el día. te amo mucho!!</p>",
+      mensaje: "<p>sé que los lunes son feos y que encima hoy tienes examen, pero aquí estoy yo para hacerlo un poquito más bonito. además es tu primer lunes como mi novia :v, así que este lunes cuenta doble.</p><p>tómate tu desayuno y sal a comerte el día y el examen tmb. te amo mucho!!</p>",
       firma: "— Luk 💗"
     }
   },
