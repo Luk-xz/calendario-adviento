@@ -678,15 +678,47 @@ window.REGALOS = {
     archivoFondo: "nuestro-cielo.png",
     firma: "Camelia & Cherish"
   },
+  /* Día 16 · Lectura de Tarot (js/dias/dia-16-tarot.js)
+     Tarotista con nube de texto + mazo + 3 cartas que se voltean en orden + conclusión. */
   16: {
     // 💌 Frase de ánimo para su examen de hoy (sale debajo del regalo)
-    animo: "<p>mitad de semana ya!! si estás cansada descansa un ratito y sigues nomás, que ya falta poquito para navidad osiosi</p>",
-    titulo: "Día 16",
-    mensaje: "<p>✏️ Escribe aquí el regalo del día 16.</p>",
-    // ⚠️ FALTA COMPLETAR: regalo del día 16, todavía sin diseñar.
-    imagen: "",
-    enlace: "",
-    textoEnlace: ""
+    animo: "<p>mitad de semana ya!! si estás cansada descansa un ratito y sigues nomás, que ya falta poquito para navidad :v</p>",
+    tipo: "tarot",
+    titulo: "Día 16 · Lectura de Tarot para ti",
+    letrero: "Tarot de Medianoche", // ✏️ el cartel de la mesa
+    textoMazo: "Toca para barajar",
+    deParte: "Mensaje de Camelia",  // sale antes del mensaje personal de cada carta
+    // Lo que dice la tarotista en su nube. {posicion} = la carta que toca voltear
+    dialogos: {
+      inicio: "Bienvenida, Cherish. Las cartas tienen algo que contarte sobre ti y Camelia... Toca el mazo para barajar y descubrir tu tirada.",
+      barajando: "Mmm... las cartas se están mezclando, el destino anda chismosito hoy...", // ✏️
+      mesa: "El destino está sobre la mesa. Toca cada carta en orden para revelar lo que dice.",
+      orden: "Paciencia, Cherish... primero la carta del {posicion}, las cartas no se saltan JAJAJ", // ✏️
+      todas: "Las tres cartas ya hablaron. Toca cualquiera para leerla otra vez, o pídeme la conclusión del oráculo.", // ✏️
+      conclusion: "Las cartas son claras, Cherish: lo que empezó el 12 de diciembre tiene brillo propio, y ni la distancia podrá apagarlo. Feliz día 16."
+    },
+    botonConclusion: "Ver conclusión del oráculo",
+    // Las 3 cartas, en orden. dibujo: estrella, sol o enamorados
+    cartas: [
+      {
+        posicion: "Pasado", numero: "XVII", nombre: "La Estrella", dibujo: "estrella",
+        significado: "Esperanza, calma y encontrar una luz que guía en medio de la noche.",
+        lectura: "La Estrella habla de un encuentro que trajo calma y luz...",
+        mensaje: "Desde que empezamos a hablar, te volviste mi lugar favorito. Llegaste justo cuando más falta me hacía alguien como tú, Rosa."
+      },
+      {
+        posicion: "Presente", numero: "XIX", nombre: "El Sol", dibujo: "sol",
+        significado: "Alegría genuina, calidez y disfrutar el momento.",
+        lectura: "El Sol ilumina su presente con pura calidez...",
+        mensaje: "Hoy eres lo mejor de mis días, me encanta tu risa, cómo me entiendes y cada momento que compartimos juntos."
+      },
+      {
+        posicion: "Futuro", numero: "VI", nombre: "Los Enamorados", dibujo: "enamorados",
+        significado: "Unión, sintonía y elegir el mismo camino.",
+        lectura: "Los Enamorados marcan un vínculo que trasciende cualquier distancia...",
+        mensaje: "Lo que viene para nosotros es seguir haciendo crecer esto que empezó el 12 de diciembre, pasar estas fechas más juntos que nunca, mil llamadas hasta tarde, dormir en ellas, y guardar todas las ganas para cuando por fin podamos abrazarnos."
+      }
+    ]
   },
   17: {
     // 💌 Frase de ánimo para su examen de hoy (sale debajo del regalo)

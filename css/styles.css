@@ -4242,6 +4242,288 @@ section[id] { scroll-margin-top: calc(var(--header-h) + var(--safe-top) + 8px); 
   .cielo__sub { font-size: 1.2rem; }
 }
 
+/* ---------- Día 16 · Lectura de Tarot ---------- */
+.tarot__intro { font-size: .95rem; }
+.tarot__intro p { margin: 0 0 1rem; }
+.tarot__carpa {
+  position: relative;
+  width: min(100%, 460px);
+  margin: 0 auto;
+  padding: 10px 10px 0;
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  border-radius: 22px 22px 14px 14px;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(255, 255, 255, .7) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 80% 14%, rgba(255, 255, 255, .7) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 70% 40%, rgba(255, 255, 255, .55) 0 1px, transparent 2px),
+    linear-gradient(#EDE5FB, var(--c30));
+  box-shadow: 0 10px 0 -3px rgba(74, 58, 92, .25), var(--shadow);
+}
+.tarot__letrero {
+  margin: 0 0 8px;
+  padding: .3rem .5rem;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background: #6F5AA8;
+  text-align: center;
+}
+.tarot__letrero span {
+  font-family: var(--font-script);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 0 10px rgba(255, 243, 176, .8);
+  animation: tarotLuz 2.4s ease-in-out infinite;
+}
+@keyframes tarotLuz { 50% { opacity: .8; } }
+.tarot__letrero span::before,
+.tarot__letrero span::after { content: " ✦ "; font-size: .9rem; color: #F7D774; }
+
+/* Tarotista + nube: en celular una encima de la otra, en PC lado a lado */
+.tarot__arriba { display: grid; justify-items: center; gap: 2px; }
+.tarot__vidente { width: min(62%, 210px); }
+.vidente { display: block; width: 100%; height: auto; overflow: visible; }
+.vidente__cuerpo { transform-box: fill-box; transform-origin: 50% 100%; animation: respirar 3.4s ease-in-out infinite; }
+.vidente__cabeza { animation: flotarCabeza 3.4s ease-in-out infinite; }
+@keyframes respirar { 50% { transform: scaleY(1.025); } }
+@keyframes flotarCabeza { 50% { transform: translateY(-1.5px); } }
+.vidente__bola { transition: filter .4s; animation: bolaBrillo 3s ease-in-out infinite; }
+@keyframes bolaBrillo { 50% { filter: drop-shadow(0 0 5px rgba(185, 166, 227, .95)); } }
+.vidente__ojos {
+  transform-box: fill-box;
+  transform-origin: center;
+  filter: drop-shadow(0 0 2.5px #FFF3B0) drop-shadow(0 0 5px rgba(255, 243, 176, .6));
+  animation: parpadeoOjos 5s ease-in-out infinite;
+}
+@keyframes parpadeoOjos { 0%, 90%, 100% { transform: scaleY(1); } 94% { transform: scaleY(.1); } }
+.tarot__vidente.is-magia .vidente__ojos { animation: ojosMagia 1.6s ease-in-out; }
+@keyframes ojosMagia { 40% { filter: drop-shadow(0 0 4px #FFF3B0) drop-shadow(0 0 10px #FFF3B0); } }
+.vidente__magia { opacity: 0; }
+.tarot__vidente.is-magia .vidente__magia { animation: magiaChispas 1.6s var(--ease) both; }
+.tarot__vidente.is-magia .vidente__manos { transform-box: fill-box; transform-origin: 50% 100%; animation: magiaManos 1.6s var(--ease); }
+.tarot__vidente.is-magia .vidente__bola { animation: magiaBola 1.6s ease-in-out; }
+@keyframes magiaChispas {
+  0% { opacity: 0; transform: translateY(8px); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-14px); }
+}
+@keyframes magiaManos { 25%, 60% { transform: translateY(-4px) rotate(-2deg); } }
+@keyframes magiaBola { 40% { filter: drop-shadow(0 0 14px #FFF3B0) brightness(1.15); } }
+
+.tarot__nube {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 5.6rem;
+  margin: 6px 0 10px;
+  padding: .8rem 1rem;
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 5px 0 -1px rgba(74, 58, 92, .2);
+  text-align: left;
+  font-size: .95rem;
+  line-height: 1.5;
+  cursor: pointer;
+}
+/* Colita que apunta a la tarotista (arriba en celular) */
+.tarot__nube::before,
+.tarot__nube::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border: solid transparent;
+}
+.tarot__nube::before { top: -17px; margin-left: -12px; border-width: 0 12px 15px; border-bottom-color: var(--ink); }
+.tarot__nube::after { top: -11px; margin-left: -8px; border-width: 0 8px 11px; border-bottom-color: #fff; }
+.tarot__nube:focus-visible { outline: 3px solid var(--c10); outline-offset: 2px; }
+.tarot__nube.is-nueva { animation: nubePop .35s var(--ease); }
+@keyframes nubePop { from { transform: scale(.96); } }
+.tarot__nube.is-escribiendo .nube__dice > :last-child::after,
+.tarot__nube.is-escribiendo .nube__msg > :last-child::after {
+  content: "▍";
+  margin-left: 1px;
+  color: var(--c30-deep);
+  animation: cursorNube .7s steps(1) infinite;
+}
+@keyframes cursorNube { 50% { opacity: 0; } }
+.nube__dice { font-style: italic; color: var(--c30-ink); }
+.nube__dice p, .nube__msg p { margin: 0 0 .4rem; }
+.nube__dice p:last-child, .nube__msg p:last-child { margin-bottom: 0; }
+.nube__de {
+  display: inline-block;
+  margin: .55rem 0 .3rem;
+  padding: .05rem .6rem;
+  border-radius: 999px;
+  background: var(--c10-deep);
+  color: #fff;
+  font-size: .72rem;
+  font-weight: 700;
+}
+.nube__msg { color: var(--ink); }
+
+@media (min-width: 560px) {
+  .tarot__arriba { grid-template-columns: 44% minmax(0, 1fr); align-items: end; gap: 14px; }
+  .tarot__vidente { width: 100%; }
+  .tarot__nube { align-self: center; margin: 0 0 14px; }
+  .tarot__nube::before { top: 50%; left: -17px; margin: -12px 0 0; border-width: 12px 15px 12px 0; border-color: transparent var(--ink) transparent transparent; }
+  .tarot__nube::after { top: 50%; left: -11px; margin: -8px 0 0; border-width: 8px 11px 8px 0; border-color: transparent #fff transparent transparent; }
+}
+
+/* Mantel con el mazo o la tirada */
+.tarot__mesa {
+  display: grid;
+  place-items: center;
+  min-height: 190px;
+  margin: 0 -10px;
+  padding: 14px 10px 16px;
+  border-top: 3px solid var(--ink);
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, .14) 1.5px, transparent 2.5px) 0 0 / 18px 18px,
+    var(--c10-deep);
+}
+
+/* Dorso de las cartas (mazo y tirada) */
+.tcarta__dorso {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  background:
+    linear-gradient(#6F5AA8, #6F5AA8) padding-box,
+    #6F5AA8;
+  box-shadow: inset 0 0 0 4px #6F5AA8, inset 0 0 0 6px #F2C94C;
+}
+.tcarta__dorso svg { width: 70%; height: auto; }
+
+.mazo {
+  position: relative;
+  width: 92px;
+  height: 140px;
+  margin-bottom: 1.6rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.mazo__carta { position: absolute; inset: 0; display: block; transition: transform .2s; }
+.mazo__carta:nth-child(1) { transform: translate(-4px, 4px) rotate(-4deg); }
+.mazo__carta:nth-child(2) { transform: translate(3px, 2px) rotate(3deg); }
+.mazo__carta:nth-child(3) { animation: mazoFlota 2.6s ease-in-out infinite; }
+@keyframes mazoFlota { 50% { transform: translateY(-4px); } }
+.mazo__txt {
+  position: absolute;
+  left: 50%;
+  bottom: -1.75rem;
+  transform: translateX(-50%);
+  color: #fff;
+  font-size: .82rem;
+  font-weight: 700;
+  white-space: nowrap;
+  animation: tarotLuz 1.8s ease-in-out infinite;
+}
+.mazo.is-barajando .mazo__carta:nth-child(1) { animation: barajarIzq .42s ease-in-out 3; }
+.mazo.is-barajando .mazo__carta:nth-child(2) { animation: barajarDer .42s ease-in-out 3; }
+.mazo.is-barajando .mazo__carta:nth-child(3) { animation: barajarCentro .42s ease-in-out 3; }
+.mazo.is-barajando .mazo__txt { visibility: hidden; }
+@keyframes barajarIzq { 50% { transform: translate(-52px, -6px) rotate(-14deg); z-index: 3; } }
+@keyframes barajarDer { 50% { transform: translate(52px, -6px) rotate(14deg); z-index: 3; } }
+@keyframes barajarCentro { 50% { transform: translateY(-14px) scale(1.04); } }
+
+/* Tirada de 3 cartas */
+.tirada {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 3vw, 16px);
+  width: min(100%, 380px);
+}
+.tirada__pos { display: grid; justify-items: center; gap: 6px; }
+.tirada.is-repartiendo .tirada__pos { animation: repartir .55s calc(var(--i) * .16s) var(--ease) both; }
+@keyframes repartir {
+  from { opacity: 0; transform: translate(calc((1 - var(--i)) * 100%), -40px) rotate(-8deg) scale(.7); }
+}
+.tirada__etq { margin: 0; color: #fff; font-size: .72rem; font-weight: 700; letter-spacing: .04em; white-space: nowrap; }
+
+.tcarta {
+  display: block;
+  width: 100%;
+  max-width: 110px;
+  aspect-ratio: 2 / 3.2;
+  padding: 0;
+  border: 0;
+  background: none;
+  perspective: 700px;
+  cursor: pointer;
+  transition: transform .25s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.tcarta__giro {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform .8s var(--ease);
+}
+.tcarta.is-volteada .tcarta__giro { transform: rotateY(180deg); }
+.tcarta__cara {
+  position: absolute;
+  inset: 0;
+  display: block;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  border-radius: 10px;
+}
+.tcarta__cara--atras { box-shadow: 0 6px 0 -2px rgba(74, 58, 92, .35); }
+.tcarta__cara--frente {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  align-items: center;
+  padding: 6px 5px 7px;
+  border: 3px solid var(--ink);
+  background: #FFFDF8;
+  box-shadow: inset 0 0 0 3px #FFFDF8, inset 0 0 0 5px #F2C94C, 0 6px 0 -2px rgba(74, 58, 92, .35);
+  transform: rotateY(180deg);
+}
+.tcarta__num { font-family: var(--font-script); font-size: 1rem; font-weight: 700; line-height: 1; color: var(--c30-ink); }
+.tcarta__dibujo svg { display: block; width: 100%; height: auto; }
+.tcarta__nombre { font-size: .66rem; font-weight: 700; line-height: 1.15; color: var(--ink); }
+.tcarta__latido { transform-box: fill-box; transform-origin: center; animation: latidoCarta 1.4s ease-in-out infinite; }
+@keyframes latidoCarta { 15%, 45% { transform: scale(1.12); } 30% { transform: scale(1); } }
+
+.tcarta.is-siguiente .tcarta__cara--atras { animation: cartaLlama 1.6s ease-in-out infinite; }
+@keyframes cartaLlama {
+  50% { box-shadow: 0 6px 0 -2px rgba(74, 58, 92, .35), 0 0 0 4px rgba(242, 201, 76, .85), 0 0 18px rgba(255, 243, 176, .9); }
+}
+.tcarta.is-resaltada { transform: translateY(-6px); }
+.tcarta.is-resaltada .tcarta__cara--frente {
+  box-shadow: inset 0 0 0 3px #FFFDF8, inset 0 0 0 5px #F2C94C, 0 0 0 4px #F7D774, 0 0 22px rgba(255, 243, 176, .95);
+}
+.tcarta.is-no { animation: sacudir .4s; }
+.tcarta:focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: 10px; }
+
+/* Significado de la carta */
+.tarot__sig { max-width: 440px; margin: .9rem auto 0; }
+.tarot__sig:empty { margin: 0; }
+.tarot__sig.is-nueva { animation: aparecer .45s var(--ease) both; }
+.tarot__sig-tit { margin: 0; font-weight: 700; color: var(--c30-ink); }
+.tarot__sig-tit span { font-weight: 500; color: var(--ink-soft); }
+.tarot__sig-txt { margin: .15rem 0 0; font-size: .9rem; color: var(--ink-soft); }
+.tarot__acciones:not(:empty) { margin-top: 1.4rem; }
+.tarot__conclusion { animation: aparecer .5s var(--ease) both; }
+
+@media (max-width: 360px) {
+  .tarot__letrero span { font-size: 1.25rem; }
+  .tcarta__nombre { font-size: .58rem; }
+  .tirada__etq { font-size: .64rem; }
+}
+
 /* =====================================================================
    EFECTOS: nieve, pétalos y confeti
    ===================================================================== */

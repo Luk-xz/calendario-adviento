@@ -929,7 +929,8 @@
     'js/dias/dia-12-propuesta.js',
     'js/dias/dia-13-contrato.js',
     'js/dias/dia-14-wordle.js',
-    'js/dias/dia-15-cielo.js'
+    'js/dias/dia-15-cielo.js',
+    'js/dias/dia-16-tarot.js'
   ];
 
   function cargarExperiencias() {
