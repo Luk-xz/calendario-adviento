@@ -16,7 +16,7 @@
      contribuidor en commits, PRs ni archivos. No hacer push sin que lo pida.
    · Cada cambio se copia a la carpeta -Prueba (sincronizar-prueba.bat);
      lo único distinto entre las dos es modoPrueba en js/config.js.
-   · Sin emojis de caras, ojos ni personas: usar !!, JAJAJ, :v, :'v, 7w7.
+   · Sin emojis de caras, ojos ni personas: usar !!, JAJAJ, :v, :'v.
    · Tono de broma y cariñoso; los textos personales los escribe Luk.
    · Este archivo lo edita Luk: respetar sus textos tal cual (solo
      corregir typos obvios). ✏️ = texto de ejemplo; buscar
@@ -350,7 +350,7 @@ window.REGALOS = {
     ],
     // ✏️ Bocadito de cumplido: sale uno al azar
     cumplidos: [
-      "Oye, ¿eres panadera? Porque tu papá es un bombón 7w7",
+      "Oye, ¿eres panadera? Porque tu papá es un bombón JAJAJAJ",
       "Quisiera ser kk de paloma para caerte en la cabeza y que digas: «ay, qué suerte» 🍀",
       "¿Te dolió cuando te caíste del cielo? Porque yo me caí de la cama cuando te vi.",
       "¿Eres Google? Porque tienes todo lo que busco.",
@@ -562,7 +562,7 @@ window.REGALOS = {
       "cada NO cuesta 100 lynpesos, ¿tienes? JAJAJAJ",
       "mira lo grande que está el SÍ, eso es una señal",
       "nop, así no funciona esto meona",
-      "llevas {n} intentos y el NO sigue sin funcionar, qué raro 7w7",
+      "llevas {n} intentos y el NO sigue sin funcionar, qué raro :v",
       "el NO es infinito, pero mi paciencia también!!"
     ],
     final: {
@@ -636,15 +636,47 @@ window.REGALOS = {
       firma: "— Luk 💗"
     }
   },
+  /* Día 15 · El cielo en nuestros días (js/dias/dia-15-cielo.js)
+     Luna con deslizador de fechas + 5 estrellas + las 4 lunas juntas y fondo de pantalla. */
   15: {
     // 💌 Frase de ánimo para su examen de hoy (sale debajo del regalo)
-    animo: "<p>come algo antes del examen ok, que con hambre no se piensa nada. tú ya estudiaste, así que tranquila que sí sale.</p>",
-    titulo: "Día 15",
-    mensaje: "<p>✏️ Escribe aquí el regalo del día 15.</p>",
-    // ⚠️ FALTA COMPLETAR: regalo del día 15, todavía sin diseñar.
-    imagen: "",
-    enlace: "",
-    textoEnlace: ""
+    animo: "<p>come algo antes del examen ok, que con hambre no se piensa nada. Tú ya estudiaste, así que estate tranquila que todo irá bien.</p>",
+    tipo: "cielo",
+    titulo: "Día 15 · El cielo en nuestros días",
+    // ✏️ Texto de ejemplo
+    intro: "<p>mueve la rayita para viajar por el cielo de nuestros días, y toca las 5 estrellas que andan escondidas alrededor de la luna.</p>",
+    // Música: vacío = una música suave hecha por la página. Para poner una canción: "assets/regalos/dia-15/cancion.mp3"
+    audio: "",
+    // Las fechas del deslizador. iluminacion = % de luna iluminada (0 a 100).
+    // marca = lo que sale debajo de la rayita · corta = como sale en el fondo de pantalla.
+    // Las 2 primeras salen juntas como "casi la misma luna".
+    lunas: [
+      { fecha: "15 May 2008", marca: "2008", corta: "15.05.2008", fase: "Gibosa Creciente · 82%", iluminacion: 82, subtitulo: "El cielo la noche en que nací" },
+      { fecha: "20 Ago 2010", marca: "2010", corta: "20.08.2010", fase: "Gibosa Creciente · 85%", iluminacion: 85, subtitulo: "El cielo la noche en que nació Cherish" },
+      { fecha: "12 Dic 2026", marca: "12 dic", corta: "12.12.2026", fase: "Luna Creciente · 14%", iluminacion: 14, subtitulo: "La noche en que empezamos" },
+      { fecha: "24 Dic 2026", marca: "24 dic", corta: "24.12.2026", fase: "Luna Llena · 100%", iluminacion: 100, subtitulo: "Nuestra primera Nochebuena de novios" } // ✏️ cámbialo si quieres
+    ],
+    // Una razón por cada estrella (5)
+    // ✏️ Textos de ejemplo: cámbialos por los tuyos
+    razones: [
+      "<p>porque contigo hasta un día de mierda se siente bonito, y eso es casi imposible.</p>",
+      "<p>porque te ríes de mis chistes malos aunque después digas que no dan risa JAJAJAJ</p>",
+      "<p>porque siempre te preocupas por mí, aunque me digas baboso cada 5 minutos.</p>",
+      "<p>porque eres la pastrula más bonita de todo el universo, y ya revisé el universo entero porsiacaso</p>",
+      "<p>porque desde que llegaste el cielo tiene una estrella más. ya sé, muy cursi, pero es verdad..</p>"
+    ],
+    // La rayita avanza de fecha en fecha (no se puede saltar ninguna). {fecha} = la fecha que sigue
+    avisoOrden: "una fecha a la vez ok, primero pasa por el {fecha}",
+    // "Juntar nuestras lunas" sale con las 5 estrellas Y después de llegar al 24 dic
+    pistaFecha: "ya tienes las 5 estrellas!! ahora viaja con la rayita hasta el {fecha}",
+    pistaEstrellas: "te faltan {n} estrellas por descubrir ✨",
+    botonJuntar: "Juntar nuestras lunas",
+    etiquetaGemelas: "casi la misma luna ✨",
+    // ✏️ cámbialo si quieres
+    mensajeFinal: "<p>Nacimos bajo casi la misma luna, el 12 de diciembre empezó a crecer la nuestra, y en nuestra primera Nochebuena estará llena. Todo coincide contigo y se ve bonito, Rosa.</p>",
+    botonFondo: "Guardar nuestro cielo (Fondo de pantalla)",
+    archivoFondo: "nuestro-cielo.png",
+    firma: "Camelia & Cherish"
   },
   16: {
     // 💌 Frase de ánimo para su examen de hoy (sale debajo del regalo)

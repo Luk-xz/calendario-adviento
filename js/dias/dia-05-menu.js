@@ -17,7 +17,7 @@
      contribuidor en commits, PRs ni archivos. No hacer push sin que lo pida.
    · Cada cambio se copia a la carpeta -Prueba (sincronizar-prueba.bat);
      lo único distinto entre las dos es modoPrueba en js/config.js.
-   · Sin emojis de caras, ojos ni personas: usar !!, JAJAJ, :v, :'v, 7w7.
+   · Sin emojis de caras, ojos ni personas: usar !!, JAJAJ, :v, :'v.
    · Tono de broma y cariñoso; los textos personales los escribe Luk.
    · El contenido (textos, fotos, precios…) se edita en js/regalos.js,
      no aquí. Animaciones caricaturescas y que funcione en celular.
@@ -654,7 +654,7 @@
       box.innerHTML = `
         <p class="mesa__final-tit">${esc(f.titulo || '¡Gracias por venir!')}</p>
         <div class="mesa__final-msg">${api.formatearMensaje(f.mensaje)}</div>
-        ${vuelto > 0 ? `<p class="mesa__vuelto">Te sobraron ${vuelto} ${esc(moneda)}… ¿propina para el chef? 7w7</p>` : ''}`;
+        ${vuelto > 0 ? `<p class="mesa__vuelto">Te sobraron ${vuelto} ${esc(moneda)}… ¿propina para el chef? JAJAJ</p>` : ''}`;
       box.hidden = false;
       escena.querySelector('.mesa__hint').textContent = '🍽️ Ya comiste todo, puedes volver a ver cada plato';
       if (recien) luego(() => api.lanzarConfeti(70), 400);

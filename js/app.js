@@ -7,7 +7,7 @@
      contribuidor en commits, PRs ni archivos. No hacer push sin que lo pida.
    · Cada cambio se copia a la carpeta -Prueba (sincronizar-prueba.bat);
      lo único distinto entre las dos es modoPrueba en js/config.js.
-   · Sin emojis de caras, ojos ni personas: usar !!, JAJAJ, :v, :'v, 7w7.
+   · Sin emojis de caras, ojos ni personas: usar !!, JAJAJ, :v, :'v.
    · Tono de broma y cariñoso; los textos personales los escribe Luk.
    · 12 y 24 son especiales (doradas), la 24 va al centro; cada casilla
      abre a las 7:00 a.m. hora Perú.
@@ -928,7 +928,8 @@
     'js/dias/dia-11-raspa.js',
     'js/dias/dia-12-propuesta.js',
     'js/dias/dia-13-contrato.js',
-    'js/dias/dia-14-wordle.js'
+    'js/dias/dia-14-wordle.js',
+    'js/dias/dia-15-cielo.js'
   ];
 
   function cargarExperiencias() {

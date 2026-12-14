@@ -14,7 +14,7 @@
      contribuidor en commits, PRs ni archivos. No hacer push sin que lo pida.
    · Cada cambio se copia a la carpeta -Prueba (sincronizar-prueba.bat);
      lo único distinto entre las dos es modoPrueba en js/config.js.
-   · Sin emojis de caras, ojos ni personas: usar !!, JAJAJ, :v, :'v, 7w7.
+   · Sin emojis de caras, ojos ni personas: usar !!, JAJAJ, :v, :'v.
    · Tono de broma y cariñoso; los textos personales los escribe Luk.
    · Paleta 60-30-10 pastel (camelia/lavanda); casillas rojas y verdes;
      12 y 24 doradas. Animaciones caricaturescas, nunca realistas.
@@ -3890,6 +3890,356 @@ section[id] { scroll-margin-top: calc(var(--header-h) + var(--safe-top) + 8px); 
   font-weight: 700;
   text-align: right;
   color: var(--c30-ink);
+}
+
+/* ---------- Día 15 · El cielo en nuestros días ---------- */
+.modal__dialog--cielo {
+  border-top-color: #8C7BD9;
+  background: linear-gradient(180deg, #060913 0%, #0F172A 100%);
+  color: #E7ECF7;
+}
+.modal__dialog--cielo .modal__kicker { color: #C9B8FF; }
+.modal__dialog--cielo .modal__title { color: #F4F1FF; }
+.modal__dialog--cielo .modal__close { background: rgba(255, 255, 255, .1); color: #E7ECF7; }
+@media (hover: hover) { .modal__dialog--cielo .modal__close:hover { background: rgba(255, 255, 255, .2); } }
+.modal__dialog--cielo .modal__animo { color: var(--ink); }
+
+.cielo { position: relative; padding-top: .25rem; }
+.cielo__polvos { position: absolute; inset: -2rem -1.5rem; overflow: hidden; pointer-events: none; }
+.cielo__polvo {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: .35;
+  animation: titilarPolvo var(--t, 3s) var(--d, 0s) ease-in-out infinite;
+}
+.cielo__polvo--g { width: 3px; height: 3px; box-shadow: 0 0 6px rgba(255, 255, 255, .8); }
+@keyframes titilarPolvo { 0%, 100% { opacity: .15; } 50% { opacity: .9; } }
+
+.cielo__musica {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .06);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: rgba(231, 236, 247, .55);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: color .25s, background-color .25s, box-shadow .25s;
+}
+.cielo__musica.is-on {
+  color: #F4F1FF;
+  background: rgba(201, 184, 255, .18);
+  box-shadow: 0 0 16px rgba(201, 184, 255, .35);
+}
+.cielo__musica.is-on span { animation: latidoNota 1.6s ease-in-out infinite; }
+@keyframes latidoNota { 50% { transform: scale(1.18); } }
+
+.cielo__vista { position: relative; transition: opacity .35s, transform .35s var(--ease); }
+.cielo__vista.is-saliendo { opacity: 0; transform: translateY(10px) scale(.98); }
+
+.cielo__intro { padding: 0 2.6rem; font-size: .93rem; color: rgba(231, 236, 247, .8); }
+.cielo__intro p { margin: 0 0 .6rem; }
+.cielo__cuenta { margin: 0 0 .4rem; font-size: .82rem; letter-spacing: .04em; color: rgba(231, 236, 247, .6); }
+.cielo__cuenta b { color: #F4F1FF; font-variant-numeric: tabular-nums; }
+
+/* Mapa: la luna al centro y las estrellas alrededor */
+.cielo__mapa {
+  position: relative;
+  width: min(100%, 420px);
+  aspect-ratio: 1;
+  margin: 0 auto;
+}
+.cielo__luna {
+  position: absolute;
+  inset: 17%;
+  filter: drop-shadow(0 0 22px rgba(237, 231, 255, .22));
+  animation: flotarLuna 7s ease-in-out infinite;
+}
+.cielo__luna .luna, .lunita .luna { display: block; width: 100%; height: 100%; overflow: visible; }
+@keyframes flotarLuna { 50% { transform: translateY(-5px); } }
+
+.cielo__lineas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.cielo__lineas line { stroke: rgba(201, 184, 255, .6); stroke-width: .4; stroke-linecap: round; }
+.cielo__lineas line.is-nueva {
+  stroke-dasharray: var(--l) var(--l);
+  stroke-dashoffset: var(--l);
+  animation: trazar .8s var(--ease) forwards;
+}
+@keyframes trazar { to { stroke-dashoffset: 0; } }
+
+.estrella {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 246, 214, .28) 0%, rgba(255, 246, 214, 0) 65%);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.estrella svg {
+  width: 20px;
+  height: 20px;
+  fill: #FFF6D6;
+  filter: drop-shadow(0 0 6px rgba(255, 240, 190, .9));
+  animation: pulsoEstrella 2.2s var(--d, 0s) ease-in-out infinite;
+  transition: fill .3s, transform .3s;
+}
+@keyframes pulsoEstrella {
+  0%, 100% { transform: scale(.85); opacity: .75; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+.estrella.is-descubierta svg {
+  fill: #D9CCFF;
+  filter: drop-shadow(0 0 8px rgba(201, 184, 255, .95));
+  animation: none;
+  transform: scale(1.05);
+}
+.estrella.is-chispa::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 2px solid rgba(255, 246, 214, .8);
+  border-radius: 50%;
+  animation: chispa .7s var(--ease) forwards;
+}
+@keyframes chispa { from { transform: scale(.4); opacity: 1; } to { transform: scale(1.9); opacity: 0; } }
+.estrella:focus-visible { outline: 2px solid #C9B8FF; outline-offset: 2px; }
+
+/* Fecha y fase */
+.cielo__info { min-height: 5.3rem; margin-top: .2rem; transition: opacity .18s, transform .18s; }
+.cielo__info.is-cambiando { opacity: 0; transform: translateY(4px); }
+.cielo__fecha { margin: 0; font-size: 1.35rem; font-weight: 700; letter-spacing: .03em; color: #F4F1FF; }
+.cielo__fase { margin: .1rem 0 0; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; color: #C9B8FF; }
+.cielo__sub { margin: .35rem 0 0; font-family: var(--font-script); font-size: 1.35rem; color: rgba(231, 236, 247, .9); }
+
+/* Deslizador */
+.cielo__slider { position: relative; width: min(100%, 400px); margin: .6rem auto 0; padding: 0 12px 2.2rem; }
+.cielo__slider input {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.cielo__slider input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #C9B8FF var(--pct, 0%), rgba(255, 255, 255, .15) var(--pct, 0%));
+}
+.cielo__slider input::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #C9B8FF var(--pct, 0%), rgba(255, 255, 255, .15) var(--pct, 0%));
+}
+.cielo__slider input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  margin-top: -10px;
+  border: 3px solid #F4F1FF;
+  border-radius: 50%;
+  background: #8C7BD9;
+  box-shadow: 0 0 0 6px rgba(201, 184, 255, .18), 0 0 16px rgba(201, 184, 255, .6);
+}
+.cielo__slider input::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: 3px solid #F4F1FF;
+  border-radius: 50%;
+  background: #8C7BD9;
+  box-shadow: 0 0 0 6px rgba(201, 184, 255, .18), 0 0 16px rgba(201, 184, 255, .6);
+}
+.cielo__slider input:focus-visible { outline: none; }
+.cielo__slider input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 6px rgba(201, 184, 255, .45); }
+.cielo__marcas { position: absolute; left: 24px; right: 24px; top: 30px; height: 2rem; }
+.cielo__marca {
+  position: absolute;
+  left: var(--p);
+  top: 0;
+  transform: translateX(-50%);
+  padding: .3rem .35rem;
+  border: 0;
+  background: none;
+  color: rgba(231, 236, 247, .5);
+  font: inherit;
+  font-size: .75rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color .25s;
+}
+.cielo__marca::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -11px;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .35);
+  transition: background-color .25s, box-shadow .25s;
+}
+.cielo__marca.is-activa { color: #F4F1FF; font-weight: 700; }
+.cielo__marca.is-activa::before { background: #C9B8FF; box-shadow: 0 0 8px #C9B8FF; }
+.cielo__marca.is-visitada::before { background: rgba(201, 184, 255, .7); }
+.cielo__marca.is-bloqueada { color: rgba(231, 236, 247, .25); }
+.cielo__marca.is-bloqueada::before { background: rgba(255, 255, 255, .15); }
+.cielo__aviso { min-height: 1.2rem; margin: -.6rem 0 .4rem; font-size: .82rem; color: #F9D3DC; }
+.cielo__aviso:empty { margin: 0; min-height: 0; }
+.cielo__aviso.is-sacude { animation: sacudirAviso .4s; }
+@keyframes sacudirAviso { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+.cielo__pista { margin: 0; font-size: .88rem; color: #C9B8FF; animation: aparecer .5s var(--ease) both; }
+
+/* Tarjeta de vidrio (razones) */
+.cielo__razon {
+  position: relative;
+  max-width: 400px;
+  margin: .4rem auto 0;
+  padding: 1.1rem 2.4rem 1rem 1.2rem;
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .07);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .35);
+  text-align: left;
+}
+.cielo__razon[hidden] { display: none; }
+.cielo__razon.is-entrando { animation: flotarTarjeta .5s var(--ease) both; }
+@keyframes flotarTarjeta { from { opacity: 0; transform: translateY(14px) scale(.97); } }
+.cielo__razon-x {
+  position: absolute;
+  top: .4rem;
+  right: .4rem;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .08);
+  color: rgba(231, 236, 247, .8);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.cielo__razon-n { margin: 0 0 .35rem; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: #C9B8FF; }
+.cielo__razon-txt { font-size: 1rem; line-height: 1.55; color: #F4F1FF; }
+.cielo__razon-txt p { margin: 0 0 .4rem; }
+.cielo__razon-txt p:last-child { margin-bottom: 0; }
+
+.cielo__final:not(:empty) { margin-top: 1.2rem; }
+.cielo__juntar,
+.cielo__guardar {
+  background: linear-gradient(135deg, #8C7BD9, #DE5B7B);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .15), 0 10px 28px rgba(140, 123, 217, .45);
+}
+.cielo__juntar { animation: aparecer .6s var(--ease) both, brilloBoton 2.4s 0.6s ease-in-out infinite; }
+@keyframes brilloBoton {
+  50% { box-shadow: 0 0 0 1px rgba(255, 255, 255, .3), 0 0 32px rgba(201, 184, 255, .75); }
+}
+
+/* Vista final: las 4 lunas */
+.lunas { display: grid; gap: .9rem; padding-top: 2.6rem; }
+.lunas__fila { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+.lunas__gemelas {
+  position: relative;
+  padding: 1.3rem .7rem .7rem;
+  border: 1px solid rgba(201, 184, 255, .45);
+  border-radius: 22px;
+  background: rgba(201, 184, 255, .07);
+  box-shadow: 0 0 26px rgba(201, 184, 255, .15);
+}
+.lunas__etiqueta {
+  position: absolute;
+  top: -.8rem;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: .15rem .8rem;
+  border-radius: 999px;
+  background: #8C7BD9;
+  color: #fff;
+  font-size: .78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.lunita {
+  margin: 0;
+  padding: .8rem .5rem .7rem;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .05);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  animation: aparecerLuna .6s calc(var(--i) * .15s) var(--ease) both;
+}
+@keyframes aparecerLuna { from { opacity: 0; transform: translateY(16px) scale(.9); } }
+.lunita__dibujo { width: min(120px, 78%); aspect-ratio: 1; margin: 0 auto .4rem; }
+.lunita figcaption { display: grid; gap: .1rem; }
+.lunita b { font-size: .95rem; letter-spacing: .04em; color: #F4F1FF; }
+.lunita span { font-size: .68rem; letter-spacing: .06em; text-transform: uppercase; color: #C9B8FF; }
+.lunita small { font-size: .78rem; line-height: 1.3; color: rgba(231, 236, 247, .7); }
+
+.cielo__mensaje {
+  margin: 1.4rem auto 0;
+  max-width: 440px;
+  font-family: var(--font-script);
+  font-size: 1.45rem;
+  line-height: 1.4;
+  color: #F4F1FF;
+  animation: aparecer .8s .7s var(--ease) both;
+}
+.cielo__mensaje p { margin: 0 0 .5rem; }
+.cielo__acciones { display: grid; justify-items: center; gap: .5rem; margin-top: 1.2rem; }
+.cielo__guardar { max-width: 100%; white-space: normal; }
+.cielo__volver {
+  padding: .5rem .8rem;
+  border: 0;
+  background: none;
+  color: rgba(231, 236, 247, .6);
+  font: inherit;
+  font-size: .85rem;
+  cursor: pointer;
+}
+.cielo__preview:not(:empty) { margin-top: 1rem; }
+.cielo__preview img {
+  display: block;
+  width: min(220px, 70%);
+  margin: 0 auto .5rem;
+  border: 1px solid rgba(255, 255, 255, .15);
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .45);
+  -webkit-touch-callout: default;
+}
+.cielo__preview p { margin: 0; font-size: .82rem; color: rgba(231, 236, 247, .65); }
+
+@media (min-width: 640px) {
+  .lunas__fila { gap: 1.2rem; }
+  .lunita__dibujo { width: 130px; }
+}
+@media (max-width: 380px) {
+  .cielo__intro { padding: 0 2.4rem 0 0; }
+  .cielo__sub { font-size: 1.2rem; }
 }
 
 /* =====================================================================

@@ -8,7 +8,7 @@
      contribuidor en commits, PRs ni archivos. No hacer push sin que lo pida.
    · Cada cambio se copia a la carpeta -Prueba (sincronizar-prueba.bat);
      lo único distinto entre las dos es modoPrueba en js/config.js.
-   · Sin emojis de caras, ojos ni personas: usar !!, JAJAJ, :v, :'v, 7w7.
+   · Sin emojis de caras, ojos ni personas: usar !!, JAJAJ, :v, :'v.
    · Tono de broma y cariñoso; los textos personales los escribe Luk.
    · modoPrueba va en false en esta carpeta y en true SOLO en -Prueba.
    · Desbloqueo a las 7:00 a.m. hora Perú. Los mensajes de bloqueo son
