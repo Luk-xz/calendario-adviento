@@ -101,7 +101,7 @@
                   <span class="acro__verso" data-verso="${i}">${esc(resto(versos[i], l))}</span>
                 </li>`).join('')}
             </ol>
-            <p class="acro__firma" data-firma>${esc(r.firma || '')}</p>
+            ${r.firma ? `<p class="acro__firma" data-firma>${esc(r.firma)}</p>` : ''}
           </article>
           <p class="acro__pista" data-pista aria-live="polite"></p>
           <div class="acro__final" data-final></div>

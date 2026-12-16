@@ -730,7 +730,6 @@ window.REGALOS = {
     tipo: "acrostico",
     titulo: "Día 17 · Un acróstico para Cherish",
     palabra: "CHERISH",
-    // ✏️ Textos de ejemplo
     intro: "<p>te escribí algo con tu apodo. toca cada letra en orden para que se vaya escribiendo.</p>",
     encabezado: "Para cherish,",
     // Versos: uno por letra, en orden (cada uno empieza con su letra).
@@ -744,11 +743,10 @@ window.REGALOS = {
       "Sigo eligiéndote cada día, y lo voy a seguir haciendo.",
       "Hasta que por fin pueda abrazarte, aquí voy a estar, mi cherish."
     ],
-    firma: "— Camelia 💗", // ✏️
     pistaInicio: "Toca la primera letra ✨",
     pistaSigue: "Ahora la siguiente letra",
     avisoOrden: "en orden pastrula, primero la {letra}",
-    mensajeFinal: "<p>y esta vez lo escribí a mano también, para que tengas mi letra contigo.</p>", // ✏️
+    mensajeFinal: "<p>y esta vez lo escribí a mano también, para que tengas mi letra contigo.</p>",
     // Foto del acróstico escrito a mano (JPG de 1000 px de ancho)
     imagen: "assets/regalos/dia-17/acrostico.jpg",
     altImagen: "El acróstico de CHERISH escrito a mano",
