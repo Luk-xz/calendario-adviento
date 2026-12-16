@@ -720,15 +720,41 @@ window.REGALOS = {
       }
     ]
   },
+  /* Día 17 · Acróstico con su apodo (js/dias/dia-17-acrostico.js)
+     Las letras se tocan en orden y cada una escribe su verso. Al final, la foto
+     del acróstico escrito a mano. Cada verso empieza con su letra: la letra
+     grande de la izquierda la reemplaza solita ("C" + "ada noche…"). */
   17: {
     // 💌 Frase de ánimo para su examen de hoy (sale debajo del regalo)
     animo: "<p>penúltimo día meona!! hoy le das y mañana es el último. después me cuentas cómo te fue ok.</p>",
-    titulo: "Día 17",
-    mensaje: "<p>✏️ Escribe aquí el regalo del día 17.</p>",
-    // ⚠️ FALTA COMPLETAR: regalo del día 17, todavía sin diseñar.
-    imagen: "",
-    enlace: "",
-    textoEnlace: ""
+    tipo: "acrostico",
+    titulo: "Día 17 · Un acróstico para Cherish",
+    palabra: "CHERISH",
+    // ✏️ Textos de ejemplo
+    intro: "<p>te escribí algo con tu apodo. toca cada letra en orden para que se vaya escribiendo.</p>",
+    encabezado: "Para cherish,",
+    // Versos: uno por letra, en orden (cada uno empieza con su letra).
+    // Iguales a la versión escrita a mano de la foto.
+    versos: [
+      "Cada noche, aunque estemos lejos, tu voz es lo último que quiero escuchar.",
+      "Hiciste del 12 mi fecha favorita del año.",
+      "Eres mi lugar tranquilo, mi risa favorita y mi persona preferida.",
+      "Riendo contigo hasta tarde fue que descubrí que la distancia no era un impedimento para querer.",
+      "Imposible se me hace no sonreír cuando veo tu nombre a través de la pantalla.",
+      "Sigo eligiéndote cada día, y lo voy a seguir haciendo.",
+      "Hasta que por fin pueda abrazarte, aquí voy a estar, mi cherish."
+    ],
+    firma: "— Camelia 💗", // ✏️
+    pistaInicio: "Toca la primera letra ✨",
+    pistaSigue: "Ahora la siguiente letra",
+    avisoOrden: "en orden pastrula, primero la {letra}",
+    mensajeFinal: "<p>y esta vez lo escribí a mano también, para que tengas mi letra contigo.</p>", // ✏️
+    // Foto del acróstico escrito a mano (JPG de 1000 px de ancho)
+    imagen: "assets/regalos/dia-17/acrostico.jpg",
+    altImagen: "El acróstico de CHERISH escrito a mano",
+    botonImagen: "Ver la versión escrita a mano 📝",
+    pieImagen: "con mi letra, aunque no sea la más bonita",
+    sinImagen: "la versión a mano todavía se está escribiendo… vuelve en un ratito"
   },
   18: {
     // 💌 Frase de ánimo para su examen de hoy (sale debajo del regalo)

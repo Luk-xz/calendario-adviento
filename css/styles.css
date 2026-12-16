@@ -4524,6 +4524,132 @@ section[id] { scroll-margin-top: calc(var(--header-h) + var(--safe-top) + 8px); 
   .tirada__etq { font-size: .64rem; }
 }
 
+/* ---------- Día 17 · Acróstico ---------- */
+.acro__intro { font-size: .95rem; }
+.acro__intro p { margin: 0 0 1rem; }
+.acro__hoja {
+  --m: 3.45rem; /* línea roja del margen, entre la letra y el verso */
+  position: relative;
+  width: min(100%, 460px);
+  margin: .6rem auto 0;
+  padding: 1.6rem 1.1rem 1.1rem;
+  border: 3px solid var(--ink);
+  border-radius: 6px 6px 18px 18px;
+  background:
+    linear-gradient(90deg, transparent var(--m), rgba(222, 91, 123, .35) var(--m) calc(var(--m) + 2px), transparent calc(var(--m) + 2px)),
+    repeating-linear-gradient(#FFFDF8 0 1.9rem, #EEE7FA 1.9rem calc(1.9rem + 1px));
+  box-shadow: 0 10px 0 -3px rgba(74, 58, 92, .25), var(--shadow);
+  text-align: left;
+  transform: rotate(-.6deg);
+  transition: box-shadow .6s;
+}
+.acro__cinta {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 92px;
+  height: 26px;
+  margin-left: -46px;
+  border: 2px solid rgba(74, 58, 92, .25);
+  background: rgba(217, 204, 242, .85);
+  transform: rotate(3deg);
+}
+.acro__para { margin: 0 0 .5rem 1.8rem; font-family: var(--font-script); font-size: 1.45rem; color: var(--c10-deep); }
+.acro__lista { margin: 0; padding: 0; list-style: none; }
+.acro__fila {
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1fr);
+  align-items: baseline;
+  min-height: 2.6rem;
+}
+.acro__letra {
+  position: relative;
+  width: 2.6rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-script);
+  font-size: 2.3rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--c30-deep);
+  cursor: pointer;
+  transition: color .35s, text-shadow .35s, transform .3s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.acro__letra.is-siguiente { color: var(--c10); animation: letraLlama 1.4s ease-in-out infinite; }
+@keyframes letraLlama { 50% { transform: scale(1.18) rotate(-4deg); text-shadow: 0 0 12px rgba(222, 91, 123, .55); } }
+.acro__letra.is-encendida { color: var(--c10-deep); text-shadow: 0 2px 0 rgba(222, 91, 123, .18); }
+.acro__letra.is-brillo { animation: letraBrillo .6s var(--ease); }
+@keyframes letraBrillo { 40% { transform: scale(1.25); text-shadow: 0 0 14px rgba(242, 201, 76, .9); } }
+.acro__letra.is-no { animation: sacudir .4s; }
+.acro__letra:focus-visible { outline: 3px solid var(--c10); outline-offset: 2px; border-radius: 8px; }
+.acro__verso {
+  padding-left: .45rem;
+  font-size: 1.02rem;
+  line-height: 1.5;
+  color: var(--ink);
+  clip-path: inset(0 100% 0 0);
+  opacity: .0;
+}
+.acro__fila.is-escrita .acro__verso { clip-path: inset(0 0 0 0); opacity: 1; }
+.acro__fila.is-recien .acro__verso { animation: escribirVerso 1.1s steps(28, end) both; }
+@keyframes escribirVerso {
+  from { clip-path: inset(0 100% 0 0); opacity: 1; }
+  to { clip-path: inset(0 0 0 0); opacity: 1; }
+}
+.acro__firma {
+  margin: .8rem 0 0;
+  text-align: right;
+  font-family: var(--font-script);
+  font-size: 1.35rem;
+  color: var(--c10-deep);
+  opacity: 0;
+  transition: opacity .8s .4s;
+}
+.acro__hoja.is-completa .acro__firma { opacity: 1; }
+.acro__hoja.is-celebra { animation: hojaCelebra .9s var(--ease); }
+@keyframes hojaCelebra { 40% { transform: rotate(.8deg) scale(1.02); } }
+.acro__hoja.is-completa .acro__letra { animation: letraOla 2.4s calc(var(--i, 0) * .12s) ease-in-out infinite; }
+.acro__hoja.is-completa .acro__fila:nth-child(1) .acro__letra { --i: 0; }
+.acro__hoja.is-completa .acro__fila:nth-child(2) .acro__letra { --i: 1; }
+.acro__hoja.is-completa .acro__fila:nth-child(3) .acro__letra { --i: 2; }
+.acro__hoja.is-completa .acro__fila:nth-child(4) .acro__letra { --i: 3; }
+.acro__hoja.is-completa .acro__fila:nth-child(5) .acro__letra { --i: 4; }
+.acro__hoja.is-completa .acro__fila:nth-child(6) .acro__letra { --i: 5; }
+.acro__hoja.is-completa .acro__fila:nth-child(7) .acro__letra { --i: 6; }
+@keyframes letraOla { 0%, 70%, 100% { transform: none; } 35% { transform: translateY(-3px); text-shadow: 0 0 10px rgba(242, 201, 76, .8); } }
+
+.acro__pista { min-height: 1.4rem; margin: .9rem 0 0; font-size: .9rem; font-weight: 600; color: var(--c30-ink); }
+.acro__pista:empty { min-height: 0; margin: 0; }
+.acro__final:not(:empty) { margin-top: 1.1rem; }
+.acro__mensaje { max-width: 440px; margin: 0 auto 1rem; }
+.acro__mensaje p { margin: 0 0 .5rem; }
+.acro__mensaje.is-recien { animation: aparecer .6s var(--ease) both; }
+.acro__ver { animation: aparecer .6s .2s var(--ease) both; }
+.acro__foto {
+  width: min(100%, 380px);
+  margin: .4rem auto 0;
+  padding: 10px 10px 12px;
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 10px 0 -3px rgba(74, 58, 92, .25), var(--shadow);
+  transform: rotate(1deg);
+}
+.acro__foto.is-recien { animation: fotoCae .7s var(--ease) both; }
+@keyframes fotoCae { from { opacity: 0; transform: translateY(-20px) rotate(-4deg) scale(.95); } }
+.acro__foto img { display: block; width: 100%; height: auto; border-radius: 3px; }
+.acro__foto figcaption { margin-top: .5rem; font-family: var(--font-script); font-size: 1.2rem; color: var(--ink-soft); }
+.acro__sinfoto { margin: .4rem 0 0; font-size: .9rem; color: var(--ink-soft); }
+
+@media (max-width: 380px) {
+  .acro__hoja { --m: 2.7rem; padding: 1.5rem .7rem 1rem; }
+  .acro__fila { grid-template-columns: 2.2rem minmax(0, 1fr); }
+  .acro__letra { width: 2.2rem; font-size: 2rem; }
+  .acro__verso { padding-left: .35rem; font-size: .95rem; }
+}
+
 /* =====================================================================
    EFECTOS: nieve, pétalos y confeti
    ===================================================================== */
