@@ -938,13 +938,18 @@ window.REGALOS = {
       mensaje: "<p>se te acabaron los lynpesos!! lo demás se queda en la máquina (te dije que eligieras bien JAJAJ). disfruta tus vacaciones pastrula, te las ganaste.</p>"
     }
   },
+  /* Día 19 · Nota de voz en un cassette noventero (js/dias/dia-19-cassette.js)
+     Guarda el audio en assets/regalos/dia-19/ (mp3 o m4a; si es m4a cambia la ruta). */
   19: {
-    titulo: "Día 19",
-    mensaje: "<p>✏️ Escribe aquí el regalo del día 19.</p>",
-    // ⚠️ FALTA COMPLETAR: regalo del día 19, todavía sin diseñar.
-    imagen: "",
-    enlace: "",
-    textoEnlace: ""
+    tipo: "cassette",
+    titulo: "Día 19 · Una nota de voz",
+    audio: "assets/regalos/dia-19/nota-de-voz.mp3",
+    etiqueta: "Para Rosa ♡",      // lo escrito en la etiqueta del cassette
+    lado: "A",
+    marca: "90 MIN",
+    // ✏️ Texto de ejemplo
+    intro: "<p>te grabé algo, a la antigua. dale play 📼</p>",
+    sinAudio: "la nota de voz todavía se está grabando… vuelve en un ratito"
   },
   20: {
     titulo: "Día 20",

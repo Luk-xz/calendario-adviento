@@ -5094,6 +5094,65 @@ section[id] { scroll-margin-top: calc(var(--header-h) + var(--safe-top) + 8px); 
   .mente__cargando { opacity: 0; }
 }
 
+/* ---------- Día 19 · Cassette noventero ---------- */
+.cas__intro p { margin: 0 0 1rem; }
+.cas__walkman {
+  width: min(100%, 380px);
+  margin: 0 auto;
+  padding: 14px 14px 14px;
+  border: 3px solid var(--ink);
+  border-radius: 22px;
+  background: linear-gradient(var(--c10-soft), var(--red-1));
+  box-shadow: 0 8px 0 -2px rgba(74, 58, 92, .2), var(--shadow);
+}
+.cas__svg { display: block; width: 100%; height: auto; }
+.cas__etiqueta { font-family: var(--font-script); font-size: 15px; font-weight: 700; fill: var(--c10-deep); }
+.cas__lado { font-size: 11px; font-weight: 800; fill: var(--ink); }
+.cas__min { font-size: 7px; font-weight: 700; fill: var(--ink-soft); }
+.cas__carrete { transform-box: view-box; }
+.cas.is-playing .cas__carrete { animation: casGira 1.6s linear infinite; }
+@keyframes casGira { to { transform: rotate(360deg); } }
+.cas__tiempo {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin-top: .8rem;
+  font-size: .8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.cas__barra { flex: 1; min-width: 0; accent-color: var(--c10-deep); }
+.cas__botones { display: flex; justify-content: center; gap: .6rem; margin-top: .8rem; }
+.cas__btn {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 44px;
+  padding: 0;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 5px 0 var(--ink);
+  color: var(--ink);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.cas__btn svg { width: 22px; height: 22px; }
+.cas__btn--play { width: 64px; background: var(--c10-deep); color: #fff; }
+.cas__btn.is-clack { animation: casClack .18s; }
+@keyframes casClack { 50% { transform: translateY(4px); box-shadow: 0 1px 0 var(--ink); } }
+.cas__error {
+  margin: 1rem 0 0;
+  padding: .7rem 1rem;
+  border-radius: 14px;
+  background: var(--c30-soft);
+  font-weight: 600;
+  color: var(--c30-ink);
+}
+.cas__error[hidden] { display: none; }
+.cas.is-sin-audio .cas__botones,
+.cas.is-sin-audio .cas__tiempo { opacity: .4; pointer-events: none; }
+
 /* =====================================================================
    EFECTOS: nieve, pétalos y confeti
    ===================================================================== */
