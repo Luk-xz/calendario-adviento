@@ -9,6 +9,7 @@
    Las claves de UNA_SOLA_VEZ (respuestas definitivas) se guardan solo la
    primera vez: si llega otra después (ej. desde un celular sin internet
    que no sabía que ya se respondió), se ignora y se queda la original.
+   La cápsula del tiempo (día 20) además no se entrega hasta su fecha.
    Para reiniciarlo de verdad: Netlify → tu sitio → Blobs → "calendario".
    ===================================================================== */
 import { getStore } from '@netlify/blobs';
@@ -16,7 +17,20 @@ import { getStore } from '@netlify/blobs';
 const CLAVE_VALIDA = /^adviento-\d{4}-[a-z0-9-]+$/i;
 const MAX_TEXTO = 20000;
 const MAX_CLAVES = 50;
-const UNA_SOLA_VEZ = /-dia-\d+-(propuesta|contrato)$/;
+const UNA_SOLA_VEZ = /-dia-\d+-(propuesta|contrato|capsula)$/;
+// Cápsula del tiempo: hasta el 20/12/2027 a las 7:00 a.m. (Perú = 12:00 UTC)
+// solo se entrega {"sellada": …}, sin lo escrito. Así nadie la lee antes.
+const CAPSULA = /-dia-\d+-capsula$/;
+const ABRE_CAPSULA = Date.UTC(2027, 11, 20, 12, 0);
+const ocultarCapsula = (k, v) => {
+  if (!CAPSULA.test(k) || Date.now() >= ABRE_CAPSULA) return v;
+  try {
+    const { sellada } = JSON.parse(v);
+    return JSON.stringify({ sellada });
+  } catch (e) {
+    return JSON.stringify({});
+  }
+};
 
 const respuesta = (datos, estado = 200) =>
   new Response(JSON.stringify(datos), {
@@ -30,7 +44,9 @@ export default async (req) => {
   if (req.method === 'GET') {
     const { blobs } = await store.list();
     const pares = await Promise.all(blobs.map(async (b) => [b.key, await store.get(b.key)]));
-    return respuesta(Object.fromEntries(pares.filter(([, v]) => typeof v === 'string')));
+    return respuesta(Object.fromEntries(pares
+      .filter(([, v]) => typeof v === 'string')
+      .map(([k, v]) => [k, ocultarCapsula(k, v)])));
   }
 
   if (req.method === 'POST') {

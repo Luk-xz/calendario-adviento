@@ -933,7 +933,8 @@
     'js/dias/dia-16-tarot.js',
     'js/dias/dia-17-acrostico.js',
     'js/dias/dia-18-maquina.js',
-    'js/dias/dia-19-cassette.js'
+    'js/dias/dia-19-cassette.js',
+    'js/dias/dia-20-capsula.js'
   ];
 
   function cargarExperiencias() {

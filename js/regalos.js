@@ -951,13 +951,25 @@ window.REGALOS = {
     intro: "<p>te grabé algo, a la antigua. dale play 📼</p>",
     sinAudio: "la nota de voz todavía se está grabando… vuelve en un ratito"
   },
+  /* Día 20 · Cápsula del tiempo (js/dias/dia-20-capsula.js)
+     Ella responde, la sella y nadie la puede leer en la página hasta  abre  (hora Perú):
+     ni ella ni Luk. Lo escrito se guarda cifrado. */
   20: {
-    titulo: "Día 20",
-    mensaje: "<p>✏️ Escribe aquí el regalo del día 20.</p>",
-    // ⚠️ FALTA COMPLETAR: regalo del día 20, todavía sin diseñar.
-    imagen: "",
-    enlace: "",
-    textoEnlace: ""
+    tipo: "capsula",
+    titulo: "Día 20 · Cápsula del tiempo",
+    abre: "2027-12-20T07:00",
+    // ✏️ Textos y preguntas de ejemplo
+    intro: "<p>esta es una cápsula del tiempo: escribe qué esperas del 2027 y la sellamos. se abre recién el <b>20 de diciembre de 2027</b>, y ni yo la puedo ver antes, prometido.</p>",
+    preguntas: [
+      "¿Qué esperas del 2027?",
+      "Algo que quieras lograr el próximo año",
+      "Algo que quieras que hagamos juntos",
+      "Un mensajito para la Rosa del 20 de diciembre de 2027"
+    ],
+    selladaTitulo: "Cápsula sellada y enterrada",
+    selladaMensaje: "<p>listo, quedó enterrada. nos vemos en un año para abrirla juntos osiosi</p>",
+    leidaTitulo: "Lo que esperabas del 2027",
+    leidaMensaje: "<p>¿se cumplió? cuéntame todo!!</p>"
   },
   21: {
     titulo: "Día 21",

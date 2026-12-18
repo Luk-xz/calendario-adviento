@@ -5153,6 +5153,178 @@ section[id] { scroll-margin-top: calc(var(--header-h) + var(--safe-top) + 8px); 
 .cas.is-sin-audio .cas__botones,
 .cas.is-sin-audio .cas__tiempo { opacity: .4; pointer-events: none; }
 
+/* ---------- Día 20 · Cápsula del tiempo ---------- */
+.capsula {
+  position: relative;
+  width: 160px;
+  height: 230px;
+  margin: 0 auto .6rem;
+}
+.capsula__todo { position: absolute; inset: 0; transition: transform .8s var(--ease); }
+.capsula__base {
+  position: absolute;
+  bottom: 44px;
+  left: 35px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 90px;
+  height: 78px;
+  border: 3px solid var(--ink);
+  border-radius: 0 0 45px 45px;
+  background: var(--c30);
+}
+.capsula__base b {
+  padding: 0 .4rem;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: #fff;
+  font-size: .9rem;
+  color: var(--c30-ink);
+}
+.capsula__tapa {
+  position: absolute;
+  bottom: 119px;
+  left: 35px;
+  z-index: 3;
+  width: 90px;
+  height: 52px;
+  border: 3px solid var(--ink);
+  border-radius: 45px 45px 0 0;
+  background: var(--red-1);
+  transform-origin: 6px 100%;
+  transition: transform .5s var(--ease);
+}
+.capsula__tapa i {
+  position: absolute;
+  top: 10px;
+  left: 18px;
+  width: 11px;
+  height: 22px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .7);
+  rotate: 25deg;
+}
+.capsula__papel {
+  position: absolute;
+  bottom: 128px;
+  left: 94px;
+  z-index: 1;
+  width: 36px;
+  height: 46px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: repeating-linear-gradient(#fff 0 7px, var(--c30-soft) 7px 8px);
+  opacity: 0;
+}
+.capsula__candado {
+  position: absolute;
+  bottom: 104px;
+  left: 50%;
+  z-index: 4;
+  translate: -50% 0;
+  font-size: 1.5rem;
+  line-height: 1;
+  opacity: 0;
+}
+.capsula__tierra {
+  position: absolute;
+  right: 0;
+  bottom: -3px;
+  left: 0;
+  z-index: 5;
+  height: 58px;
+  border: 3px solid var(--ink);
+  border-radius: 50% 50% 0 0 / 70% 70% 0 0;
+  background: #C49A74;
+}
+.capsula__cartel {
+  position: absolute;
+  right: 4px;
+  bottom: 42px;
+  z-index: 6;
+  display: none;
+  padding: 2px 5px;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: #fff;
+  font-size: .52rem;
+  font-weight: 700;
+  line-height: 1.2;
+  rotate: 7deg;
+}
+.capsula.is-abierta .capsula__tapa { transform: rotate(-55deg) translate(-4px, -6px); }
+.capsula.is-abierta .capsula__papel { opacity: 1; animation: flotar 2.6s ease-in-out infinite; }
+.capsula.is-vacia .capsula__papel { bottom: 140px; animation: rebote .7s var(--ease) both; }
+.capsula.is-sellando .capsula__papel { animation: capPapel .8s ease-in forwards; }
+.capsula.is-sellando .capsula__tapa { animation: capCierra .4s .9s var(--ease) forwards; }
+.capsula.is-sellando .capsula__candado { animation: capCandado .4s 1.4s var(--ease) forwards; }
+.capsula.is-sellando .capsula__todo { animation: capEntierra .9s 2.1s ease-in forwards; }
+.capsula.is-enterrada .capsula__tapa { transform: none; }
+.capsula.is-enterrada .capsula__candado { opacity: 1; }
+.capsula.is-enterrada .capsula__todo { transform: translateY(44px); }
+.capsula.is-enterrada .capsula__cartel { display: block; }
+.capsula.is-enterrada.is-recien .capsula__cartel { animation: rebote .5s var(--ease) both; }
+.capsula.is-desenterrando .capsula__todo { animation: capSale 2s var(--ease) forwards; }
+.capsula.is-desenterrando .capsula__candado { opacity: 1; animation: capSuelta .5s 1s forwards; }
+.capsula.is-desenterrando .capsula__tapa { animation: capAbre .5s 1.5s var(--ease) forwards; }
+@keyframes capPapel { to { transform: translateY(80px) scale(.7); opacity: 0; } }
+@keyframes capCierra {
+  from { transform: rotate(-55deg) translate(-4px, -6px); }
+  to { transform: none; }
+}
+@keyframes capCandado {
+  from { opacity: 0; scale: 0; }
+  to { opacity: 1; scale: 1; }
+}
+@keyframes capEntierra { to { transform: translateY(44px); } }
+@keyframes capSale {
+  0% { transform: translateY(44px); }
+  20%, 30% { transform: translateY(40px) rotate(-3deg); }
+  40% { transform: translateY(40px) rotate(3deg); }
+  100% { transform: none; }
+}
+@keyframes capSuelta { to { transform: translateY(-30px) rotate(40deg); opacity: 0; } }
+@keyframes capAbre { to { transform: rotate(-55deg) translate(-4px, -6px); } }
+.cap__intro p { margin: 0 0 1rem; }
+.cap__form { text-align: left; }
+.cap__preg { display: block; margin: 0 0 .9rem; }
+.cap__preg span { display: block; margin-bottom: .3rem; font-size: .92rem; font-weight: 700; }
+.cap__preg textarea {
+  display: block;
+  width: 100%;
+  padding: .6rem .75rem;
+  border: 2px solid var(--c30-deep);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  resize: vertical;
+}
+.cap__preg textarea:focus { outline: none; border-color: var(--c10-deep); }
+.cap__form .modal__hint { text-align: center; }
+.cap__titulo {
+  margin: .2rem 0 .4rem;
+  font-family: var(--font-script);
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--c10-deep);
+}
+.cap__estado { margin: .3rem 0 .6rem; font-weight: 600; color: var(--ink-soft); }
+.cap__cd { max-width: 360px; margin: 0 auto; }
+.cap__msg { margin-top: 1rem; }
+.cap__respuestas { display: grid; gap: .7rem; margin-top: .6rem; text-align: left; }
+.cap__resp {
+  padding: .8rem 1rem;
+  border: 2px solid var(--c30);
+  border-radius: 14px;
+  background: #fff;
+  animation: aparecer .5s calc(var(--i) * .15s) var(--ease) both;
+}
+.cap__resp-p { margin: 0 0 .3rem; font-size: .8rem; font-weight: 700; color: var(--c30-ink); }
+.cap__resp-r { margin: 0; }
+
 /* =====================================================================
    EFECTOS: nieve, pétalos y confeti
    ===================================================================== */
