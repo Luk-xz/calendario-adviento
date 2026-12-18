@@ -931,7 +931,8 @@
     'js/dias/dia-14-wordle.js',
     'js/dias/dia-15-cielo.js',
     'js/dias/dia-16-tarot.js',
-    'js/dias/dia-17-acrostico.js'
+    'js/dias/dia-17-acrostico.js',
+    'js/dias/dia-18-maquina.js'
   ];
 
   function cargarExperiencias() {

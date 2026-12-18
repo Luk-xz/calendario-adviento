@@ -754,15 +754,189 @@ window.REGALOS = {
     pieImagen: "con mi letra, aunque no sea la más bonita",
     sinImagen: "la versión a mano todavía se está escribiendo… vuelve en un ratito"
   },
+  /* Día 18 · Máquina expendedora Pastrula-Matic (js/dias/dia-18-maquina.js)
+     saldoFijo = lynpesos que da la máquina (con todo a 10, alcanza para 3 cosas).
+     Cada producto se compra una vez. La PRIMERA compra se atasca y hay que sacudir la máquina.
+     Productos (3 por fila, el código es letra + número):
+       dibujo    → lata, vale, sobre, bateria, gashapon, spray, nube, caja,
+                   cuento, musica, foto, pc, playlist, audio
+       emoji     → en vez de  dibujo , un emoji (para los agotados, por ejemplo)
+       agotado   → si lo tiene, sale AGOTADO y no se puede comprar (el texto es la excusa)
+       contenido → { tipo: "texto", mensaje }
+                   · { tipo: "vale", titulo, detalle, condicion, serie, nota }
+                   · { tipo: "figurita", nombre, numero, rareza, clase, stats, habilidad, pie, imagen }
+                   · { tipo: "etiqueta", sellos, titulo, porcion, filas, ingredientes, advertencia, pie }
+                   · { tipo: "mente", escaneo, listo, pensamientos: [[texto, %]], conclusion }
+                   · { tipo: "audio", audio, titulo, razones (opcional), mensaje }
+                   · { tipo: "gashapon", premios: [...] }  (sale uno al azar, una sola vez)
+                   · { tipo: "bateria", estado, mensaje } */
   18: {
     // 💌 Frase de ánimo para su examen de hoy (sale debajo del regalo)
     animo: "<p>ÚLTIMO DÍA DE EXÁMENES!! hoy terminas y ya eres libre para dormir y fastidiarme todo lo que quieras JADKADJ. dale con todo amor, te amo.</p>",
-    titulo: "Día 18",
-    mensaje: "<p>✏️ Escribe aquí el regalo del día 18.</p>",
-    // ⚠️ FALTA COMPLETAR: regalo del día 18, todavía sin diseñar.
-    imagen: "",
-    enlace: "",
-    textoEnlace: ""
+    tipo: "maquina",
+    titulo: "Día 18 · Máquina expendedora",
+    maquina: "Pastrula-Matic",
+    moneda: "lynpesos",
+    // Saldo fijo: todo cuesta 10, así que solo le alcanza para 3 cosas
+    // (si cambias los precios, revisa que siga alcanzando solo para 3)
+    saldoFijo: 30,
+    atasco: true,
+    // ✏️ Textos de ejemplo
+    intro: "<p>por terminar tus exámenes apareció una máquina nueva solo para ti: la <b>Pastrula-Matic</b>. te regalo <b>30 lynpesos</b>, que alcanzan solo para <b>3 cosas</b>, así que elige bien. marca el código (o toca el producto) y dale <b>OK</b>.</p>",
+    pista: "Marca un código con el teclado o toca un producto.",
+    textoAtasco: "nooo se atascó!! sacude la máquina para que caiga (clásico)",
+    // ✏️ Productos y textos de ejemplo
+    productos: [
+      {
+        codigo: "A1", nombre: "Lata de Te Extraño concentrado", precio: 10, dibujo: "lata",
+        desc: "100% concentrado, no tomar de un solo sorbo",
+        contenido: {
+          tipo: "etiqueta",
+          // ✏️ Textos de ejemplo
+          sellos: ["ALTO EN EXTRAÑARTE", "ALTO EN CARIÑO"],
+          selloPie: "Consumir sin moderación",
+          titulo: "Información nutricional",
+          porcion: "Porción: 1 lata (o 3 si es domingo) · Porciones por envase: infinitas",
+          cabecera: "Cantidad por lata",
+          filas: [
+            ["Extrañarte", "1000%"],
+            ["Ganas de llamarte", "850%"],
+            ["Abrazos pendientes", "9999 mg"],
+            ["Celos de Doki", "15%"],
+            ["Paciencia para esperar tu mensaje", "2%"],
+            ["Azúcar", "toda (eres tú)"]
+          ],
+          ingredientes: "agua de Discord, notas de voz de buenas noches, fotos tuyas guardadas en secreto, extracto concentrado de \"contéstame\" y un Lyn (no le digas a nadie).",
+          advertencia: "no mezclar con distancia. puede causar ganas de llamarte a las 3 a. m. y sonrisas sin motivo en público. si los síntomas persisten, llamar a Luk.",
+          pie: "Vence: nunca · Lote: P4STRUL4 · Hecho en Perú con puro cariño",
+          mensaje: "<p>✏️ yo también me tomé una hoy, así que estamos iguales JAJAJ.</p>"
+        }
+      },
+      {
+        codigo: "A2", nombre: "Vale por cuento para dormir", precio: 10, dibujo: "cuento",
+        desc: "para las noches que no te puedes dormir",
+        contenido: {
+          tipo: "vale", serie: "N.º 000001",
+          titulo: "VALE POR UN CUENTO PARA DORMIR",
+          detalle: "te cuento un cuento por llamada hasta que te quedes dormida (inventado por mí, con final feliz garantizado).",
+          condicion: "Canjeable cualquier noche. Si te duermes a la mitad, el final te lo debo.",
+          nota: "tómale captura para cobrármelo 📸"
+        }
+      },
+      {
+        codigo: "A3", nombre: "Sobre de figuritas edición limitada", precio: 10, dibujo: "sobre",
+        desc: "trae 1 figurita brillante. dicen que es la más rara del álbum",
+        contenido: {
+          tipo: "figurita",
+          numero: "#001 / 001", rareza: "LEGENDARIA ✦",
+          nombre: "Pastrula", clase: "Tipo: fastidiosha · Nivel 100",
+          // Imagen de la figurita (vacío = sale una estrella)
+          imagen: "assets/regalos/dia-18/figurita.jpg",
+          stats: [["Ternura", 100], ["Fastidiar", 99], ["Dormir", 100], ["Puntualidad", 12]],
+          habilidad: "Mirada fastidiosa, que deja a luk todo atontado.",
+          pie: "Edición única en el mundo. Luk ya la tiene, pero igual la quiere repetida."
+        }
+      },
+      {
+        codigo: "B1", nombre: "Cupón de canción dedicada", precio: 10, dibujo: "musica",
+        desc: "una canción elegida por mí, solo para ti",
+        contenido: {
+          tipo: "vale", serie: "N.º 000002",
+          titulo: "CUPÓN POR 1 CANCIÓN DEDICADA",
+          detalle: "si lo canjeas, yo elijo una canción que me haga pensar en ti y te la dedico.",
+          condicion: "La canción la elijo yo y es sorpresa. Válido una vez.",
+          nota: "tómale captura para cobrármelo 📸"
+        }
+      },
+      {
+        codigo: "B2", nombre: "Vale por foto de perfil compartida", precio: 10, dibujo: "foto",
+        desc: "yo elijo, tú solo la pones",
+        contenido: {
+          tipo: "vale", serie: "N.º 000003",
+          titulo: "VALE POR FOTO DE PERFIL ELEGIDA POR LUK",
+          detalle: "cuando tú quieras, yo te elijo tu próxima foto de perfil.",
+          condicion: "Canjeable cuando quieras. No se vale cambiarla al día siguiente.",
+          nota: "tómale captura para usarlo 📸"
+        }
+      },
+      {
+        codigo: "B3", nombre: "Audio sorpresa", precio: 10, dibujo: "audio",
+        desc: "dale play con volumen (o con audífonos, chismosita)",
+        contenido: {
+          tipo: "audio",
+          // Audio de Luk con las 5 razones. Si además quieres mostrarlas escritas,
+          // agrega  razones: ["…", "…"]  y salen numeradas debajo del reproductor.
+          audio: "assets/regalos/dia-18/audio-sorpresa.mp3",
+          titulo: "5 razones por las que me encantas",
+          mensaje: "<p>✏️ y podría seguir, pero la máquina solo tenía espacio para 5 :v</p>"
+        }
+      },
+      {
+        codigo: "C1", nombre: "Vale por controlar mi PC", precio: 10, dibujo: "pc",
+        desc: "poder absoluto, úsalo con responsabilidad",
+        contenido: {
+          tipo: "vale", serie: "N.º 000004",
+          titulo: "VALE POR CONTROLAR MI PC",
+          detalle: "te doy el control de mi PC por Discord por 30 minutos: puedes jugar, cambiarme el fondo o lo que quieras.",
+          condicion: "Prohibido borrar cosas. Lo demás vale (creo).",
+          nota: "tómale captura para cobrármelo 📸"
+        }
+      },
+      {
+        codigo: "C2", nombre: "Lector de mente de Luk", precio: 10, dibujo: "nube",
+        desc: "tecnología de punta: escanea lo que estoy pensando ahora mismo",
+        contenido: {
+          tipo: "mente",
+          escaneo: "Conectando con la cabeza de Luk…",
+          listo: "Escaneo completo ✔ (no había mucho)",
+          // ✏️ Pensamientos de ejemplo: [qué piensa, porcentaje]
+          pensamientos: [
+            ["En ti", 68],
+            ["En ti, pero dormida", 12],
+            ["Qué voy a comer", 9],
+            ["Si ya me contestaste", 7],
+            ["Ser un tonoto", 3],
+            ["Otras cosas", 1]
+          ],
+          conclusion: "Diagnóstico: Luk está enamorado niveles fuera de este mundo de ti. No tiene cura (y tampoco la quiere).",
+          mensaje: "<p>✏️ la máquina no miente, pastrula :v</p>"
+        }
+      },
+      {
+        codigo: "C3", nombre: "Vale anti-pelea", precio: 10, dibujo: "vale",
+        desc: "el más poderoso de toda la máquina",
+        contenido: {
+          tipo: "vale", serie: "N.º 000005",
+          titulo: "VALE POR GANAR UNA DISCUSIÓN",
+          detalle: "se usa diciendo \"uso mi vale\" y ganas al toque, sin argumentos.",
+          condicion: "Válido una sola vez. Luk no puede pedir revancha.",
+          nota: "guárdalo bien, este vale oro 📸"
+        }
+      },
+      {
+        codigo: "D1", nombre: "Vale por playlist personalizada", precio: 10, dibujo: "playlist",
+        desc: "hecha a mano, canción por canción",
+        contenido: {
+          tipo: "vale", serie: "N.º 000006",
+          titulo: "VALE POR UNA PLAYLIST PERSONALIZADA",
+          detalle: "te armo una playlist solo para ti, con canciones que me recuerdan a ti y una portada hecha por mí.",
+          condicion: "Tú le pones el nombre. Sin canciones tristes (bueno, solo una).",
+          nota: "tómale captura para cobrármelo 📸"
+        }
+      },
+      {
+        codigo: "D2", nombre: "Sopa de Doki", emoji: "🍲",
+        agotado: "Doki se la comió toda, como siempre"
+      },
+      {
+        codigo: "D3", nombre: "Lyn enlatado", emoji: "🐹",
+        agotado: "los Lyns se escaparon de la lata, ahora andan en su rueda"
+      }
+    ],
+    final: {
+      titulo: "¡Gracias por su compra!",
+      mensaje: "<p>se te acabaron los lynpesos!! lo demás se queda en la máquina (te dije que eligieras bien JAJAJ). disfruta tus vacaciones pastrula, te las ganaste.</p>"
+    }
   },
   19: {
     titulo: "Día 19",
