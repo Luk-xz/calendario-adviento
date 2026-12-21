@@ -971,13 +971,88 @@ window.REGALOS = {
     leidaTitulo: "Lo que esperabas del 2027",
     leidaMensaje: "<p>¿se cumplió? cuéntame todo!!</p>"
   },
+  /* Día 21 · El día más largo del año (js/dias/dia-21-gatitos.js)
+     Dos gatitos navideños (uno crema y uno gris) en una noche con nieve.
+     Abajo hay un panel con momentos para hacer juntos: abrazo, patitas, beso bajo
+     el muérdago, llamada por latitas, separarse, muñeco de nieve, chocolate,
+     guerra de nieve, deseo a una estrella fugaz y un regalo. Cada momento llena
+     el álbum y, con los 10, sale "la foto de los dos" para descargar.
+     El "Reencuentro" queda con candado hasta la fecha de "reencuentro".
+     Toques escondidos: tocar a los gatitos (acariciar), doble toque a la luna,
+     el hamster que se asoma y el frasco de deseos.
+     Audio opcional de la llamada: assets/regalos/dia-21/llamada.mp3
+     (si no está, salen las burbujas de "llamadaSinAudio"). */
   21: {
-    titulo: "Día 21",
-    mensaje: "<p>✏️ Escribe aquí el regalo del día 21.</p>",
-    // ⚠️ FALTA COMPLETAR: regalo del día 21, todavía sin diseñar.
-    imagen: "",
-    enlace: "",
-    textoEnlace: ""
+    tipo: "gatitos",
+    titulo: "Día 21 · El día más largo del año",
+    subtitulo: "y aun así no me alcanza para estar contigo",
+    // ✏️ Texto de ejemplo
+    intro: "<p>hoy es el solsticio: el día con más horas de luz del año acá. y aun así no me alcanzan para estar contigo, así que te hice estos gatitos para que pasen el día juntos por nosotros JAJAJAJ</p>",
+    // ✏️ ¿Quién es quién? crema = el del gorrito rojo, gris = el de las orejeras
+    nombres: { crema: "Rosa", gris: "Luk" },
+    // ⚠️ FALTA COMPLETAR: los km que los separan (solo el número)
+    km: 1000,
+    // ⚠️ FALTA COMPLETAR: fecha y hora (Perú) en que se ven, ej. "2027-01-15T18:00".
+    // Vacío = el reencuentro sale como "pronto" y la cuenta regresiva no aparece.
+    reencuentro: "",
+    audioLlamada: "assets/regalos/dia-21/llamada.mp3",
+    // ✏️ Si no hay audio, la llamada por latitas sale con estas burbujas
+    llamadaSinAudio: [
+      ["gris", "¿aló? ¿me escuchas?"],
+      ["crema", "fuerte y claro, pastrulo"],
+      ["gris", "te extraño muchote"],
+      ["crema", "yo más, mi camelia"]
+    ],
+    // ✏️ Un recuerdo para "Tomados de la patita"
+    recuerdo: "<p>¿te acuerdas de la primera vez que nos quedamos hablando hasta tarde? yo sí, y me acuerdo muy bien cuando me dijiste que me querías</p>",
+    // ✏️ Lo que se escribe letra por letra en el beso bajo el muérdago
+    mensajeBeso: "dicen que si dos se paran bajo el muérdago se tienen que dar un beso… yo no me invento las reglas JAJAJAJ",
+    // ✏️ Razones (salen al decorar, con "Sonrojarse" y en algunos momentos)
+    razones: [
+      "porque me haces reír hasta cuando estás fastidiosha",
+      "porque eres la única que me aguanta en Discord a las 3 a.m.",
+      "porque tu risa es mi canción favorita",
+      "porque me cuidas aunque estés lejos",
+      "porque eres mi chismosita favorita",
+      "porque contigo hasta Roblox es romántico",
+      "porque me haces querer ser mejor",
+      "porque eres babosha y eso me encanta",
+      "porque siempre estás, aunque sea por pantalla",
+      "porque eres tú, y con eso basta"
+    ],
+    brindis: "Salud por nosotros!!",
+    // ✏️ Separarse: el corazón se rompe, se arregla y sale esto con la cuenta regresiva
+    peroFaltaPoco: "pero falta poco",
+    sinFecha: "todavía no sé el día exacto, pero ya está más cerca que ayer",
+    reencuentroBloqueado: "todavía no… este se abre el día que nos veamos 🔒",
+    reencuentroTexto: "¡por fin juntos!",
+    // ✏️ Guerra de bolas de nieve: la primera vez Luk (el gris) pierde por 1 y pide revancha.
+    // Desde la segunda se pone la vincha y es un tryhard.
+    nievePrimera: "¡ganaste por 1!",
+    nievePerdioLuk: "perdí por 1… exijo revancha!!",
+    nieveRevancha: "revancha. modo tryhard: ON 🔥",
+    // Las frases que va diciendo en modo tryhard:
+    nieveTryhard: ["EZ", "GG ez JAJAJ", "¿eso es todo, pastrula?", "combo x3!!", "no me ganas ni en blade", "diff", "modo competitivo, sorry", "apuntaste a la luna?"],
+    nieveGanas: "¡le ganaste al tryhard!",
+    nievePierdes: "te ganó un tryhard… pero fue trampa JAJAJ",
+    nieveFinal: "",
+    // ✏️ La carta que sale del regalo
+    carta: {
+      titulo: "Una carta para ti",
+      para: "Para mi pastrula,",
+      mensaje: "<p>Mi amor hola, se que no acostumbro a dejarte estos mensajitos, pero aqui estamos, bueno solo pasaba a decir que la verdad este regalo si me costo varios dias hacer JADKADJADJ, tiene muchas cosas ok, tambien que lo hice pensando en los dos y craneando mucho sobre que cosas ponerle a esta interfaz, y cosas así, lo hice por que te quiero y te amo mucho y espero que de verdad te haya gustado este regalo, por que lo hice pensando en ti y en especial tambien en este día por que sabes que hoy es el día mas largo del año y quisiera que tu fueras mi día mas largo de toda mi vida! te amo un monto cherish!!.</p>",
+      firma: "— Luk 💗"
+    },
+    // ✏️ Doble toque a la luna
+    secretoTitulo: "Mensaje secreto 🌙",
+    mensajeSecreto: "<p>encontraste el secreto de la luna: es la misma que vemos los dos, así que esta noche, cuando la mires, yo también la estaré mirando junto a tí.</p>",
+    // ✏️ Al completar el álbum
+    finTitulo: "¡Completaste el álbum!",
+    finMensaje: "<p>diez momentitos juntos. ya tienes la foto de los dos para tu fondo de pantalla, babosha</p>",
+    fotoTitulo: "el día más largo del año",
+    fotoSub: "y aun así no me alcanza para estar contigo",
+    fotoFecha: "21 · 12 · 2026",
+    archivoFoto: "los-dos-gatitos.png"
   },
   22: {
     titulo: "Día 22",
