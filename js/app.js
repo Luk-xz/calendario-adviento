@@ -935,7 +935,8 @@
     'js/dias/dia-18-maquina.js',
     'js/dias/dia-19-cassette.js',
     'js/dias/dia-20-capsula.js',
-    'js/dias/dia-21-gatitos.js'
+    'js/dias/dia-21-gatitos.js',
+    'js/dias/dia-23-canasta.js'
   ];
 
   function cargarExperiencias() {

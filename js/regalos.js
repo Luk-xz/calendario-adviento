@@ -1062,13 +1062,171 @@ window.REGALOS = {
     enlace: "",
     textoEnlace: ""
   },
+  /* Día 23 · Canasta navideña (js/dias/dia-23-canasta.js)
+     Cada toque a la canasta saca un regalito envuelto; al tocar el regalito
+     se abre y sale lo que trae. Salen en orden (uno por toque).
+     Cada regalito tiene un "tipo":
+       wrapped    → pantallas tipo historia. {dias} = días de novios desde "desde".
+                    Una pantalla con  audio  y  letra  es un reproductor con la letra sincronizada.
+       chat       → "grandes éxitos" del chat: los mensajes van apareciendo como en Discord.
+                    de: "ella" o "yo"; fecha es opcional.
+       mision     → lista de misiones que ella va marcando (ahora no se usa).
+       tarot      → carta coleccionable que se voltea (carta: reina | amantes | rey).
+                    Después de la última carta sale la tirada completa con "tiradaFrase".
+       rasca      → rasca y gana con el premio.
+       emergencia → botón para días malos: cada vez que lo aprieta sale el siguiente mensaje.
+       fortuna    → galleta de la fortuna con la pista del día 24.
+     dibujo (lo que se ve en la mesa): paneton, chocolate, leche, duraznos, galleta,
+     sidra, baston, gorro, cartas, sobre, peluche, fortuna */
   23: {
-    titulo: "Día 23",
-    mensaje: "<p>✏️ Escribe aquí el regalo del día 23.</p>",
-    // ⚠️ FALTA COMPLETAR: regalo del día 23, todavía sin diseñar.
-    imagen: "",
-    enlace: "",
-    textoEnlace: ""
+    tipo: "canasta",
+    titulo: "Día 23 · Tu canasta navideña",
+    // ✏️ Texto de ejemplo
+    intro: "<p>mañana es Nochebuena y toda chamba que se respete da su canasta navideña, así que aquí está la tuya JAJAJ. pero ojo: por fuera parece canasta normal, por dentro no tanto. toca la canasta para sacar un regalito y tócalo para abrirlo.</p>",
+    pistaCanasta: "Toca la canasta 🎄",
+    pistaRegalo: "Toca el regalito para abrirlo",
+    vacia: "ya no queda nada, golosa",
+    desde: "2026-12-12",
+    regalitos: [
+      {
+        tipo: "wrapped", dibujo: "paneton", nombre: "Un panetón… o tu Wrapped 2026",
+        pantallas: [
+          { icono: "regalo", arriba: "tu año con Luk", grande: "Wrapped 2026", texto: "<p>no es Spotify, es mejor osiosi</p>" },
+          { icono: "corazon", resumen: ["{dias}", "días de novios"], arriba: "llevamos", grande: "{dias} días de novios", texto: "<p>desde el 12 de diciembre, cuando dijiste que sí en este mismo calendario</p>" },
+          { icono: "chat", resumen: ["78.713", "mensajes"], arriba: "este año nos mandamos", grande: "78.713 mensajes", texto: "<p>y la mitad son JAJAJAJ</p>" },
+          { icono: "llamada", resumen: ["222 h", "en llamada"], arriba: "nos llamamos 125 veces y fueron", grande: "222 horas en llamada", texto: "<p>más de 9 días seguidos hablando, solo este año</p>" },
+          { icono: "palabra", resumen: ["pastrula", "palabra del año"], arriba: "la palabra del año", grande: "pastrula", texto: "<p>dicha con mucho amor (y a veces de fastidio)</p>" },
+          {
+            resumen: ["YEBBA'S HEARTBREAK", "nuestra canción"], arriba: "la canción que te dedico", grande: "YEBBA'S HEARTBREAK", artista: "YEBBA",
+            audio: "assets/regalos/dia-02/heartbreak.aac",
+            letra: [
+              [0, "How much better can I show my love for you"],
+              [6.1, "Than say \"I do, I do, I do\"?"],
+              [16.8, "I do, I do, I do"],
+              [24.9, "You may not know right where you're going, but"],
+              [29.4, "I do, I do, I do"],
+              [33.1, "And all the times you wasn't chosen, well, I'll make it up to you"],
+              [41, "All of the feelings you're not showing"],
+              [45.5, "When your river's overflowing, mmm"],
+              [51.5, "It's the truth, swear to you"],
+              [54.7, "I do, I do, I do, I do, I do"],
+              [58.1, "And all that you are, I do"],
+              [71.3, "My single line of stars in noon"],
+              [78.6, "Reflection of the very moon, I do"],
+              [86.2, "I do, I do, I do"],
+              [96.7, "Show my love for you"],
+              [103.6, "Can I show my love for you?"]
+            ]
+          },
+          { icono: "carta", arriba: "por qué esa canción", texto: "<p>Me gustó esta canción, me acuerdo que la pusiste en tus historias hace algunas semanas, pero me hizo recordar tanto a ti que no me la saqué de la cabeza ok, de verdad solo quiero construir algo contigo, quiero que lo sepas, con estos presentes que te estoy dando y los que siguen, de verdad que te volviste alguien importante para mi vida y necesitaba expresartelo de alguna manera amor JDAKSJ, pastrulaaaa.</p>" },
+          { icono: "juego", resumen: ["Roblox", "juego del año"], arriba: "el juego del año", grande: "Roblox", texto: "<p>donde te dejé ganar varias veces (mentira)</p>" },
+          { icono: "medalla", arriba: "tu logro del año", grande: "sobreviviste a tus exámenes", texto: "<p>todos, uno por uno. estoy muy orgulloso de ti</p>" },
+          { icono: "estrella", arriba: "y mi persona favorita del año es…", grande: "tú, obvio 💗", texto: "<p>este año y los que vienen</p>" },
+          // Pantalla final: junta solo los datos que tienen "resumen"
+          { tipo: "resumen", icono: "", arriba: "Wrapped 2026 · Luk 💗 Rosa", grande: "nuestro año en resumen" }
+        ]
+      },
+      {
+        tipo: "chat", dibujo: "sidra", nombre: "Una sidra… con los grandes éxitos de nuestro chat",
+        mensaje: "<p>para brindar por las 78.713 veces que nos escribimos este año. estos son los grandes éxitos, desde el principio:</p>",
+        nombres: { yo: "Luk", ella: "Rosa" },
+        fotos: { yo: "assets/regalos/dia-23/avatar-luk.jpg", ella: "assets/regalos/dia-23/avatar-rosa.jpg" },
+        canal: "grandes éxitos",
+        // Mensajes reales del chat, tal cual. de: "ella" o "yo"; fecha (opcional) sale al lado del nombre.
+        mensajes: [
+          { de: "yo", texto: "meli que paso", fecha: "06/07/2025" },
+          { de: "yo", texto: "tienes toda la razon melilyn", fecha: "26/09/2025" },
+          { de: "ella", texto: "te quería defir", fecha: "30/09/2025" },
+          { de: "ella", texto: "que" },
+          { de: "ella", texto: "me gustas" },
+          { de: "yo", texto: "tan seco" },
+          { de: "yo", texto: "oye yo siempre que me quedo en llamada de madrugada me da pena cortar", fecha: "06/10/2025" },
+          { de: "yo", texto: "y me quedo" },
+          { de: "yo", texto: "hasta q la otra persona se despierte" },
+          { de: "ella", texto: "mañana dormiremos juntos", fecha: "09/10/2025" },
+          { de: "ella", texto: "promesa" },
+          { de: "yo", texto: "yo si cumplo" },
+          { de: "ella", texto: "no pares, siempre puedes hablarme de cm te sientes, y si no es así pues igual me quedare", fecha: "10/10/2025" },
+          { de: "ella", texto: "gracias luckilyn, hoy también rezaré por ti", fecha: "14/10/2025" },
+          { de: "yo", texto: "Feliz año nuevo", fecha: "01/01/2026" },
+          { de: "ella", texto: "feliz año lukitas" },
+          { de: "ella", texto: "apapacho" },
+          { de: "yo", texto: "Esq si me gusta hablar contigo", fecha: "14/01/2026" },
+          { de: "ella", texto: "anda duerme lucash", fecha: "20/01/2026" },
+          { de: "ella", texto: "a mi lo que mas me gustaba hacer llamada contigo", fecha: "04/05/2026" },
+          { de: "ella", texto: "era poder hablar" },
+          { de: "ella", texto: "Hola lucas, feliz cumpleaños", fecha: "15/05/2026" },
+          { de: "ella", texto: "ya me tengo que ir mi lucas, ten un bonito día y suerte hoy, te quiero mucho y confío en ti", fecha: "14/10/2026" },
+          { de: "yo", texto: "asi toda envidiosa te quiero, fijate", fecha: "16/10/2026" },
+          { de: "ella", texto: "así todo odioso te quiero más" },
+          { de: "yo", texto: "Yo me quedo aquí contigo", fecha: "17/10/2026" },
+          { de: "ella", texto: "si fueramos novios q dia nos lo pidiriamos?", fecha: "20/10/2026" },
+          { de: "yo", texto: "Yo te amo muchototototototootototototototototootototote mas", fecha: "25/11/2026" },
+          { de: "ella", texto: "yo te amo muchomuchomuchisisisisisisisisisisisiisissiistototorototototootototototototmaassss que tú" },
+          { de: "ella", texto: "amor tú eres el hombre que yo amo", fecha: "26/11/2026" },
+          { de: "yo", texto: "…me siento feliz de tenerte a mi lado, y aunque se que nos tardamos lo nuestro en correspondernos, prefiero que haya sido así, para tener un amor mas puro y sincero como lo tenemos ahorita…", fecha: "28/11/2026" },
+          { de: "ella", texto: "te amo desde el año pasado", fecha: "05/12/2026" },
+          { de: "ella", texto: "…realmente quería hacerlo solo para ti y con mi verdadera letra. Espero te guste, amor mío. Te ama Rosa.", fecha: "09/12/2026" },
+          { de: "yo", texto: "tu eres el amor de mi vida oye", fecha: "13/12/2026" },
+          { de: "ella", texto: "…para mí de verdad estás siendo alguien muy importante en mi vida y espero que sea así siempre amor", fecha: "17/12/2026" },
+          { de: "yo", texto: "…quiero que tengas en claro una cosa, no te voy a dejar sola nunca…" },
+          { de: "yo", texto: "de verdad que me encanta ser tu novio", fecha: "20/12/2026" },
+          { de: "ella", texto: "feliz 1 semana de novios amor" }
+        ],
+        cierre: "y seguimos escribiendo…"
+      },
+      {
+        tipo: "tarot", dibujo: "cartas", carta: "reina", numero: "REINA", nombreCarta: "Reina de Bastos",
+        nombre: "Una carta: la Reina de Bastos",
+        // ✏️ Texto de ejemplo
+        mensaje: "<p>esta eres tú: intensa, imparable, con toda la chispa del mundo. la reina que manda en mi cabeza las 24 horas del día, los 7 días de la semana (y ni pide permiso).</p>"
+      },
+      {
+        tipo: "tarot", dibujo: "cartas", carta: "amantes", numero: "VI", nombreCarta: "Los Amantes",
+        nombre: "Una carta: Los Amantes",
+        // ✏️ Texto de ejemplo
+        mensaje: "<p>ya te había salido en el tarot del día 16 y volvió a salir, así que ya es oficial. somos nosotros: nos elegimos todos los días, sin importar los kilómetros.</p>"
+      },
+      {
+        tipo: "tarot", dibujo: "cartas", carta: "rey", numero: "REY", nombreCarta: "Rey de Bastos",
+        nombre: "Una carta: el Rey de Bastos",
+        // ✏️ Texto de ejemplo (la promesa es tuya)
+        mensaje: "<p>y este soy yo, el que te acompaña. porque la mejor forma de amar es con Rey y Reina de Bastos: el equipo perfecto. y te prometo quedarme contigo a pesar de todo, de verdad que siento que te quiero muchisimo y te amo mucho más, de verdad no es necesario hacer un amarre para que me quede a tu lado cherish JAJADKADJS, pero bueno, esa es mi promesa de aquí en más.</p>"
+      },
+      {
+        tipo: "rasca", dibujo: "sobre", nombre: "Un sobre de gratificación navideña",
+        mensaje: "<p>toda canasta que se respete trae su gratificación. raspa a ver qué te tocó:</p>",
+        etiquetaPremio: "te ganaste",
+        premio: "Vale por un regalo secreto 🎁",
+        captura: "<p>mándame una captura de este vale 📸 y yo me encargo del resto</p>"
+      },
+      {
+        tipo: "emergencia", dibujo: "peluche", nombre: "Un Lyn de peluche (con botón)",
+        mensaje: "<p>este Lyn de peluche tiene un botón secreto. es para los días malos: cada vez que lo aprietes te sale un mensajito mío.</p>",
+        boton: "APRETAR EN CASO DE DÍA MALO",
+        pie: "funciona todas las veces que lo necesites, también en 2027",
+        // ✏️ Escribe los tuyos (mientras más, mejor; cuando se acaban vuelven a empezar)
+        mensajes: [
+          "respira, toma agüita y acuérdate que eres la más fuerte que conozco",
+          "si alguien te hizo pasar un mal día, avísame que mando a Doki",
+          "hoy no tiene que salir todo bien. con que estés bien tú, basta",
+          "llámame, aunque sea para quedarnos callados en Discord",
+          "eres mi persona favorita incluso en tus días feos (sobre todo en esos)",
+          "levántate de tu cama… o no, quédate y te hago compañía por llamada",
+          "un día malo no es una vida mala, pastrula",
+          "te quiero muchote. eso no cambia ni en los días malos"
+        ]
+      },
+      {
+        tipo: "fortuna", dibujo: "fortuna", nombre: "Una galleta de la fortuna",
+        // ⚠️ FALTA COMPLETAR: la pista para el día 24
+        pista: "<p>✏️ tu fortuna dice: mañana algo va a brillar… y vas a tener que armarlo tú. (pista para el día 24)</p>"
+      }
+    ],
+    tiradaTitulo: "La tirada completa",
+    tiradaFrase: "la mejor forma de amar es con Rey y Reina de Bastos",
+    finalTitulo: "¡Canasta completa!",
+    finalMensaje: "<p>se acabó la canasta, pero mañana es Nochebuena y todavía queda la casilla dorada ✨</p>"
   },
   24: {
     titulo: "Día 24 · ¡Feliz Nochebuena! 🌟",
