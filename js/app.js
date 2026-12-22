@@ -936,6 +936,7 @@
     'js/dias/dia-19-cassette.js',
     'js/dias/dia-20-capsula.js',
     'js/dias/dia-21-gatitos.js',
+    'js/dias/dia-22-dibujo.js',
     'js/dias/dia-23-canasta.js'
   ];
 

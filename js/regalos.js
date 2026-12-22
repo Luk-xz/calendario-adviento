@@ -1054,13 +1054,47 @@ window.REGALOS = {
     fotoFecha: "21 · 12 · 2026",
     archivoFoto: "los-dos-gatitos.png"
   },
+  /* Día 22 · Un dibujo hecho por Luk (js/dias/dia-22-dibujo.js)
+     Una mini galería a oscuras: ella prende las luces, jala el cordón y se cae
+     la tela del caballete… y la obra está desarmada: es un rompecabezas
+     (toca dos piezas para cambiarlas). Al armarlo sale la cartela de museo y
+     su "crítica de arte" (gotitas + reacción), que queda guardada para Luk.
+     pixelart: true → la obra es el pixel art que está dibujado en el código.
+     Si prefieres una imagen, quita pixelart y pon la ruta en imagen. */
   22: {
-    titulo: "Día 22",
-    mensaje: "<p>✏️ Escribe aquí el regalo del día 22.</p>",
-    // ⚠️ FALTA COMPLETAR: regalo del día 22, todavía sin diseñar.
+    tipo: "dibujo",
+    titulo: "Día 22 · Un dibujo hecho por mí",
+    pixelart: true,
     imagen: "",
-    enlace: "",
-    textoEnlace: ""
+    archivo: "meli-y-luk.png",
+    rompecabezas: { columnas: 8, filas: 5 },
+    // ✏️ Textos de ejemplo
+    intro: "<p>hoy te quise hacer un pequeño rompecabezas pixel art (es que es el unico arte que se me da bien) juas juas.</p>",
+    galeria: "Galería Luk · sala única",
+    botonLuces: "Prender las luces 💡",
+    pistaLuces: "la galería está a oscuras…",
+    boton: "Jalar el cordón",
+    pistaCordon: "jala el cordón dorado para quitar la tela",
+    pistaRompe: "al caer la tela la obra se desarmó :'v toca dos piezas para cambiarlas de lugar",
+    botonVistazo: "Ver la obra un ratito 🖼️",
+    pistaArmado: "¡la armaste en {movs} movimientos! toca el cuadro para verlo en grande",
+    pistaZoom: "toca el cuadro para verlo en grande",
+    // ✏️ La cartela de museo que va debajo del cuadro
+    cartela: {
+      titulo: "Dos cuartos, una llamada",
+      autor: "Luk",
+      anio: "2026",
+      tecnica: "pixel art, 160 × 100 píxeles puestos uno por uno",
+      valor: "incalculable (no se vende)",
+      nota: "tú dormida en llamada y yo mirándote, como casi todas las noches"
+    },
+    pie: "obra original de Luk, críticas solo de mi chiquilla",
+    mensaje: "<p>no soy picasso pero le puse mucho cariño ok JAJAJAJ</p>",
+    // La crítica de arte que deja ella (se publica una sola vez)
+    criticaTitulo: "¿qué opina la crítica?",
+    reacciones: ["obra maestra", "yo no me duermo en llamada :v", "Doki salió igualito", "lo voy a poner de fondo", "quiero uno cada mes"],
+    criticaFirma: "Rosa, crítica de arte",
+    sinImagen: "el dibujo todavía se está secando… vuelve en un ratito"
   },
   /* Día 23 · Canasta navideña (js/dias/dia-23-canasta.js)
      Cada toque a la canasta saca un regalito envuelto; al tocar el regalito
