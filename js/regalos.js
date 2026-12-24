@@ -1262,12 +1262,100 @@ window.REGALOS = {
     finalTitulo: "¡Canasta completa!",
     finalMensaje: "<p>se acabó la canasta, pero mañana es Nochebuena y todavía queda la casilla dorada ✨</p>"
   },
+  /* Día 24 · Nochebuena (casilla dorada): el árbol de nuestro calendario (js/dias/dia-24-arbol.js)
+     Árbol de Navidad en 3D hecho de lucecitas. Cada adorno es un día del
+     calendario: al colgarlo sale su recuerdo. Con todos colgados se pone la
+     estrella (se prende todo, fuegos artificiales y música de cajita) y al
+     final sale el sobre con la carta.
+     adornos: uno por día → dia, icono (sin caras), nombre, recuerdo.
+     En un recuerdo, {horaSi} se cambia por la hora exacta en que dijo que sí
+     el día 12 (por ejemplo "a las 9:41 p. m."; si no hay dato, "esa noche")
+     y {movs} por los movimientos con que armó el rompecabezas del día 22
+     (por ejemplo " en 35 movimientos"; si no hay dato, nada) y {sos} por las
+     veces que tocó el botón de día malo del día 23 (por ejemplo "9 veces"). */
   24: {
+    tipo: "arbol",
     titulo: "Día 24 · ¡Feliz Nochebuena! 🌟",
-    mensaje: "<p>✏️ Escribe aquí el regalo ESPECIAL del día 24.</p>",
-    // ⚠️ FALTA COMPLETAR: regalo ESPECIAL (casilla dorada) del día 24, todavía sin diseñar.
-    imagen: "",
-    enlace: "",
-    textoEnlace: ""
+    // ✏️ Textos de ejemplo
+    intro: "<p>último regalo del calendario!! este árbol está apagado porque le faltan sus adornos, y cada adorno es uno de los días que abriste. cuélgalos todos y después ponle la estrella ✨</p>",
+    pistaAdornos: "Toca un adorno para colgarlo ✨",
+    pistaGirar: "Arrastra el árbol para girarlo · toca un adorno para recordarlo",
+    pistaEstrella: "Ya están todos… falta lo más importante",
+    botonEstrella: "Poner la estrella ⭐",
+    felicitacion: "¡Feliz Navidad, Rosa!",
+    subFelicitacion: "nuestra primera Navidad de novios",
+    botonCarta: "Abrir tu carta 💌",
+    pistaSobre: "toca el sello para abrir tu carta",
+    /* Resumen de todo el calendario: después de la carta sale una impresora
+       que saca un recibo con lo que ella hizo de verdad en cada día.
+       dato → de dónde sale el número; {algo} se cambia solo por ese dato.
+       Si ese día no tiene nada guardado (no jugó), la línea no sale.
+       Datos que hay: quiz {n} {total} · menu {platos} · prefieres {n} {total} {pct}
+       · crucigrama · sudoku · raspa · si {hora} {fecha} {nos} {nosVeces}
+       · contrato {fecha} · wordle {intentos} · cielo {estrellas} · tarot
+       · maquina {cosas} {n} · capsula {fecha} · gatitos {partidas} {abrazos} {deseos}
+       · galeria {movs} · critica {gotitas} {reaccion} · emergencia {veces} {vecesTxt}
+       · adornos {adornos} {total}. Una línea sin dato sale siempre. */
+    // ✏️ Textos de ejemplo
+    resumen: {
+      boton: "Imprimir el resumen de tu calendario 🧾",
+      titulo: "Calendario 2026",
+      subtitulo: "resumen de todo lo que hiciste",
+      cliente: "clienta: Rosa · atendió: Luk",
+      lineas: [
+        { dia: 5, texto: "Platos pedidos en Los Pastrulos", dato: "menu", valor: "{platos}" },
+        { dia: 13, texto: "Contratos de novios firmados", dato: "contrato", valor: "1 (sin letra chiquita)" },
+        { dia: 16, texto: "Tu futuro según el tarot", dato: "tarot", valor: "brillante" },
+        { dia: 18, texto: "Exámenes terminados", valor: "todos!!" },
+        { dia: 20, texto: "Cápsula del tiempo", dato: "capsula", valor: "sellada hasta 2027" },
+        { dia: 21, texto: "Guerras de bolas de nieve", dato: "gatitos", valor: "{partidas}" },
+        { dia: 21, texto: "Abrazos de gatitos", dato: "gatitos", valor: "{abrazos}" },
+        { dia: 24, texto: "Adornos en nuestro árbol", dato: "adornos", valor: "{adornos}/{total}" },
+        { texto: "Horas en llamada este año", valor: "más de 222" },
+        { texto: "Veces que te dormiste en llamada", valor: "incontables :v" },
+        { texto: "Mordidas de Doki recibidas", valor: "0 (por ahora)" },
+        { texto: "Nivel de pastrulez", valor: "100 %" },
+        { texto: "Lo que te quiero", valor: "no entra en este recibo" }
+      ],
+      total: { texto: "Total", valor: "24 días juntitos" },
+      formaPago: "forma de pago: puro cariño · vuelto: más cariño",
+      pie: "gracias por abrir cada casilla. vuelva siempre (pero solo conmigo)",
+      codigo: "MELI ♥ LUK · 2026"
+    },
+    // ✏️ Recuerdos de ejemplo: cámbialos con lo que tú quieras decirle de cada día
+    adornos: [
+      { dia: 1, icono: "💞", nombre: "Nuestros matchs", recuerdo: "el primer regalo de todos: elegiste el match 2 de Roblox y el match 2 de perfil. el mismo número en los dos… ¿coincidencia? no creo." },
+      { dia: 2, icono: "🎶", nombre: "Una canción para ti", recuerdo: "Last Night on Earth, de Green Day. cada vez que suene, ya sabes en quién tienes que pensar ok." },
+      { dia: 3, icono: "🧠", nombre: "¿Cuánto me conoces?", recuerdo: "sacaste 5 de 10 JAJAJ y en la última dijiste que a quien más amo es a mí mismo :v te faltó estudiar, pastrula (igual te sigo queriendo)." },
+      { dia: 4, icono: "🐕", nombre: "Te presento a Doki", recuerdo: "el día que conociste oficialmente a Doki el mordelón." },
+      { dia: 5, icono: "🍽️", nombre: "Los Pastrulos", recuerdo: "abriste Los Pastrulos a las 7:04 de la mañana y pediste justo el plato más misterioso del menú. lo que había ahí se queda entre nosotros." },
+      { dia: 6, icono: "⚖️", nombre: "¿Qué prefieres?", recuerdo: "salimos 50 % compatibles JAJAJ. elegiste pasar el día conmigo antes que tu cama, que te despierten a las 5 a.m. antes que una mordida de Doki, y en lo de quién cocina se te acabó el tiempo… sospechoso." },
+      { dia: 7, icono: "📚", nombre: "Ánimos para tus exámenes", recuerdo: "la carta para que empezaras tus exámenes con todo." },
+      { dia: 8, icono: "🍼", nombre: "Mini Luk Lukote", recuerdo: "mis fotos de bebé y mis anécdotas. ya conoces mi lado más tonto desde chiquito JAJAJ." },
+      { dia: 9, icono: "🧩", nombre: "Crucigrama de nosotros", recuerdo: "el crucigrama de cosas nuestras… que dejaste a medias JAJAJ. todavía estás a tiempo de terminarlo ok." },
+      { dia: 10, icono: "🔢", nombre: "Sudoku", recuerdo: "lo resolviste completito, número por número. igual el único número que me importa es el 12." },
+      { dia: 11, icono: "🎟️", nombre: "Raspa y gana", recuerdo: "raspaste las 3 monedas y salieron 3 Lyns seguidos: ganaste. conmigo siempre ibas a ganar." },
+      { dia: 12, icono: "💌", nombre: "Una carta muy especial", recuerdo: "te pregunté si querías ser mi novia y me dijiste que sí {horaSi}, sin tocar el NO ni una sola vez. el mejor día de todo el calendario." },
+      { dia: 13, icono: "📜", nombre: "Ya es oficial", recuerdo: "firmaste nuestro contrato de novios el 13 a las 8:16 de la mañana, así que ya no hay vuelta atrás JAJAJ." },
+      { dia: 14, icono: "🔤", nombre: "Adivina el apodo", recuerdo: "ROSHITA, CHURRIS, CHORIZO… y al final CHEEISH, a una letra de CHERISH JAJAJ. no lo adivinaste, pero desde ese día es solo tuyo." },
+      { dia: 15, icono: "🌙", nombre: "El cielo en nuestros días", recuerdo: "encontraste las 5 estrellas y juntaste nuestras lunas en un mismo cielo." },
+      { dia: 16, icono: "🔮", nombre: "Lectura de Tarot", recuerdo: "barajaste el mazo y salieron la Estrella, el Sol y los Enamorados: nuestro futuro brilla, y las cartas no mienten." },
+      { dia: 17, icono: "📝", nombre: "Un acróstico para Cherish", recuerdo: "leíste los siete versos de tu acróstico, uno por cada letra de tu apodo, y viste mi versión hecha a mano." },
+      { dia: 18, icono: "🥤", nombre: "Pastrula-Matic", recuerdo: "con tus 30 lynpesos sacaste la foto de perfil compartida, el lector de mente de Luk y el audio sorpresa (y la máquina se atascó, clásico)." },
+      { dia: 19, icono: "📼", nombre: "Una nota de voz", recuerdo: "mi voz guardada en un cassette, para cuando me extrañes." },
+      { dia: 20, icono: "⏳", nombre: "Cápsula del tiempo", recuerdo: "sellaste la cápsula el 20 a las 8:21 de la mañana. ¿qué escribiste? ni yo lo sé: está cerrada con candado hasta el 20 de diciembre de 2027, así que nos toca esperar juntos." },
+      { dia: 21, icono: "🐱", nombre: "El día más largo del año", recuerdo: "hiciste los 10 momentos con nuestros gatitos, armaste el muñeco de nieve y en el frasco dejaste dos deseos: que te pida un abrazo el día que llegue (lo haré) y que te ame siempre (ese ya está concedido)." },
+      { dia: 22, icono: "🎨", nombre: "La galería", recuerdo: "armaste mi pixel art en 89 movimientos y le pusiste 5 gotitas de 5 con la crítica “Doki salió igualito”. la crítica más exigente del mundo y me aprobó." },
+      { dia: 23, icono: "🧺", nombre: "Tu canasta navideña", recuerdo: "abriste los 8 regalitos de tu canasta, rascaste tu raspadita y apretaste el botón de día malo {sos}. espero que haya sido por chismosa y no por días malos JAJAJ." },
+    ],
+    carta: {
+      para: "Para Rosa,", // ✏️
+      // La carta de Nochebuena de Luk (tal cual la escribió)
+      mensaje:
+        "<p>Hola Rosa, la verdad no se me ocurrió un regalo bueno para poner en este día.. pero aquí estamos!! Quería hacerte algo especial un resumen de todo lo que han sido estos 24 días juntos de alguna manera.</p>" +
+        "<p>La verdad esto ha sido un gran desafío para mi, pero como que no me costó demasiado por que tenía ya las bases de algún curso, pero a la vez significa mucho para mí (y espero que para ti tambien) ya que es la primera pagina web que enserio realizo y me esforcé demasiado en que te guste, había visto ejemplos pero no quería que sean solo regalos vacíos ni nada, solo quería transmitirte lo mucho que te quiero y amo a través de cada día con todos los regalos, la verdad me ha encantado hacerte este presente y espero que lo hayas disfrutado tanto como yo, mi chiquilla te deseo una feliz navidad y esta vez no te quedaste espectadora ya JAKJSSKJS, (por que la mitad del calendario fue sin ser novios aun, pero bueno).</p>" +
+        "<p>Quiero transmitirte también algo mas, por que la verdad me la pusiste difícil cuando me dijiste que no querías que gastase dinero cuando sabes que por lo largo del calendario ya lo he hecho JAKSJSJ, pero el caso es que para mí eres una persona muy especial en mi vida desde ahora, se que empezamos a ser novios apenas desde hace doce días y puede parecer como apresurado darte un presente de esta magnitud pero en verdad, creo que lo mereces por ser alguien importante para mí y por estar ahí cuando lo necesito en verdad, yo espero con ansias sobre nuestro futuro, ya que de verdad que quiero que estés allí conmigo yyy pues simplemente amándonos con lo mucho o poco que sabemos hacer, desenvolverme de esta manera no es fácil para mí pero lo intento y quiero que tengas en cuenta algo ok, te quiero elegir solo a ti sobre todas las cosas, de verdad que para mi eres mi prioridad y aunque nuestras personalidades como que choquen en ciertos puntos, trataré de ser lo suficiente para ti y pues obvio llevar nuestra relación bonito que nos correspondamos y nos amemos mas con el tiempo, eso es todo, no me queda mas por decirte a parte de que te amo, Rosa, de verdad te quiero (solo para mi) y feliz noche buena (para ti navidad creo JAJAJA) y feliz navidad, eres lo mejor que me ha pasado este año, mi querida cherish &lt;3</p>",
+      firma: "— Luk 💗" // ✏️
+    }
   }
 };

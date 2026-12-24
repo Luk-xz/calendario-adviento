@@ -62,7 +62,8 @@
   }
 
   const ahora = () => Date.now() + desfase;
-  const horaDesbloqueo = (dia) => Date.UTC(C.anio, 11, dia, C.horaDesbloqueo - C.offsetUTC, 0, 0);
+  const horaDe = (dia) => (C.horasEspeciales && typeof C.horasEspeciales[dia] === 'number' ? C.horasEspeciales[dia] : C.horaDesbloqueo);
+  const horaDesbloqueo = (dia) => Date.UTC(C.anio, 11, dia, horaDe(dia) - C.offsetUTC, 0, 0);
   const modoPrueba = C.modoPrueba === true;
   const estaDesbloqueado = (dia) => modoPrueba || ahora() >= horaDesbloqueo(dia);
   const esEspecial = (dia) => C.diasEspeciales.includes(dia);
@@ -571,7 +572,9 @@
     let texto;
     if (ultimo === 0) texto = 'La primera sorpresa llega el 1 de diciembre a las 7:00 a.m. 🎄';
     else if (!abiertos.has(ultimo)) texto = `🎁 ¡La casilla ${ultimo} ya está lista para ti!`;
-    else if (proximo) texto = '💗 Ya abriste la sorpresa de hoy. ¡Vuelve mañana a las 7:00 a.m.!';
+    else if (proximo) texto = horaDe(proximo) === C.horaDesbloqueo
+      ? '💗 Ya abriste la sorpresa de hoy. ¡Vuelve mañana a las 7:00 a.m.!'
+      : `💗 Ya abriste la sorpresa de hoy. La última se abre esta noche a las 12 en punto 🎄`;
     else texto = '🎄 ¡Feliz Navidad! Gracias por abrir cada casilla conmigo.';
     if (aviso.textContent !== texto) aviso.textContent = texto;
   }
@@ -937,7 +940,8 @@
     'js/dias/dia-20-capsula.js',
     'js/dias/dia-21-gatitos.js',
     'js/dias/dia-22-dibujo.js',
-    'js/dias/dia-23-canasta.js'
+    'js/dias/dia-23-canasta.js',
+    'js/dias/dia-24-arbol.js'
   ];
 
   function cargarExperiencias() {

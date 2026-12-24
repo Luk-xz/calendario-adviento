@@ -11,7 +11,7 @@
    · Sin emojis de caras, ojos ni personas: usar !!, JAJAJ, :v, :'v.
    · Tono de broma y cariñoso; los textos personales los escribe Luk.
    · modoPrueba va en false en esta carpeta y en true SOLO en -Prueba.
-   · Desbloqueo a las 7:00 a.m. hora Perú. Los mensajes de bloqueo son
+   · Desbloqueo a las 7:00 a.m. hora Perú (la 24, a medianoche). Los mensajes de bloqueo son
      chistosos y distintos; apodos: Rosa, Meli, Pastrula, Chiquilla,
      Melilyn, Babosha.
    ===================================================================== */
@@ -24,6 +24,7 @@ window.CONFIG = {
   /* ---------- Fecha y hora ---------- */
   anio: 2026,                    // Año del calendario (diciembre de este año)
   horaDesbloqueo: 7,             // Cada casilla se abre a las 7:00 a.m.…
+  horasEspeciales: { 24: 0 },    // Excepción: la 24 se abre a las 12:00 a.m. (medianoche del 23 al 24)
   offsetUTC: -5,                 // …hora de Perú (UTC-5, sin horario de verano)
   zonaHoraria: "America/Lima",   // Para mostrar las fechas en hora peruana
   diasEspeciales: [12, 24],      // Casillas doradas
